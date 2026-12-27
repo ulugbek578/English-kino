@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>English Stories</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1b1d38;--soft:#565a7c;--pan:#eceefb;--line:#c4c8dc;--act:#2f3282;--on:#fff;--ok:#1c7a45;--okb:#d9f2e1;--bad:#b3263a;--badb:#fbdfe2;--or:#ffb52e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14162e;--ink:#ecedfa;--soft:#aeb2d3;--pan:#22254a;--line:#3a3f66;--act:#b5baff;--on:#14162e;--ok:#74d99b;--okb:#163f2a;--bad:#ff97a3;--badb:#4a1f28}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.12}button,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;padding:8px 16px;border-radius:10px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}.w{max-width:1100px;margin:auto;padding-inline:16px}.soft{color:var(--soft)}
+.b{background:var(--act);color:var(--on);font-weight:700}.b:disabled{opacity:.45}.b2{border:2px solid var(--act);color:var(--act);font-weight:700;text-decoration:none;border-radius:10px;padding:9px 16px;display:inline-block}
+header{background:#2f3282;color:#fff;padding:22px 0 26px}header h1{font-size:clamp(34px,8vw,56px);font-weight:800}header p{color:#dcdefa;max-width:52ch;margin-top:8px}#back{display:block;padding:10px 16px;background:#ffb52e;color:#1b1d38;font-weight:700;text-decoration:none}
+.tabs{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:2px solid var(--line)}.tabs .w{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-block:8px}.tabs button{border:2px solid var(--line);padding:4px;font-weight:800;font-size:19px;line-height:1.1}.tabs small{display:block;font-size:13px;font-weight:500}.tabs [aria-selected=true]{background:var(--c);border-color:var(--c);color:#1b1d38}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;padding-block:14px 60px}
+.v{display:grid;grid-template-columns:124px 1fr;gap:12px;text-align:left;background:var(--pan);border-radius:14px;padding:10px;width:100%;align-items:center}.th{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--c);display:grid;place-items:center;font-weight:800;color:#1b1d38}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th i{position:absolute;right:4px;bottom:4px;background:#000c;color:#fff;font:500 13px/1 system-ui;padding:3px 5px;border-radius:4px}
+.v b{display:block;line-height:1.2}.v small{display:block;line-height:1.3;font-size:14px}.v.lk .th img{filter:grayscale(1);opacity:.35}.v .st{font-weight:700;margin-top:4px}.v.dn .st{color:var(--ok)}
+#one{padding-block:16px 80px;max-width:820px}#one h1{font-size:clamp(26px,6vw,40px);margin-top:14px}.pl{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:14px 0 10px;position:relative;color:#fff;display:grid;place-items:center;text-align:center}.pl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--or)}section.s{margin-top:28px}section.s h2{font-size:24px;margin-bottom:6px}.wd{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;background:var(--pan);border-radius:14px;padding:12px 16px;margin-top:10px}.wd b,.wd span{padding:5px 0}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.m button{border:2px solid var(--line);width:100%;margin-bottom:8px;text-align:left;line-height:1.2;min-height:54px}.m .sel{border-color:var(--or);background:var(--pan)}.ok{background:var(--okb)!important;border-color:var(--ok)!important}.no{background:var(--badb)!important;border-color:var(--bad)!important}
+textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin-top:10px}.done{background:var(--okb);border-radius:14px;padding:16px;margin-top:24px}
+#toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:520px;margin:auto;background:#1b1d38;color:#fff;padding:14px 16px;border-radius:14px;z-index:9;box-shadow:0 6px 24px #0006}footer{background:#2f3282;color:#dcdefa;padding:22px 0;font-size:15px}
+</style></head><body>
+<div id="home"><header><div class="w"><h1>English Stories</h1><p>A1 dan C1 gacha 100 ta inglizcha hikoya. Darajangizni tanlang va birinchi hikoyadan boshlang. Keyingisi oldingisi tugagach ochiladi.</p></div></header>
+<div class="tabs"><div class="w" role="tablist" id="tabs"></div></div><main class="w"><p class="soft" id="inf" style="margin-top:14px"></p><div id="list"></div></main></div>
+<main class="w" id="one" hidden></main>
+<footer><div class="w"><p>Bo‘limni tayyorladi: <b>Raxmatov Ulug‘bek</b>, 68-maktab ingliz tili fani o‘qituvchisi</p><p>Videolar: YouTube’dagi English Avenue kanali</p></div></footer>
+<script>
+// [daraja, YouTube ID, davomiyligi (soniya), nomi, o‘zbekcha nomi, mavzuga oid so‘zlar]
+const DATA=[
+["A1","NUXHJMbNL7U",735,"Los Angeles Wildfire","Los-Anjelesdagi yong‘in",[["fire","yong‘in"],["climate","iqlim"],["danger","xavf"],["burn","yonmoq"],["save","qutqarmoq"]]],
+["A1","-Wh8L6Ag5wI",801,"Short Story for Listening","Tinglash uchun qisqa hikoya",[["short","qisqa"],["hear","eshitmoq"],["voice","ovoz"],["slowly","sekin"],["answer","javob"]]],
+["A1","xVOtjsqcElg",815,"Nothing Is Free","Hech narsa tekin emas",[["free","tekin"],["hard work","mehnat"],["give up","taslim bo‘lmoq"],["earn","ishlab topmoq"],["lesson","saboq"]]],
+["A1","AvcRorLf7bY",932,"My Best Holiday","Eng yaxshi ta’tilim",[["holiday","ta’til"],["sea","dengiz"],["swim","suzmoq"],["hotel","mehmonxona"],["enjoy","zavqlanmoq"]]],
+["A1","kNkdL2Un4M0",1015,"The Promise He Never Kept","U bajarmagan va’da",[["promise","va’da"],["keep","ustidan chiqmoq"],["trust","ishonmoq"],["wait","kutmoq"],["sorry","afsusda"]]],
+["A1","-91fPhf8CMw",1019,"How to Improve English at Home","Uyda ingliz tilini yaxshilash",[["improve","yaxshilamoq"],["practice","mashq"],["daily","har kuni"],["listen","tinglamoq"],["repeat","takrorlamoq"]]],
+["A1","7He2QzawjhQ",1037,"The Truth Behind His Lies","Yolg‘on ortidagi haqiqat",[["lie","yolg‘on"],["truth","haqiqat"],["secret","sir"],["believe","ishonmoq"],["honest","halol"]]],
+["A1","_kFpwYMUfRM",1058,"My Life in New York","Nyu-Yorkdagi hayotim",[["street","ko‘cha"],["busy","gavjum"],["subway","metro"],["flat","kvartira"],["expensive","qimmat"]]],
+["A1","m_tC7kRuijg",1154,"My Life Journey","Hayot yo‘lim",[["childhood","bolalik"],["grow up","ulg‘aymoq"],["school","maktab"],["family","oila"],["remember","eslamoq"]]],
+["A1","gEWE4EbIiRE",1190,"How to Improve Your English","Ingliz tilini qanday yaxshilash mumkin",[["learn","o‘rganmoq"],["word","so‘z"],["mistake","xato"],["read","o‘qimoq"],["goal","maqsad"]]],
+["A1","Iu4vJptypeI",1281,"Dwayne Johnson’s Story","Dueyn Jonson hikoyasi",[["actor","aktyor"],["strong","kuchli"],["train","mashq qilmoq"],["famous","mashhur"],["dream","orzu"]]],
+["A1","xXyatU-l07w",1399,"The Story of Swami Vivekananda","Svami Vivekananda hikoyasi",[["teacher","ustoz"],["speech","nutq"],["wise","dono"],["travel","sayohat qilmoq"],["respect","hurmat"]]],
+["A1","Sgq-ykHqLGY",1428,"I Went to Paris","Men Parijga bordim",[["tower","minora"],["ticket","chipta"],["museum","muzey"],["river","daryo"],["beautiful","go‘zal"]]],
+["A1","JbCX2a93dWE",1488,"My Life in Canada","Kanadadagi hayotim",[["cold","sovuq"],["snow","qor"],["move","ko‘chmoq"],["friendly","do‘stona"],["country","mamlakat"]]],
+["A1","fsaXNt2gLR0",1538,"My Journey to Fluent English","Ravon ingliz tiliga yo‘lim",[["fluent","ravon"],["shy","uyatchan"],["courage","jasorat"],["practise","mashq qilmoq"],["progress","o‘sish"]]],
+["A1","3lThIyVuZuw",1569,"Cleopatra’s Story","Kleopatra hikoyasi",[["queen","malika"],["ancient","qadimgi"],["ruler","hukmdor"],["ship","kema"],["power","hokimiyat"]]],
+["A1","Rs79C_meJsQ",1583,"Beginner Story: Level 1","Boshlovchilar uchun hikoya",[["story","hikoya"],["begin","boshlamoq"],["simple","sodda"],["understand","tushunmoq"],["end","tugamoq"]]],
+["A1","Y6ihx27xjk0",1583,"Clara’s Wake-Up Call","Klaraning uyg‘onishi",[["wake up","uyg‘onmoq"],["decide","qaror qilmoq"],["lazy","dangasa"],["busy","band"],["change","o‘zgarish"]]],
+["A1","usymjvyy_mM",1622,"The Story of Mahatma Gandhi","Mahatma Gandi hikoyasi",[["peace","tinchlik"],["freedom","ozodlik"],["leader","yetakchi"],["lawyer","advokat"],["truth","haqiqat"]]],
+["A1","HfyZT7m70_4",1639,"Going Abroad to Learn English","Ingliz tili uchun chet elga",[["abroad","chet elga"],["student","talaba"],["classmate","sinfdosh"],["passport","pasport"],["alone","yolg‘iz"]]],
+["A1","Vefz12dCAFU",1776,"The Gift of Today","Bugungi kun sovg‘asi",[["gift","sovg‘a"],["today","bugun"],["time","vaqt"],["thankful","minnatdor"],["happy","baxtli"]]],
+["A1","XMjF2IUlh2E",1838,"I Went to Australia","Men Avstraliyaga bordim",[["journey","sayohat"],["beach","plyaj"],["flight","parvoz"],["animal","hayvon"],["change","o‘zgartirmoq"]]],
+["A1","7JcF3-Hf6RI",1851,"The Story of Steve Jobs","Stiv Jobs hikoyasi",[["company","kompaniya"],["garage","garaj"],["invent","ixtiro qilmoq"],["design","dizayn"],["success","muvaffaqiyat"]]],
+["A1","MRAxQkERAIQ",1868,"I Go to London","Men Londonga boraman",[["bridge","ko‘prik"],["airport","aeroport"],["rain","yomg‘ir"],["visit","tashrif buyurmoq"],["map","xarita"]]],
+["A1","V-bJXi5EBtk",1966,"Daily Language Workout","Kundalik til mashqi",[["speak","gapirmoq"],["sentence","gap"],["pronounce","talaffuz qilmoq"],["habit","odat"],["easy","oson"]]],
+["A1","3bU9UT3qy0g",2333,"My Life in the USA","AQShdagi hayotim",[["abroad","chet elda"],["city","shahar"],["neighbour","qo‘shni"],["job","ish"],["miss","sog‘inmoq"]]],
+["A1","n7C4kRc1zrM",2958,"Boost Your English with Fun","Ingliz tilini qiziqarli o‘rganing",[["fun","qiziqarli"],["boost","kuchaytirmoq"],["naturally","tabiiy"],["conversation","suhbat"],["laugh","kulmoq"]]],
+["A1","qU2Rxlaf6u0",2974,"My Journey to English Fluency","Ravon gapirish sari yo‘lim",[["difficult","qiyin"],["try","urinmoq"],["confident","o‘ziga ishongan"],["notebook","daftar"],["finally","nihoyat"]]],
+["A2","VuZLf5azatQ",1185,"The Mona Lisa Mystery","Mona Liza siri",[["painting","rasm"],["smile","tabassum"],["mystery","sir"],["steal","o‘g‘irlamoq"],["artist","rassom"]]],
+["A2","9Ar7smu4D_M",1263,"Isaac Newton’s Story","Isaak Nyuton hikoyasi",[["gravity","tortishish kuchi"],["scientist","olim"],["law","qonun"],["discover","kashf etmoq"],["apple","olma"]]],
+["A2","9v4eZ-1vrLM",1409,"Thomas Edison: Never Gave Up","Tomas Edison: taslim bo‘lmagan inson",[["light bulb","lampochka"],["experiment","tajriba"],["inventor","ixtirochi"],["fail","uddalay olmaslik"],["electricity","elektr"]]],
+["A2","tmlEE3LI4xM",1505,"Lionel Messi’s Inspiring Story","Lionel Messi hikoyasi",[["score","gol urmoq"],["coach","murabbiy"],["team","jamoa"],["talent","iste’dod"],["illness","kasallik"]]],
+["A2","c8c5A3mPIuE",1738,"Julius Caesar’s Story","Yuliy Sezar hikoyasi",[["Roman","rimlik"],["senate","senat"],["betray","xiyonat qilmoq"],["victory","g‘alaba"],["powerful","qudratli"]]],
+["A2","hhG75_0b4ms",1839,"Jack Ma’s Life Story","Jek Ma hayoti",[["reject","rad etmoq"],["online","onlayn"],["website","veb-sayt"],["patient","sabrli"],["opportunity","imkoniyat"]]],
+["A2","bZUAgS6yZ2I",1851,"The History of the Ottoman Empire","Usmonlilar imperiyasi tarixi",[["empire","imperiya"],["sultan","sulton"],["conquer","zabt etmoq"],["army","qo‘shin"],["century","asr"]]],
+["A2","D3IlOetnk3Y",1915,"Napoleon Bonaparte’s Story","Napoleon Bonapart hikoyasi",[["emperor","imperator"],["general","general"],["defeat","mag‘lubiyat"],["island","orol"],["ambition","shuhratparastlik"]]],
+["A2","Fg13PmGILVw",1927,"Alexander the Great","Iskandar Zulqarnayn",[["king","qirol"],["battle","jang"],["soldier","askar"],["brave","jasur"],["territory","hudud"]]],
+["A2","8l_jzNVL-xk",2108,"How a Poor Boy Built Honda","Honda’ni qurgan kambag‘al bola",[["motorcycle","mototsikl"],["mechanic","mexanik"],["race","poyga"],["workshop","ustaxona"],["invention","ixtiro"]]],
+["A2","ZHnzfOXUG-s",2257,"The Story of Buddha","Budda hikoyasi",[["palace","saroy"],["suffering","azob"],["meditate","mulohazaga cho‘mmoq"],["wisdom","donolik"],["calm","xotirjam"]]],
+["A2","Dq98crkNmNo",2270,"How a Poor Boy Created Hyundai","Hyundai’ni yaratgan kambag‘al bola",[["poor","kambag‘al"],["build","qurmoq"],["repair","ta’mirlamoq"],["shipyard","kemasozlik zavodi"],["determined","qat’iyatli"]]],
+["A2","pQBTiAesxvc",2317,"Starbucks Success Story","Starbucks muvaffaqiyati",[["coffee shop","qahvaxona"],["customer","mijoz"],["brand","brend"],["expand","kengaymoq"],["owner","ega"]]],
+["A2","ll1miBn904A",2386,"The Story of Socrates","Sokrat (Suqrot) hikoyasi",[["ask","so‘ramoq"],["trial","sud"],["youth","yoshlar"],["think","o‘ylamoq"],["wise","dono"]]],
+["A2","i8a3UrGl_LI",2430,"Tom Cruise’s Story","Tom Kruz hikoyasi",[["role","rol"],["film","film"],["stunt","kaskadyorlik nayrangi"],["struggle","qiynalmoq"],["career","karyera"]]],
+["A2","CCr-gNIGzaM",2537,"Educate Yourself Daily","Har kuni o‘z ustingizda ishlang",[["educate","ta’lim bermoq"],["knowledge","bilim"],["routine","kun tartibi"],["skill","ko‘nikma"],["curious","qiziquvchan"]]],
+["A2","dVO2O4Wjszg",2605,"The Story of Queen Victoria","Qirolicha Viktoriya hikoyasi",[["reign","hukmronlik davri"],["crown","toj"],["royal","qirollikka oid"],["duty","burch"],["widow","beva"]]],
+["A2","Bb0FuA8i9z0",2620,"Ratan Tata’s Real Life Story","Ratan Tata hayoti",[["businessman","tadbirkor"],["kindness","mehribonlik"],["charity","xayriya"],["humble","kamtar"],["invest","sarmoya kiritmoq"]]],
+["A2","TBddFDX2mVQ",2669,"Henry Ford’s Life Story","Genri Ford hayoti",[["engine","dvigatel"],["factory","zavod"],["farm","ferma"],["worker","ishchi"],["affordable","hamyonbop"]]],
+["A2","9-0N99UAODs",2683,"The Story of Plato","Platon (Aflotun) hikoyasi",[["philosopher","faylasuf"],["idea","g‘oya"],["academy","akademiya"],["justice","adolat"],["question","savol"]]],
+["A2","X7IPTkaGU9s",2689,"Walt Disney Success Story","Uolt Disney muvaffaqiyati",[["cartoon","multfilm"],["draw","chizmoq"],["imagination","tasavvur"],["studio","studiya"],["character","qahramon"]]],
+["A2","W0_dnoRmYz8",3001,"The Untold Story of Toyota","Toyota’ning aytilmagan hikoyasi",[["vehicle","transport vositasi"],["quality","sifat"],["machine","mashina, dastgoh"],["produce","ishlab chiqarmoq"],["failure","muvaffaqiyatsizlik"]]],
+["A2","ZmCFrBTyDQs",3069,"Jackie Chan’s Untold Story","Jeki Chan hikoyasi",[["martial arts","sharq yakkakurashi"],["injury","jarohat"],["perform","ijro etmoq"],["discipline","intizom"],["funny","kulgili"]]],
+["A2","abfq-AeGuCI",3112,"Hamlet: Full Story","Gamlet: to‘liq hikoya",[["prince","shahzoda"],["ghost","arvoh"],["revenge","qasos"],["tragedy","fojia"],["throne","taxt"]]],
+["A2","XUqkpE2Umw8",3120,"The Full History of India","Hindiston tarixi",[["independence","mustaqillik"],["kingdom","qirollik"],["trade","savdo"],["religion","din"],["culture","madaniyat"]]],
+["A2","7dhkOKZlhOw",3261,"The Story of Nestlé","Nestlé hikoyasi",[["product","mahsulot"],["baby food","bolalar ovqati"],["market","bozor"],["recipe","retsept"],["global","jahon miqyosidagi"]]],
+["A2","4_X03oaBGGQ",3506,"Romeo and Juliet","Romeo va Julyetta",[["enemy","dushman"],["marry","turmush qurmoq"],["poison","zahar"],["fight","janjallashmoq"],["family","oila"]]],
+["A2","6J4QpOjKr-s",4212,"History of China","Xitoy tarixi",[["dynasty","sulola"],["wall","devor"],["civilization","sivilizatsiya"],["silk","ipak"],["modern","zamonaviy"]]],
+["A2","VlO8_6y6WoU",4351,"Socialism vs Capitalism","Sotsializm va kapitalizm",[["society","jamiyat"],["equal","teng"],["private","xususiy"],["government","hukumat"],["wealth","boylik"]]],
+["B1","ZsV3QYHHk8s",928,"Very Interesting Story","Juda qiziqarli hikoya",[["curiosity","qiziquvchanlik"],["surprise","syurpriz"],["discover","bilib olmoq"],["strange","g‘alati"],["explain","tushuntirmoq"]]],
+["B1","6VBU1elC71c",1139,"History of the Taj Mahal","Toj Mahal tarixi",[["tomb","maqbara"],["marble","marmar"],["emperor","imperator"],["architecture","me’morchilik"],["monument","yodgorlik"]]],
+["B1","uG6Q35w99fI",1320,"The Life of Nikola Tesla","Nikola Tesla hayoti",[["current","tok"],["laboratory","laboratoriya"],["wireless","simsiz"],["genius","daho"],["rival","raqib"]]],
+["B1","miL4ybFbAOI",1396,"Why World War II Happened (Part 1)","Ikkinchi jahon urushi nega boshlandi (1-qism)",[["invade","bostirib kirmoq"],["dictator","diktator"],["occupy","bosib olmoq"],["ally","ittifoqchi"],["crisis","inqiroz"]]],
+["B1","0jnQxKYXhh0",1437,"Practice English Speaking","Ingliz tilida gapirish mashqi",[["express","ifodalamoq"],["opinion","fikr"],["pronunciation","talaffuz"],["hesitate","ikkilanmoq"],["improve","yaxshilamoq"]]],
+["B1","M2Y8JBntBRg",1575,"English Changed My Life Forever","Ingliz tili hayotimni o‘zgartirdi",[["opportunity","imkoniyat"],["embarrassed","xijolat bo‘lgan"],["motivation","motivatsiya"],["consistent","izchil"],["accent","aksent"]]],
+["B1","yM5wGkA3GfQ",1576,"I Learned English, I Became a Doctor","Ingliz tilini o‘rganib, shifokor bo‘ldim",[["medicine","tibbiyot"],["scholarship","grant"],["patient","bemor"],["exam","imtihon"],["sacrifice","qurbon qilmoq"]]],
+["B1","4jCpU8zsR_Q",1580,"A Story of Dream and Destiny","Orzu va taqdir hikoyasi",[["destiny","taqdir"],["pursue","intilmoq"],["obstacle","to‘siq"],["encourage","ruhlantirmoq"],["achieve","erishmoq"]]],
+["B1","y2LUA9LY1tU",1643,"APJ Abdul Kalam’s Story","Abdul Kalam hikoyasi",[["missile","raketa"],["engineer","muhandis"],["president","prezident"],["inspire","ilhomlantirmoq"],["modest","kamtarin"]]],
+["B1","ZFJyC3-2vRw",1667,"End of World War II","Ikkinchi jahon urushining tugashi",[["surrender","taslim bo‘lmoq"],["bomb","bomba"],["liberate","ozod qilmoq"],["victim","qurbon"],["rebuild","qayta qurmoq"]]],
+["B1","g5ygWdsi1Zo",1713,"Cristiano Ronaldo’s Story","Krishtianu Ronaldu hikoyasi",[["championship","chempionat"],["dedication","fidoyilik"],["transfer","transfer"],["criticism","tanqid"],["record","rekord"]]],
+["B1","p0rK98tpraw",1749,"The Story of Stephen Hawking","Stiven Hoking hikoyasi",[["universe","koinot"],["disease","kasallik"],["wheelchair","nogironlar aravachasi"],["theory","nazariya"],["black hole","qora tuynuk"]]],
+["B1","DHaaxUADv14",1761,"How McDonald’s Became an Empire","McDonald’s qanday imperiyaga aylandi",[["franchise","franshiza"],["chain","tarmoq"],["menu","menyu"],["rapidly","tez sur’atda"],["profit","foyda"]]],
+["B1","Tnpwm3sdveo",1804,"Daily Life in North Korea","Shimoliy Koreyada kundalik hayot",[["strict","qat’iy"],["border","chegara"],["citizen","fuqaro"],["permission","ruxsat"],["isolated","ajralib qolgan"]]],
+["B1","4V_YpZviP2I",1806,"The Richest Man in Babylon","Bobildagi eng boy odam",[["gold","oltin"],["debt","qarz"],["income","daromad"],["advice","maslahat"],["merchant","savdogar"]]],
+["B1","4ByjSkHtvHo",1851,"Level 3 Story Podcast (2)","3-daraja hikoya podkasti (2)",[["scene","sahna, manzara"],["emotion","his-tuyg‘u"],["realize","anglamoq"],["reason","sabab"],["outcome","natija"]]],
+["B1","7gCz3kWfHEA",1867,"The Truth About Money","Pul haqidagi haqiqat",[["budget","budjet"],["spend","sarflamoq"],["afford","qurbi yetmoq"],["loan","kredit"],["wealthy","badavlat"]]],
+["B1","knPrDXvts1o",1878,"The Story of Mark Zuckerberg","Mark Sukerberg hikoyasi",[["network","tarmoq"],["launch","ishga tushirmoq"],["privacy","maxfiylik"],["programmer","dasturchi"],["connect","bog‘lamoq"]]],
+["B1","lSFzupXF18g",1879,"Warren Buffett’s Story","Uorren Baffet hikoyasi",[["investor","sarmoyador"],["share","aksiya"],["profit","foyda"],["patience","sabr"],["save","jamg‘armoq"]]],
+["B1","UEWUNEYYMvA",2006,"My Journey to Fluency","Ravonlik sari yo‘lim",[["fluency","ravonlik"],["challenge","qiyinchilik"],["overcome","yengib o‘tmoq"],["vocabulary","so‘z boyligi"],["effort","harakat"]]],
+["B1","8oeG3Wy94n4",2054,"Catherine the Great","Yekaterina II",[["empress","imperatritsa"],["reform","islohot"],["noble","zodagon"],["influence","ta’sir"],["expand","kengaytirmoq"]]],
+["B1","R5Rp-0W-iGo",2080,"Jeff Bezos’s Inspiring Story","Jeff Bezos hikoyasi",[["deliver","yetkazib bermoq"],["risk","tavakkal"],["warehouse","ombor"],["delivery","yetkazib berish"],["innovation","innovatsiya"]]],
+["B1","ZnN50b7aaxk",2202,"The History of the USA","AQSh tarixi",[["colony","mustamlaka"],["constitution","konstitutsiya"],["slavery","qullik"],["settler","ko‘chib kelgan aholi"],["civil war","fuqarolar urushi"]]],
+["B1","3MgO_Z8HzoI",2242,"Sultan Suleiman the Magnificent","Sulton Sulaymon Qonuniy",[["magnificent","ulug‘vor"],["justice","adolat"],["campaign","harbiy yurish"],["reign","hukmronlik qilmoq"],["poetry","she’riyat"]]],
+["B1","0q7UdHvxVPw",2319,"The Story of Bill Gates","Bill Geyts hikoyasi",[["software","dasturiy ta’minot"],["drop out","o‘qishni tashlab ketmoq"],["donate","xayriya qilmoq"],["competitor","raqobatchi"],["founder","asoschi"]]],
+["B1","gBCUqBGFe70",2342,"Why World War I Happened","Birinchi jahon urushi nega boshlandi",[["alliance","ittifoq"],["declare","e’lon qilmoq"],["trench","xandaq"],["treaty","shartnoma"],["cause","sabab"]]],
+["B1","cyQi0ZqbLhU",2371,"How a Homeless Boy Created Louis Vuitton","Louis Vuitton’ni yaratgan uysiz bola",[["homeless","uysiz"],["luxury","hashamat"],["suitcase","chamadon"],["craftsman","hunarmand"],["reputation","obro‘"]]],
+["B1","uLCEFPHMVkI",2457,"The Power of Mind","Ong kuchi",[["mind","ong"],["thought","fikr"],["control","boshqarmoq"],["negative","salbiy"],["focus","diqqatni jamlamoq"]]],
+["B1","Z3fp56SV5uI",2551,"Level 3 Story Podcast (1)","3-daraja hikoya podkasti (1)",[["plot","syujet"],["narrator","hikoyachi"],["event","voqea"],["suddenly","to‘satdan"],["describe","tasvirlamoq"]]],
+["B1","KS5QBoXZH6k",3601,"Learn English Through Novels","Romanlar orqali ingliz tili",[["novel","roman"],["chapter","bob"],["author","muallif"],["fiction","badiiy asar"],["conflict","ziddiyat"]]],
+["B1","9p57yGLIXTI",0,"How to Find Your Purpose","Hayot maqsadingizni qanday topasiz",[["purpose","maqsad"],["meaningful","ma’noli"],["soul","qalb"],["confused","sarosimada"],["value","qadriyat"]]],
+["B2","3ddlSW6SEh8",1489,"Helen Keller: From Darkness to Light","Xelen Keller: zulmatdan nurga",[["blind","ko‘zi ojiz"],["deaf","kar"],["disability","nogironlik"],["determination","qat’iyat"],["touch","teginish"]]],
+["B2","oy3YhZ1jSSQ",1530,"Leonardo da Vinci’s Story","Leonardo da Vinchi hikoyasi",[["masterpiece","shoh asar"],["anatomy","anatomiya"],["apprentice","shogird"],["sketch","qoralama"],["Renaissance","Uyg‘onish davri"]]],
+["B2","Rua6YFUL6xw",1698,"The Success Story of Mercedes-Benz","Mercedes-Benz muvaffaqiyati",[["automobile","avtomobil"],["patent","patent"],["merger","birlashish"],["prestige","nufuz"],["engineering","muhandislik"]]],
+["B2","a9pucauDRbU",1768,"How I Learned English in 5 Months","Ingliz tilini 5 oyda o‘rganganim",[["persistence","qat’iyat"],["immerse","butunlay sho‘ng‘imoq"],["breakthrough","katta yutuq"],["method","usul"],["setback","muvaffaqiyatsizlik"]]],
+["B2","QgKMIrcvopA",2151,"Tesla’s Amazing Story","Tesla’ning ajoyib hikoyasi",[["electric","elektr bilan ishlaydigan"],["battery","batareya"],["sustainable","barqaror, ekologik"],["breakthrough","katta yutuq"],["manufacture","ishlab chiqarmoq"]]],
+["B2","xIYFTdBK2Uk",3011,"The Pirate’s Curse","Qaroqchi la’nati",[["curse","la’nat"],["treasure","xazina"],["crew","ekipaj"],["deck","paluba"],["haunted","arvohli"]]],
+["B2","oVzAT5VRPAM",3488,"From Silence to Speech","Sukutdan so‘zga",[["silence","sukut"],["articulate","aniq ifodalamoq"],["anxiety","xavotir"],["gradually","asta-sekin"],["mentor","ustoz, murabbiy"]]],
+["B2","VnxihlpUmtE",3837,"The History of the Spanish Empire","Ispaniya imperiyasi tarixi",[["conquest","zabt etish"],["explorer","sayyoh-kashfiyotchi"],["decline","tanazzul"],["fleet","flot"],["colony","mustamlaka"]]],
+["C1","1J0Itxe8bTM",1484,"From Zero to Fluent","Noldan ravonlikkacha",[["proficiency","mukammal bilish"],["nuance","nozik farq"],["resilience","bardoshlilik"],["eloquent","notiq, so‘zga chechan"],["milestone","muhim bosqich"]]],
+["C1","xkLhi8kqVg4",1537,"Mystery of the Ancient Pyramids","Qadimgi ehromlar siri",[["pharaoh","fir’avn"],["excavation","qazishma"],["chamber","xona, hujra"],["speculation","taxmin"],["monumental","ulkan"]]],
+["C1","7mW22E8ePZA",1843,"English Story Podcast (Advanced)","Yuqori daraja hikoya podkasti",[["bodyguard","tansoqchi"],["assignment","topshiriq"],["reluctant","istamay"],["vigilant","hushyor"],["encounter","duch kelish"]]],
+["C1","qF56NqTTWQ0",2093,"My Roots in Learning English","Ingliz tilini o‘rganishdagi ildizlarim",[["roots","ildizlar"],["heritage","meros"],["perseverance","sabot"],["profound","chuqur"],["embrace","quchoq ochib qabul qilmoq"]]]
+];
+const PASS=.8; // videoning qancha qismini ko‘rish kerak
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const LV=['A1','A2','B1','B2','C1'],COL={A1:'#8fd6a8',A2:'#8fd0f0',B1:'#ffd166',B2:'#ffa56b',C1:'#e7a3e0'},NM={A1:'Boshlang‘ich',A2:'Sodda',B1:'O‘rta',B2:'O‘rtadan yuqori',C1:'Yuqori'};
+const KEY='english-stories';let S={v:{},l:'A1'};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},st=i=>S.v[i]??={};
+const G=l=>DATA.filter(d=>d[0]===l),fin=i=>!!S.v[i]?.ok,open=d=>{const g=G(d[0]),k=g.indexOf(d);return S.all||k===0||fin(g[k-1][1])};
+const mm=s=>{const h=s/3600|0,m=(s%3600)/60|0,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+let tt;const toast=t=>{$('#toast')?.remove();const e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);clearTimeout(tt);tt=setTimeout(()=>e.remove(),5000)};
+// Botga natija: bot sahifasi shu xabarni tinglab, reytingga qo‘shishi mumkin
+const report=o=>{const m={source:'english-stories',...o};try{if(parent!==self)parent.postMessage(m,'*')}catch(e){}dispatchEvent(new CustomEvent('stories',{detail:m}))};
+try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&r.pathname!==location.pathname)sessionStorage.setItem('esback',r.href);const b=sessionStorage.getItem('esback');if(b){const a=document.createElement('a');a.id='back';a.href=b;a.textContent='← Botga qaytish';document.body.prepend(a)}}catch(e){}
+
+function home(){
+  $('#tabs').innerHTML=LV.map(l=>`<button role="tab" aria-selected="${l===S.l}" style="--c:${COL[l]}" data-l="${l}">${l}<small>${G(l).filter(d=>fin(d[1])).length}/${G(l).length}</small></button>`).join('');
+  $$('#tabs button').forEach(b=>b.onclick=()=>{S.l=b.dataset.l;save();home()});
+  $('#inf').textContent=`${S.l} – ${NM[S.l]} daraja, ${G(S.l).length} ta hikoya. Qisqasidan uzuniga qarab terilgan.`+(S.all?' Ustoz rejimi yoqilgan.':'');
+  $('#list').innerHTML=G(S.l).map((d,k)=>{const o=open(d),f=fin(d[1]);return`<button class="v ${o?'':'lk'} ${f?'dn':''}" style="--c:${COL[d[0]]}" data-i="${d[1]}"><span class="th">${k+1}<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${d[1]}/mqdefault.jpg">${d[2]?`<i>${mm(d[2])}</i>`:''}</span><span><b>${k+1}. ${esc(d[3])}</b><small class="soft">${esc(d[4])}</small><small class="st">${f?'Tugadi ✓':o?(st(d[1]).w?Math.round(st(d[1]).w*100)+'% ko‘rildi':'Ochiq'):'🔒 Yopiq'}</small></span></button>`}).join('');
+  $$('.th img').forEach(i=>i.onerror=()=>i.remove());
+  $$('.v').forEach(b=>b.onclick=()=>location.hash='v-'+b.dataset.i);
+}
+let player=null,tick=0,api=null;
+const loadApi=()=>api??=new Promise((ok,no)=>{if(self.YT?.Player)return ok();self.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s);setTimeout(no,15000)});
+const stop=()=>{clearInterval(tick);try{player?.destroy()}catch(e){}player=null};
+function one(d){
+  const id=d[1],u=st(id),g=G(d[0]),k=g.indexOf(d),el=$('#one');S.l=d[0];save();
+  el.innerHTML=`<button class="b2" id="bk">← ${d[0]} ro‘yxati</button><h1>${esc(d[3])}</h1><p class="soft">${esc(d[4])} · ${d[0]}, ${k+1}-hikoya</p>
+  <section class="s"><h2>1. Mavzuga oid so‘zlar</h2><p class="soft">Videodan oldin o‘qib chiqing.</p><div class="wd">${d[5].map(x=>`<b>${esc(x[0])}</b><span>${esc(x[1])}</span>`).join('')}</div></section>
+  <section class="s"><h2>2. Hikoyani tinglang</h2><div class="pl"><div id="yt">Video yuklanmoqda…</div></div><div class="bar"><i id="pb"></i></div><p id="pt" class="soft" style="margin:6px 0 10px"></p><a class="b2" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">YouTube’da ochish</a></section>
+  <section class="s"><h2>3. So‘zni tarjimasiga ulang</h2><div class="m" id="mt"></div></section>
+  <section class="s"><h2>4. Nimani tushundingiz?</h2><p class="soft">Hikoya haqida inglizcha kamida 2 ta gap yozing: Who? Where? What happened?</p><textarea id="tx" placeholder="This story is about …" aria-label="Hikoya haqida">${esc(u.t||'')}</textarea><p id="tm" class="soft"></p></section><div id="dn"></div>`;
+  $('#bk').onclick=()=>location.hash='';
+  const words=t=>t.trim().split(/\s+/).filter(x=>/[a-z]/i.test(x)).length,sent=t=>t.split(/[.!?]+/).filter(x=>words(x)>=3).length;
+  const seen=()=>(u.w||0)>=PASS||u.nw;
+  const chk=()=>{
+    $('#pb').style.width=Math.min(100,(u.w||0)/PASS*100)+'%';
+    $('#pt').textContent=u.nw?'Bu video shu yerda ochilmadi. Uni YouTube’da ko‘ring va topshiriqlarni bajaring.':seen()?'Yetarlicha ko‘rildi ✓':`${Math.round((u.w||0)*100)}% ko‘rildi. Bajarilishi uchun kamida ${PASS*100}% ni ko‘ring, oldinga surish hisoblanmaydi.`;
+    const s=sent(u.t||''),a=s>=2&&words(u.t||'')>=8;$('#tm').textContent=a?'Yetarli ✓':`Hozircha ${s} ta to‘liq gap.`;
+    if(seen()&&u.m&&a&&!u.ok){u.ok=1;save();report({type:'video',level:d[0],id,title:d[3],text:u.t});toast('Hikoya tugadi! Keyingisi ochildi.')}
+    const n=g[k+1];$('#dn').innerHTML=u.ok?`<div class="done"><h2>Barakalla, tugadi! ✓</h2><p style="margin-top:10px">${n?`<button class="b" id="nx">Keyingi: ${esc(n[3])}</button>`:`${d[0]} darajasidagi hamma hikoyalarni tugatdingiz!`}</p></div>`:'';if($('#nx'))$('#nx').onclick=()=>location.hash='v-'+n[1]};
+  const L=shuf([0,1,2,3,4]),R=shuf(L);let a=null,b=null,c=0;
+  $('#mt').innerHTML=`<div>${L.map(i=>`<button data-l="${i}" class="${u.m?'ok':''}" ${u.m?'disabled':''}>${esc(d[5][i][0])}</button>`).join('')}</div><div>${(u.m?L:R).map(i=>`<button data-r="${i}" class="${u.m?'ok':''}" ${u.m?'disabled':''}>${esc(d[5][i][1])}</button>`).join('')}</div>`;
+  const tr=()=>{if(!a||!b)return;const x=a,y=b,o=x.dataset.l===y.dataset.r;a=b=null;[x,y].forEach(z=>{z.classList.remove('sel');z.classList.add(o?'ok':'no');if(o)z.disabled=true;else setTimeout(()=>z.classList.remove('no'),500)});if(o&&++c===5){u.m=1;save();chk()}};
+  $$('[data-l]',el).forEach(x=>x.onclick=()=>{a?.classList.remove('sel');a=x;x.classList.add('sel');tr()});$$('[data-r]',el).forEach(x=>x.onclick=()=>{b?.classList.remove('sel');b=x;x.classList.add('sel');tr()});
+  $('#tx').oninput=e=>{u.t=e.target.value;save();chk()};chk();
+  const failed=()=>{if($('#yt')||$('.pl iframe')){u.nw=1;save();chk()}};
+  loadApi().then(()=>{if(location.hash!=='#v-'+id||!$('#yt'))return;
+    player=new YT.Player('yt',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,playsinline:1,modestbranding:1,cc_load_policy:1,cc_lang_pref:'en',start:u.ok?0:Math.floor(u.p||0)},events:{onError:failed,onReady(){let last=null;
+      tick=setInterval(()=>{try{const t=player.getCurrentTime(),D=player.getDuration();if(player.getPlayerState()===1&&D){if(last!=null){const x=t-last;if(x>0&&x<3){u.s=(u.s||0)+x;u.w=Math.min(1,u.s/D);u.p=t;if(u.nw)delete u.nw;save();chk()}}last=t}else last=null}catch(e){}},1000)}}})}).catch(failed);
+}
+function route(){stop();let h=location.hash.slice(1);if(h==='ustoz'){S.all=S.all?0:1;save();toast(S.all?'Ustoz rejimi yoqildi: hammasi ochiq.':'Ustoz rejimi o‘chirildi.');history.replaceState(null,'',location.pathname);h=''}
+  let d=h.startsWith('v-')&&DATA.find(x=>x[1]===h.slice(2));if(d&&!open(d)){toast('Bu hikoya hali yopiq. Avval oldingisini tugating.');history.replaceState(null,'',location.pathname);d=null;if(!$('#home').hidden)return}
+  $('#home').hidden=!!d;$('#one').hidden=!d;if(d){one(d);scrollTo(0,0)}else{$('#one').innerHTML='';home()}}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
