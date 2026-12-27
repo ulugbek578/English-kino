@@ -24,3 +24,15 @@ const ol=learn;learn=()=>{ol();$("h1").textContent="Grammar topshiriq"};
 const oo=open_;open_=i=>{oo(i);const f=$("#add"),h=f.onsubmit;f.onsubmit=e=>{h(e);const m=$("#msg");m.textContent=m.textContent.replace("Mashq →","Grammar topshiriq →")}};
 if(!inner)home();
 })();
+/* Bugungi darsim (bugun.js): ilova shu sahifadan ochiladi. bugun.js yuklanmasa, Kino ochiladi. */
+(()=>{
+const S=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+const q=S("ek_qayt"),so=new URLSearchParams(location.search).get("tab");S("ek_qayt",null);
+const b=document.createElement("button");b.dataset.tab="bugun";b.innerHTML="<i>🏠</i>Bugun";document.querySelector("nav").prepend(b);
+const oh=home;home=()=>tab!=="bugun"?oh():window.bugun?bugun():show(`<h1>Bugungi darsim</h1><p class="sub">Yuklanmoqda…</p>`,false);
+document.addEventListener("click",e=>{if(tab==="serial"&&e.target.closest("[data-mult]"))S("ek_qayt","serial")},true);
+if(q!=="serial"&&(!so||q==="bugun"))tab="bugun";
+addEventListener("DOMContentLoaded",()=>{if(q==="bugun")tab="bugun";
+  document.head.append(Object.assign(document.createElement("script"),{src:"bugun.js?v=1",onerror:()=>{b.remove();if(tab==="bugun"){tab="serial";home()}}}))});
+home();
+})();
