@@ -11,7 +11,7 @@ let me=load("ek_me",null),sent=load("ek_sent",{}),busy=0,per="w",wait=0;
 const P={d:"Bugun",w:"Hafta",m:"Oy",y:"Yil"};
 const st=document.createElement("style");st.textContent=`#rw{display:flex;gap:8px;justify-content:flex-end;margin:0 0 14px}#rk,#ad{background:var(--up);border:2px solid var(--main);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700;min-height:44px}#rk b{color:var(--main)}
 .rt{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}.rt>b:first-child{min-width:38px;font-size:22px;text-align:center}.rt span{flex:1;min-width:0}.rt small{display:block;color:var(--soft);font-size:14px}.rt i{font-style:normal;font-weight:800;color:var(--main);font-size:19px}.rt.me{outline:2px solid var(--main)}
-.rf .two{gap:12px}.rf label{display:block}.at{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.at div{background:var(--card);border-radius:14px;padding:12px 14px}.at b{display:block;font-size:26px;color:var(--main)}.gate #rw{display:none}button.rt{width:100%;text-align:left}
+.rf .two{gap:12px}.rf label{display:block}.at{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.at div{background:var(--card);border-radius:14px;padding:12px 14px}.at b{display:block;font-size:26px;color:var(--main)}.gate #rw,.gate nav{display:none}button.rt{width:100%;text-align:left}
 .rf input,.rf select,.rf textarea{font:inherit;color:inherit;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 14px}`;document.head.append(st);
 const rw=document.createElement("div");rw.id="rw";rw.innerHTML=`<button id="ad" hidden>⚙️ Admin</button><button id="rk"></button>`;document.querySelector("#app").before(rw);const bt=$("#rk"),ad=$("#ad");
 const pill=()=>{bt.innerHTML=me?`🏆 <b>${me.w}</b> ball bu hafta`:"🏆 Reyting";ad.hidden=!(me&&me.adm)};
@@ -41,10 +41,10 @@ function form(first){first=first===true;const m=me||{};own=first?1:2;
   show(`${first?"":back}<h1>${first?"👋 Keling, tanishamiz!":"Ma'lumotlarim"}</h1><p class="sub">${first?"Darslarni boshlash uchun o'zingizni tanishtiring.":"Xato yozgan bo'lsangiz, to'g'rilang."}</p><form class="rf"><label>Ismingiz<input name="ism" maxlength="20" required autocomplete="given-name" value="${esc(m.ism||"")}"></label><label>Familiyangiz<input name="fam" maxlength="24" required autocomplete="family-name" value="${esc(m.fam||"")}"></label>${cls(m.sinf)}<label>Telefon raqamingiz (yoki ota-onangizniki)<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="90 123 45 67" required autocomplete="tel" value="${esc(tel(m.tel))}"></label><p class="meta" style="margin-bottom:12px">Telefon va to'liq familiyangizni faqat ustoz ko'radi. Reytingda "Aziza K." shaklida chiqadi.</p><button class="btn">${first?"🚀 Boshlash":"Saqlash"}</button><p id="fe" role="status"></p></form>`,!first);own=0;
   $(".rf").onsubmit=async e=>{e.preventDefault();const f=e.target,o=$("#fe"),b=f.querySelector(".btn");b.disabled=true;o.textContent="Saqlanmoqda…";
     try{const r=await call({act:"reg",ism:f.ism.value,fam:f.fam.value,sinf:sinf(f),tel:f.tel.value});
-      if(r.me){put(r.me);if(first){sync();if(tab==="learn"||tab==="read")home();else board()}else board();return}o.textContent=err(r);if(first&&!["ism","tel"].includes(r.err))skip(o)}
+      if(r.me){put(r.me);if(first){sync();home()}else board();return}o.textContent=err(r);if(first&&!["ism","tel"].includes(r.err))skip(o)}
     catch(x){o.textContent="Ulanib bo'lmadi. Internetni tekshiring.";if(first)skip(o)}b.disabled=false}}
-/* Videolar ro'yxatsiz ochiq; grammatika, o'qish va reyting uchun ro'yxat kerak */
-const need=()=>init()&&!me&&!free&&(tab==="learn"||tab==="read");let free=0,own=0;
+/* Telegramda kirgan har kim avval ro'yxatdan o'tadi */
+const need=()=>init()&&!me&&!free;let free=0,own=0;
 const os=show;show=(h,i)=>{if(need()&&!own)return form(true);document.body.classList.toggle("gate",own===1);os(h,i)};
 function skip(o){o.insertAdjacentHTML("beforeend",`<button type="button" class="btn alt" id="sk">Hozircha ro'yxatsiz kirish</button>`);$("#sk").onclick=()=>{free=1;home()}}
 /* ---------- Admin panel (ruxsatni server tekshiradi) ---------- */
@@ -83,7 +83,7 @@ async function board(){
 bt.onclick=board;ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
 let tr=0;(async function go(){if(!init()){if(tr++<20)setTimeout(go,300);return}
-  let r=null;try{r=await call({act:"me"})}catch(e){}
+  if(need())form(true);let r=null;try{r=await call({act:"me"})}catch(e){}
   if(r&&r.me){put(r.me);if(document.body.classList.contains("gate"))home();sync()}
-  else if(r&&r.err==="reg"){me=null;sent={};save("ek_sent",sent);localStorage.removeItem("ek_me");pill();if(need())form(true)}})();
+  else if(r&&r.err==="reg"){me=null;sent={};save("ek_sent",sent);localStorage.removeItem("ek_me");pill();if(need()&&!document.body.classList.contains("gate"))form(true)}})();
 })();
