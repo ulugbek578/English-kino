@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Kino</title>
+<script src="https://telegram.org/js/telegram-web-app.js" async onload="initTelegram()"></script>
+<style>
+:root{--bg:#eef3f7;--card:#fff;--ink:#132a3a;--soft:#53697a;--line:#d3dee6;--main:#0b6e75;--on:#fff;--tint:#d9eeee;--sun:#ffc93c;--ok:#1d7a46;--okbg:#dcf3e4;--no:#b3362b;--nobg:#fbe3e0}
+:root.dark{--bg:#0f1c25;--card:#1a2b37;--ink:#eaf2f6;--soft:#a3b7c4;--line:#30444f;--main:#5cc4c8;--on:#08262a;--tint:#173d44;--ok:#7fdba2;--okbg:#173b28;--no:#ff9d92;--nobg:#472321}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px calc(92px + env(safe-area-inset-bottom));max-width:640px;margin:auto;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;padding:0;border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.3;margin:24px 0 10px}
+.sub{color:var(--soft);margin:6px 0 18px}
+.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.pad{padding:14px 16px}
+.poster{height:112px;display:flex;align-items:center;justify-content:center;font-size:58px;border-top:10px dashed #ffffffa0;border-bottom:10px dashed #ffffffa0}
+.name{font-weight:750;font-size:18px;display:block}
+.meta{color:var(--soft);font-size:14px;display:block}
+.row{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--main);font-weight:800;display:grid;place-items:center}
+.done .num{background:var(--main);color:var(--on)}
+.btn{display:block;width:100%;min-height:50px;padding:12px 16px;border-radius:12px;background:var(--main);color:var(--on);font-weight:700;text-align:center;margin:12px 0}
+.btn.alt{background:var(--tint);color:var(--main)}
+.back{min-height:44px;color:var(--main);font-weight:700}
+.word{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.word:last-child{border:0}
+.word>div{flex:1;min-width:0}.word b{display:block}.word span{color:var(--soft)}
+.say{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tint);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.chip.on{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700}
+input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.ex{border-top:1px solid var(--line);padding:10px 0}.ex span{display:block;color:var(--soft)}
+.opt{display:block;width:100%;min-height:48px;padding:10px 14px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.opt.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:700}
+.opt.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+.flash{width:100%;min-height:230px;border-radius:18px;background:var(--main);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:32px;font-weight:800}
+.flash small{font-size:15px;font-weight:500;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:210px;min-height:64px;text-align:center;font-size:14px;color:var(--soft)}
+nav button i{display:block;font-style:normal;font-size:22px;line-height:1.2}
+nav button.on{color:var(--main);font-weight:800;box-shadow:inset 0 3px var(--main)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Bo'limlar">
+<button data-tab="films"><i>🎬</i>Kino</button>
+<button data-tab="lessons"><i>📘</i>Darslar</button>
+<button data-tab="words"><i>🔤</i>Lug'at</button>
+</nav>
+<script>
+/* ============ KONTENT: shu yerni o'zgartirasiz ============
+   KINO:  url = video sahifasi. YouTube videoni ilova ichida ko'rsatish uchun
+          yt:"VIDEO_ID" qo'shing (youtube.com/watch?v= dan keyingi qism).
+   SAVOL: ["savol", ["javob1","javob2","javob3"], to'g'ri javob raqami (0 dan)] */
+const FILMS=[
+{t:"Big Buck Bunny",e:"🐰",c:"#7fc97a",lv:"Boshlang'ich",len:"10 daqiqa",by:"Blender Foundation",url:"https://studio.blender.org/films/big-buck-bunny",
+ d:"Katta va mehribon quyon hamda uni bezovta qiladigan uchta kichik hayvon haqida multfilm. Gap deyarli yo'q, shuning uchun ko'rganingizni o'zingiz inglizcha aytasiz.",
+ w:[["rabbit","quyon"],["butterfly","kapalak"],["forest","o'rmon"],["apple","olma"],["angry","jahldor"],["kind","mehribon"]],
+ q:[["Who is the main character?",["A big rabbit","A small cat","A bird"],0],["Where does the rabbit live?",["In a city","In the forest","At school"],1],["How many small animals are bad to him?",["One","Two","Three"],2]]},
+{t:"Dick Whittington",e:"🐈",c:"#f2b75c",lv:"Boshlang'ich",len:"Qisqa hikoya",by:"British Council",url:"https://learnenglishkids.britishcouncil.org/listen-watch/short-stories/dick-whittington",
+ d:"Londonga borgan kambag'al bola va uning mushugi haqidagi ingliz ertagi. Sahifada mashqlar ham bor.",
+ w:[["poor","kambag'al"],["rich","boy"],["cat","mushuk"],["rat","kalamush"],["ship","kema"],["bell","qo'ng'iroq"]],
+ q:[["Which city does Dick go to?",["Paris","London","Tashkent"],1],["Which animal helps Dick?",["A dog","A horse","A cat"],2],["What is the opposite of \"poor\"?",["Rich","Small","Old"],0]]},
+{t:"Caminandes: Llama Drama",e:"🦙",c:"#e79a7b",lv:"Boshlang'ich",len:"Juda qisqa",by:"Blender Foundation",url:"https://studio.blender.org/films/",
+ d:"Yo'lni kesib o'tmoqchi bo'lgan lama haqida kulgili multfilm. Ochilgan ro'yxatdan \"Caminandes\" nomini toping.",
+ w:[["llama","lama"],["road","yo'l"],["cross","kesib o'tmoq"],["car","mashina"],["funny","kulgili"],["careful","ehtiyotkor"]],
+ q:[["What animal is in the film?",["A llama","A lion","A fish"],0],["What does it want to do?",["Swim","Cross the road","Read"],1],["\"Careful\" means…",["kulgili","tez","ehtiyotkor"],2]]},
+{t:"Starting Out",e:"☕",c:"#86b6e0",lv:"A1–A2",len:"Serial",by:"British Council",url:"https://learnenglish.britishcouncil.org/general-english/video-series/starting-out",
+ d:"Julia va Sammy haqidagi serial. 1-qismdan boshlang: unda ular tanishadi. Kundalik iboralar uchun juda foydali.",
+ w:[["meet","tanishmoq, uchrashmoq"],["neighbour","qo'shni"],["friend","do'st"],["flat","kvartira"],["job","ish"],["Nice to meet you","Tanishganimdan xursandman"]],
+ q:[["Who are the main characters?",["Tom and Ann","Julia and Sammy","Ben and Lucy"],1],["What do you say when you meet someone?",["Nice to meet you","Good night","Goodbye"],0],["A \"neighbour\" lives…",["on the moon","in another country","near you"],2]]},
+{t:"Short stories",e:"📖",c:"#c5a3dc",lv:"Bolalar uchun",len:"To'plam",by:"British Council",url:"https://learnenglishkids.britishcouncil.org/listen-watch/short-stories",
+ d:"Bolalar uchun ko'plab video hikoyalar. Bittasini tanlang, ko'ring va do'stingizga uch gap bilan aytib bering.",
+ w:[["story","hikoya"],["once upon a time","bir bor ekan"],["hero","qahramon"],["beginning","boshi"],["end","oxiri"],["favourite","sevimli"]],
+ q:[["Stories often begin with…",["Goodbye","Once upon a time","See you"],1],["The \"hero\" is…",["the main character","a place","a colour"],0],["The opposite of \"beginning\" is…",["story","hero","end"],2]]}
+];
+const LESSONS=[
+{t:"To be: am / is / are",r:"I bilan am, he / she / it bilan is, you / we / they bilan are ishlatiladi. Inkorda not qo'shiladi.",x:[["I am a student.","Men o'quvchiman."],["She is happy.","U xursand."],["They are not at home.","Ular uyda emas."]],
+ q:[["She ___ my friend.",["am","is","are"],1],["We ___ in the classroom.",["are","is","am"],0],["I ___ not hungry.",["is","are","am"],2]]},
+{t:"Can / can't",r:"Qo'limizdan keladigan ish uchun can, kelmaydigani uchun can't ishlatamiz. Undan keyin fe'l o'zgarmaydi.",x:[["I can swim.","Men suza olaman."],["He can't drive.","U mashina hayday olmaydi."],["Can you sing?","Qo'shiq ayta olasanmi?"]],
+ q:[["A fish can ___.",["swims","swim","swimming"],1],["A baby ___ drive a car.",["can't","can","is"],0],["___ you play chess?",["Are","Is","Can"],2]]},
+{t:"Present Simple",r:"Odat va doimiy ishlar uchun. He / she / it bilan fe'lga -s yoki -es qo'shiladi. Inkor: don't / doesn't.",x:[["I drink tea every day.","Men har kuni choy ichaman."],["She plays tennis.","U tennis o'ynaydi."],["He doesn't like milk.","U sutni yoqtirmaydi."]],
+ q:[["My brother ___ football.",["play","playing","plays"],2],["They ___ like fish.",["don't","doesn't","isn't"],0],["___ she live here?",["Do","Does","Is"],1]]},
+{t:"Present Continuous",r:"Hozir bo'layotgan ish uchun: am / is / are + fe'l + -ing.",x:[["I am reading now.","Men hozir o'qiyapman."],["It is raining.","Yomg'ir yog'yapti."],["Are you listening?","Tinglayapsanmi?"]],
+ q:[["Look! The cat ___.",["sleeps","is sleeping","sleep"],1],["They ___ playing now.",["is","am","are"],2],["I am ___ a letter.",["writing","write","writes"],0]]},
+{t:"Was / were",r:"To be ning o'tgan zamoni. I / he / she / it bilan was, you / we / they bilan were.",x:[["I was at school yesterday.","Men kecha maktabda edim."],["We were tired.","Biz charchagan edik."],["Was it cold?","Sovuqmidi?"]],
+ q:[["She ___ ill yesterday.",["were","was","is"],1],["They ___ at the park.",["were","was","am"],0],["___ you at home last night?",["Was","Are","Were"],2]]},
+{t:"Past Simple",r:"O'tgan ish uchun. Ko'p fe'llarga -ed qo'shiladi, ba'zilari o'zgaradi: go – went, see – saw. Did yoki didn't dan keyin fe'l asl holatda turadi.",x:[["I watched a film.","Men kino ko'rdim."],["She went to London.","U Londonga bordi."],["We didn't see him.","Biz uni ko'rmadik."]],
+ q:[["I ___ TV yesterday.",["watched","watch","watching"],0],["He ___ to school yesterday.",["goed","go","went"],2],["They didn't ___ the film.",["saw","see","seen"],1]]},
+{t:"Savol so'zlari",r:"Who – kim, What – nima, Where – qayer, When – qachon, Why – nega, How – qanday.",x:[["Where do you live?","Qayerda yashaysan?"],["Why are you sad?","Nega xafasan?"],["When is your birthday?","Tug'ilgan kuning qachon?"]],
+ q:[["___ is your name?",["Who","What","When"],1],["___ is she? – In the garden.",["Where","Why","How"],0],["___ are you late? – Because I missed the bus.",["When","Where","Why"],2]]},
+{t:"Film haqida gapirish",r:"Film haqida to'rt gap bilan ayting: nomi, kim haqida, qayeri yoqdi va fikringiz.",x:[["The film is about a rabbit.","Film quyon haqida."],["My favourite character is the cat.","Sevimli qahramonim — mushuk."],["I liked it because it was funny.","Menga yoqdi, chunki kulgili edi."]],
+ q:[["The film is ___ a boy.",["about","on","at"],0],["I liked it ___ it was funny.",["but","because","or"],1],["My favourite ___ is the cat.",["character","film","story"],0]]}
+];
+const WORDS={
+"Kino":[["film","film, kino"],["actor","aktyor"],["cartoon","multfilm"],["scene","sahna"],["subtitle","subtitr"],["screen","ekran"],["ticket","chipta"],["cinema","kinoteatr"],["character","qahramon, personaj"],["ending","film oxiri"]],
+"Oila":[["mother","ona"],["father","ota"],["sister","opa, singil"],["brother","aka, uka"],["grandmother","buvi"],["grandfather","bobo"],["aunt","xola, amma"],["uncle","amaki, tog'a"],["cousin","amakivachcha, xolavachcha"],["parents","ota-ona"]],
+"Maktab":[["teacher","o'qituvchi"],["pupil","o'quvchi"],["lesson","dars"],["book","kitob"],["pencil","qalam"],["desk","parta"],["homework","uy vazifasi"],["break","tanaffus"],["question","savol"],["answer","javob"]],
+"Hayvonlar":[["dog","it"],["horse","ot"],["sheep","qo'y"],["cow","sigir"],["bird","qush"],["fish","baliq"],["bear","ayiq"],["wolf","bo'ri"],["fox","tulki"],["lion","sher"]],
+"Ovqat":[["bread","non"],["water","suv"],["milk","sut"],["meat","go'sht"],["rice","guruch"],["egg","tuxum"],["cheese","pishloq"],["soup","sho'rva"],["fruit","meva"],["vegetable","sabzavot"]],
+"Hislar":[["happy","xursand"],["sad","xafa"],["tired","charchagan"],["afraid","qo'rqqan"],["surprised","hayron"],["bored","zerikkan"],["proud","g'ururlangan"],["shy","uyatchan"],["brave","jasur"],["calm","xotirjam"]],
+"Fe'llar":[["go","bormoq"],["come","kelmoq"],["see","ko'rmoq"],["listen","tinglamoq"],["speak","gapirmoq"],["read","o'qimoq"],["write","yozmoq"],["help","yordam bermoq"],["learn","o'rganmoq"],["remember","eslamoq"]],
+"Shahar":[["street","ko'cha"],["shop","do'kon"],["hospital","shifoxona"],["library","kutubxona"],["park","bog', park"],["bridge","ko'prik"],["station","bekat, vokzal"],["market","bozor"],["museum","muzey"],["hotel","mehmonxona"]]
+};
+/* ============ KONTENT TUGADI ============ */
+
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem("ek_done"))||{}}catch(e){}
+const mark=k=>{done[k]=1;try{localStorage.setItem("ek_done",JSON.stringify(done))}catch(e){}};
+let tg=null,tab="films",topic=Object.keys(WORDS)[0],inner=false;
+
+function initTelegram(){
+  tg=window.Telegram&&Telegram.WebApp;if(!tg||!tg.initData){tg=null;return}
+  tg.ready();tg.expand();theme();tg.onEvent("themeChanged",theme);
+  if(tg.isVersionAtLeast("6.1")){tg.BackButton.onClick(home);if(inner)tg.BackButton.show()}
+}
+function theme(){const dark=tg?tg.colorScheme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",dark)}
+theme();
+function show(html,isInner){
+  inner=isInner;app.innerHTML=html;scrollTo(0,0);
+  document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+  if(tg&&tg.isVersionAtLeast("6.1"))tg.BackButton[isInner?"show":"hide"]();
+}
+function openLink(u){tg?tg.openLink(u):window.open(u,"_blank","noopener")}
+const canSay="speechSynthesis" in window;
+function say(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}
+const wordRow=w=>`<div class="word"><div><b lang="en">${esc(w[0])}</b><span>${esc(w[1])}</span></div>${canSay?`<button class="say" data-say="${esc(w[0])}" aria-label="${esc(w[0])}: tinglash">🔊</button>`:""}</div>`;
+const back=`<button class="back" data-home>← Orqaga</button>`;
+
+function home(){({films:filmsHome,lessons:lessonsHome,words:wordsHome})[tab]()}
+function filmsHome(){show(`<h1>Kino ko'rib o'rganamiz</h1><p class="sub">Avval so'zlar, keyin film, oxirida savollar.</p>`+FILMS.map((f,i)=>`<button class="card" data-film="${i}"><span class="poster" style="background:${f.c}">${f.e}</span><span class="pad" style="display:block"><span class="name">${esc(f.t)}${done["f"+f.t]?" ✅":""}</span><span class="meta">${esc(f.lv)}, ${esc(f.len)}</span></span></button>`).join(""),false)}
+function film(i){const f=FILMS[i];show(`${back}<h1>${esc(f.t)}</h1><p class="sub">${esc(f.d)}</p>
+<h2>1. Avval so'zlarni o'rganing</h2><div class="card pad">${f.w.map(wordRow).join("")}</div>
+<h2>2. Filmni ko'ring</h2><p class="meta">Manba: ${esc(f.by)}</p>${f.yt?`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}" title="${esc(f.t)}" allow="fullscreen; encrypted-media" allowfullscreen></iframe>`:`<button class="btn" data-link="${esc(f.url)}">Filmni ochish</button>`}
+<h2>3. Savollarga javob bering</h2><div id="quiz"></div>`,true);quiz(f.q,"f"+f.t)}
+function lessonsHome(){const n=LESSONS.filter(l=>done["l"+l.t]).length;show(`<h1>Darslar</h1><p class="sub">${LESSONS.length} darsdan ${n} tasi tugatildi.</p>`+LESSONS.map((l,i)=>{const d=done["l"+l.t];return`<button class="card pad ${d?"done":""}" data-lesson="${i}"><span class="row"><span class="num">${d?"✓":i+1}</span><span class="name">${esc(l.t)}</span></span></button>`}).join(""),false)}
+function lesson(i){const l=LESSONS[i];show(`${back}<h1>${esc(l.t)}</h1><p style="margin:12px 0 16px">${esc(l.r)}</p><div class="card pad">${l.x.map(wordRow).join("")}</div><h2>Mashq</h2><div id="quiz"></div>`,true);quiz(l.q,"l"+l.t)}
+function quiz(qs,key){
+  let left=qs.length,score=0;const box=$("#quiz");
+  box.innerHTML=qs.map((q,i)=>`<div class="card pad" data-q="${i}"><b lang="en">${i+1}. ${esc(q[0])}</b>${q[1].map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}</div>`).join("")+`<p id="res" role="status" style="font-weight:700"></p>`;
+  box.onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;
+    const c=b.closest("[data-q]"),a=qs[c.dataset.q][2],opts=c.querySelectorAll(".opt");
+    opts.forEach(o=>o.disabled=true);opts[a].classList.add("ok");opts[a].textContent+=" ✓";
+    if(+b.dataset.o===a)score++;else{b.classList.add("no");b.textContent+=" ✗"}
+    if(!--left){mark(key);$("#res").textContent=`Natija: ${qs.length} tadan ${score} ta to'g'ri.`+(score===qs.length?" Zo'r!":" Xatolarni ko'rib chiqing.")}}
+}
+function wordsHome(){show(`<h1>Lug'at</h1><p class="sub">Inglizcha yoki o'zbekcha so'z yozing.</p><input id="find" type="search" placeholder="So'z qidirish" aria-label="So'z qidirish" autocomplete="off"><div id="list"></div>`,false);
+  $("#find").oninput=e=>list(e.target.value);list("")}
+const norm=s=>s.toLowerCase().replace(/[ʻʼ‘’`]/g,"'").trim();
+function list(v){v=norm(v);
+  if(!v){$("#list").innerHTML=`<div class="chips">${Object.keys(WORDS).map(t=>`<button class="chip ${t===topic?"on":""}" data-topic="${esc(t)}" aria-pressed="${t===topic}">${esc(t)}</button>`).join("")}</div><button class="btn" data-cards>Kartochka bilan yodlash</button><div class="card pad">${WORDS[topic].map(wordRow).join("")}</div>`;return}
+  const all=[...new Map([...Object.values(WORDS).flat(),...FILMS.flatMap(f=>f.w)].map(w=>[w[0],w])).values()];
+  const r=all.filter(w=>norm(w.join(" ")).includes(v));
+  $("#list").innerHTML=r.length?`<div class="card pad" style="margin-top:12px">${r.map(wordRow).join("")}</div>`:`<p style="margin-top:16px">Bu so'z hali lug'atda yo'q. Boshqa so'zni yozib ko'ring.</p>`}
+function cards(){
+  const q=WORDS[topic].slice(),total=q.length;for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}
+  let open=false;
+  const draw=()=>{if(!q.length){show(`${back}<h1>Barakalla!</h1><p class="sub">"${esc(topic)}" mavzusidagi ${total} ta so'zni esladingiz. Ertaga yana takrorlang.</p><button class="btn" data-cards>Yana takrorlash</button>`,true);return}
+    show(`${back}<h1>${esc(topic)}</h1><p class="sub">Eslangan: ${total-q.length} / ${total}</p><button class="flash" id="flip"><span>${esc(q[0][open?0:1])}</span><small>${open?esc(q[0][1]):"Inglizchasini ayting, keyin bosing"}</small></button>${open?`<div class="two"><button class="btn alt" id="again">Esimda yo'q</button><button class="btn" id="know">Esladim</button></div>`:""}`,true);
+    $("#flip").onclick=()=>{if(!open){open=true;draw();if(canSay)say(q[0][0])}};
+    if(open){$("#again").onclick=()=>{q.push(q.shift());open=false;draw()};$("#know").onclick=()=>{q.shift();open=false;draw()}}};
+  draw()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;home()}else if("home" in d)home();else if(d.film)film(+d.film);else if(d.lesson)lesson(+d.lesson);
+  else if(d.link)openLink(d.link);else if(d.say)say(d.say);else if(d.topic){topic=d.topic;list("")}else if("cards" in d)cards()});
+home();
+</script>
+</body>
+</html>
