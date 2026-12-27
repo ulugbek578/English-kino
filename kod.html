@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kodni nusxalash</title>
+<style>body{font:20px/1.5 sans-serif;background:#0d1420;color:#fff;text-align:center;padding:24px}button{font-size:26px;font-weight:700;padding:26px;width:100%;max-width:480px;border:0;border-radius:18px;background:#ffb838;color:#111}textarea{width:100%;max-width:480px;height:120px;margin-top:24px;font-size:12px}#s{font-size:22px;min-height:70px}</style>
+<h2>Server kodi</h2><p id="s">Yuklanmoqda…</p><button id="b" disabled>📋 NUSXALASH</button><br><textarea id="t" readonly></textarea>
+<script>
+const $=i=>document.getElementById(i),id=(location.hash.match(/^#([\w-]{30,60})$/)||[])[1];
+fetch("server/Code.gs?"+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(c=>{
+if(!id)throw 0;
+if(c.includes("var JADVAL"))c=c.replace("JADVAL = ''","JADVAL = '"+id+"'");
+else c=c.replace("/** @OnlyCurrentDoc */\n","").replace("var ZONE =","var JADVAL = '"+id+"'; // Google Jadval ID raqami\nvar ZONE =").replace("var b = SpreadsheetApp.getActiveSpreadsheet(),","var b = JADVAL ? SpreadsheetApp.openById(JADVAL) : SpreadsheetApp.getActiveSpreadsheet(),");
+$("t").value=c;$("b").disabled=false;$("s").textContent="Pastdagi sariq tugmani bosing 👇"}).catch(()=>$("s").textContent="Kod yuklanmadi. Claude yuborgan havolani qayta bosing.");
+$("b").onclick=async()=>{const t=$("t");let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}
+$("s").textContent=ok?"✅ Nusxalandi! Endi Apps Script oynasiga qaytib, joylashtiring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}
+</script></html>
