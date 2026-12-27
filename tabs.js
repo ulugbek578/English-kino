@@ -9,9 +9,11 @@ join("podkast","ted","Podkast va TED","Yo'lda tinglang yoki katta g'oyalarni tom
 const name=(t,i,n)=>{document.querySelector(`nav [data-tab="${t}"]`).innerHTML=`<i>${i}</i>${n}`};
 name("serial","🎬","Kino, serial");name("podkast","🎧","Podkast, TED");name("learn","📚","Grammar topshiriq");
 const st=document.createElement("style");st.textContent="nav button{line-height:1.2}";document.head.append(st);
-/* Multfilm darslari: masha.html. Qismlar tartib bilan ochiladi, har biri uchun 10 ball (rating.js o'zi yuboradi). */
-const mult=()=>{const n=load("mult50",{}).done||0;return`<h2>Multfilm darslari</h2><p class="sub">Qismni ko'ring, 4 ta vazifani bajaring, shunda keyingi qism qulfi ochiladi.</p><button class="card ${n>=50?"done":""}" data-mult><span class="row"><span class="num">${n>=50?"✓":"🐻"}</span><span><span class="name" lang="en">Masha and The Bear</span><span class="meta">${n} / 50 qism tugadi${n<50?`. Navbatda: ${n+1}-qism`:""}</span></span></span></button>`};
-document.addEventListener("click",e=>{const x=e.target.closest("[data-mult]");if(x)location.href="masha.html"});
+/* Multfilm darslari: gogo.html va masha.html. Qismlar tartib bilan ochiladi, har biri uchun 10 ball (rating.js o'zi yuboradi). */
+let gogo=0;fetch("gogo.html",{method:"HEAD"}).then(r=>{gogo=r.ok;if(gogo&&tab==="serial"&&!inner)home()}).catch(()=>{});
+const karta=(f,k,N,b,t,z)=>{const n=load(k,{}).done||0;return`<button class="card ${n>=N?"done":""}" data-mult="${f}"><span class="row"><span class="num">${n>=N?"✓":b}</span><span><span class="name" lang="en">${t}</span>${z?`<span class="meta" style="color:var(--main);font-weight:700">${z}</span>`:""}<span class="meta">${n} / ${N} qism tugadi${n<N?`. Navbatda: ${n+1}-qism`:""}</span></span></span></button>`};
+const mult=()=>`<h2>Multfilm darslari</h2><p class="sub">Qismni ko'ring, 4 ta vazifani bajaring, shunda keyingi qism qulfi ochiladi.</p>`+(gogo?karta("gogo.html","gogo39",39,"🐲","Gogo Loves English","🌱 Boshlang'ich o'quvchilar uchun"):"")+karta("masha.html","mult50",50,"🐻","Masha and The Bear","");
+document.addEventListener("click",e=>{const x=e.target.closest("[data-mult]");if(x)location.href=x.dataset.mult});
 addEventListener("pageshow",e=>{if(e.persisted&&tab==="serial")location.reload()});
 media=()=>{
   const M=MEDIA[tab],f=M.items[0];let k=0;
