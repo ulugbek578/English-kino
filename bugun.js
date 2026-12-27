@@ -42,6 +42,10 @@ const st=document.createElement("style");st.textContent=`.b-t{display:flex;align
 .b-c{display:block;width:100%;background:var(--card);border:2px solid transparent;border-radius:18px;padding:16px;margin-bottom:12px}.b-c.nav{border-color:var(--main)}.b-c .e{flex:none;width:54px;height:54px;border-radius:16px;background:var(--up);display:grid;place-items:center;font-size:29px}.b-c.done .e{background:var(--ok);color:#06281a;font-weight:800}.b-c .name{font-size:19px}.b-c.done .name{color:var(--soft)}.b-c .btn{margin:14px 0 0}
 .b-z{background:var(--okbg);border-radius:18px;padding:18px;margin-bottom:14px}.b-z b{display:block;font-size:22px;color:var(--ok)}.b-d{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.b-d button{background:var(--card);border:2px solid transparent;border-radius:14px;min-height:60px;padding:8px 4px;text-align:center;font-weight:700;font-size:14px}.b-d small{display:block;font-weight:400;color:var(--soft);font-size:13px}.b-d .on{border-color:var(--main)}
 nav [data-tab]{padding:0 1px;overflow-wrap:normal}@media(max-width:480px){nav button{font-size:10.5px!important}}`;document.head.append(st);
+/* Vocabulary (vocabulary.html): Bugun sahifasida va "Lug'at" ichida turadi */
+const VQ=["s","j","e","g","h","t"],lugat=()=>{const V=load("voc-1",{}).d||{};let n=1,k=0;for(let i=1;i<=30;i++)if(VQ.every(q=>V[i]&&V[i][q]))k++;while(n<30&&VQ.every(q=>V[n]&&V[n][q]))n++;const b=V[n]?VQ.filter(q=>V[n][q]).length:0;
+  return`<h2>Bugungi lug'at</h2><button class="b-c" data-voc><span class="row"><span class="e">📒</span><span><span class="name">Vocabulary</span><span class="meta">${k===30?"Hammasi tugadi! O'yinlar bilan takrorlang":b?`${n}-kun: ${b} / 6 bajarildi`:`${n}-kun: 10 ta yangi so'z va ibora`}</span></span></span></button>`};
+const ln=learn;learn=()=>{ln();const f=mode==="words"&&$("#find");if(f)f.insertAdjacentHTML("beforebegin",lugat().replace("Bugungi lug'at","Har kuni 10 ta so'z")+"<h2>Mavzular bo'yicha lug'at</h2>")};
 window.bugun=()=>{
   let P=load("ek_bugun",null);olov(P);const d=daraja();
   if(!P||P.k!==sana()||P.d!==d||!P.L.length){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
@@ -50,12 +54,12 @@ window.bugun=()=>{
   (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, pastdagi bo'limlardan tanlang.":"Pastdagi bo'limlardan istaganingizni takrorlang."}</p></div>`
     :`<p class="sub" style="margin-bottom:4px">Bugungi ${N} ta vazifa. Bajarildi: ${n} / ${N}</p><div class="b-p"><i style="width:${n/N*100}%"></i></div>`)+
   P.L.map((t,i)=>`<button class="b-c ${ok[i]?"done":i===nx?"nav":""}" data-bv="${i}"><span class="row"><span class="e">${ok[i]?"✓":t.b}</span><span><span class="name">${esc(t.n)}</span><span class="meta">${ok[i]?"Bajarildi":esc(t.s)}</span></span></span>${i===nx?`<span class="btn">▶ Boshlash</span>`:""}</button>`).join("")+
-  `<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`,false)};
+  lugat()+`<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`,false)};
 /* Bugundan ochilgan dars tugagach yoki orqaga bosilganda yana Bugunga qaytamiz */
 let qayt=0;const oh=home;home=()=>{oh();if(qayt&&!inner&&tab!=="bugun"){qayt=0;tab="bugun";oh()}};
 const ket=u=>{try{sessionStorage.setItem("ek_qayt","bugun")}catch(e){}location.href=u};
 document.addEventListener("click",e=>{const x=e.target.closest("button");if(x&&x.dataset.tab)qayt=0},true);
-document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;
+document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;if("voc" in x.dataset)return ket("vocabulary.html");
   if(x.dataset.dar){save("ek_daraja",x.dataset.dar);home();return}
   if(!x.dataset.bv)return;const t=load("ek_bugun",{L:[]}).L[+x.dataset.bv];if(!t)return;
   if(t.y==="o"){const p=KURS[t.id];if(p.rev&&t.d%5===0){mark("rev"+t.d);ket("speed2.html#arcade")}else ket(p.f+matn(p,t.d))}
