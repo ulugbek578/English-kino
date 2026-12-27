@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Eslatma kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>🔔 Eslatma kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>Chapda "Fayllar" yonidagi <b>+</b> → <b>Skript</b>. Nomini <b>Eslatma</b> deb yozing.</li><li>Yangi fayl ichidagi yozuvni o'chirib, kodni joylashtiring. <b>Code.gs va Himoya ga tegmang.</b></li><li>💾 Saqlash belgisini bosing.</li><li>Tepadagi ro'yxatdan <b>eslatmaniYoqish</b> ni tanlab, <b>Ishga tushirish</b> ni bosing. Ruxsat so'rasa, o'z hisobingizni tanlab, ruxsat bering.</li><li>Telegramga "🔔 Eslatma yoqildi!" xabari va 3 ta namuna keladi. Tamom.</li></ol>
+<p>Qayta joylashtirish (Deploy) kerak emas. To'xtatish uchun <b>eslatmaniOchirish</b> ni ishga tushiring.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* ESLATMA. Bu fayl Code.gs va Himoya yonida turadi, ularni o'zgartirmaydi.
+   Har kuni ertalab va kechqurun o'quvchilarga Telegramda eslatma yuboradi.
+   Vaqt yoki matnni o'zgartirsangiz: saqlang va eslatmaniYoqish ni qayta ishga tushiring. */
+var ERTALAB_SOAT = 7;    // ertalabki eslatma: soat 7 atrofida
+var KECHQURUN_SOAT = 20; // kechki eslatma: soat 20 atrofida
+var DAM_KUNLARI = [];    // eslatma bormaydigan kunlar: 1 = dushanba ... 7 = yakshanba. Masalan [7]
+
+/* Matnlar har kuni almashadi. {ism} o'rniga o'quvchi ismi, {ball} o'rniga bugungi bali chiqadi */
+var ERTALAB = [
+  '☀️ Xayrli tong, {ism}!\n\nBugungi vazifalar esingizdan chiqmasin. Ilovada sizni 3 ta kichik vazifa kutyapti. 📚',
+  '🌤 Assalomu alaykum, {ism}! Xayrli tong!\n\nKuniga ozgina ingliz tili, bir yilda katta natija. Bugungi vazifadan boshlang! 💪',
+  '🌞 Hurmatli {ism}, xayrli tong!\n\nBugungi darsingiz tayyor. Bo\'sh vaqt topib, bajarib qo\'ying. ⭐',
+  '☀️ Good morning, {ism}!\n\nBugun yangi so\'z va yangi qoida o\'rganamiz. Vazifalar ilovada. 🚀',
+  '🌻 Xayrli tong, {ism}!\n\nBugun ham ball yig\'ib, reytingda yuqoriga chiqing! 🏆'
+];
+var BAJARDI = [
+  '🌙 Xayrli tun, {ism}!\n\nBugun {ball} ball yig\'dingiz. Barakalla! 👏 Yaxshi dam oling, ertaga davom etamiz.',
+  '⭐ {ism}, bugun zo\'r ishladingiz: {ball} ball!\n\nXayrli tun! Good night! 😴',
+  '🏆 Barakalla, {ism}! Bugungi natijangiz: {ball} ball.\n\nXayrli tun, ertaga ko\'rishguncha!'
+];
+var BAJARMADI = [
+  '🌙 Xayrli kech, {ism}!\n\nBugungi vazifalarni bajardingizmi? Hali natijangiz ko\'rinmayapti. Bitta mashq ham yetadi. 😊',
+  '✨ {ism}, bugungi vazifa sizni kutyapti.\n\nUxlashdan oldin 5 daqiqa ajratsangiz bo\'ldi. 📖',
+  '🌛 Hurmatli {ism}, bugun hali mashq qilmadingiz.\n\nBitta qisqa vazifa bajaring, keyin xotirjam dam oling. Xayrli tun!'
+];
+
+function eslatmaMatn_(L, r, ball, now) {
+  var kun = Math.floor((now.getTime() + 5 * 3600000) / 86400000);
+  return L[kun % L.length].split('{ism}').join(String(r[1]) || 'o\'quvchi').split('{ball}').join(ball);
+}
+/* Ustozga, rad etilgan va hali tasdiqlanmagan o'quvchiga yuborilmaydi */
+function eslatmaKimga_() {
+  return all_(sheet_()).filter(function (r) {
+    var h = String(r[23] || '').trim().toLowerCase();
+    return Number(r[0]) && !adm_(r) && (!h || h === 'ha');
+  });
+}
+function eslat_(kech) {
+  var now = new Date(), K = keys_(now), p = props_(), belgi = K.d + (kech ? 'K' : 'E'), kalit = kech ? 'ESLATMA_K' : 'ESLATMA_E';
+  if (DAM_KUNLARI.indexOf(Number(Utilities.formatDate(now, ZONE, 'u'))) >= 0) return;
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) throw new Error('Band, eslatma yuborilmadi');
+  try { if (p.getProperty(kalit) === belgi) return; p.setProperty(kalit, belgi); } finally { lock.releaseLock(); } // bir kunda ikki marta ketmaydi
+  var L = eslatmaKimga_(), bordi = 0;
+  for (var i = 0; i < L.length; i += 25) {
+    if (i) Utilities.sleep(1100);
+    try {
+      UrlFetchApp.fetchAll(L.slice(i, i + 25).map(function (r) {
+        var b = pt_(r, 'd', K);
+        return req_('sendMessage', msg_(Number(r[0]), eslatmaMatn_(!kech ? ERTALAB : b > 0 ? BAJARDI : BAJARMADI, r, b, now)));
+      })).forEach(function (x) { if (x.getResponseCode() === 200) bordi++; });
+    } catch (e) { Logger.log(e); }
+  }
+  Logger.log(L.length + ' tadan ' + bordi + ' kishiga yuborildi');
+}
+function ertalabkiEslatma() { eslat_(false); }
+function kechkiEslatma() { eslat_(true); }
+
+function eslatmaTozala_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (/^(ertalabki|kechki)Eslatma$/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+}
+/* BIR MARTA ISHGA TUSHIRILADI: vaqtni o'rnatadi va namunani faqat ustozga yuboradi */
+function eslatmaniYoqish() {
+  var ids = {}, now = new Date(), S = all_(sheet_());
+  admins_().forEach(function (i) { ids[i] = 'Ustoz'; });
+  S.forEach(function (r) { if (yes_(r[17])) ids[r[0]] = r[1]; });
+  if (!Object.keys(ids).length) throw new Error('Ustoz topilmadi. Jadvalda o\'zingizning qatoringizda Admin ustuniga ha deb yozing.');
+  eslatmaTozala_();
+  [['ertalabkiEslatma', ERTALAB_SOAT], ['kechkiEslatma', KECHQURUN_SOAT]].forEach(function (x) {
+    ScriptApp.newTrigger(x[0]).timeBased().everyDays(1).atHour(x[1]).nearMinute(15).inTimezone(ZONE).create();
+  });
+  var n = eslatmaKimga_().length;
+  Object.keys(ids).forEach(function (i) {
+    var r = [i, ids[i]];
+    ['🔔 Eslatma yoqildi!\n\nHar kuni soat ' + ERTALAB_SOAT + ' va ' + KECHQURUN_SOAT + ' atrofida ' + n + ' ta o\'quvchiga boradi. Quyida 3 ta namuna, ular hozir faqat sizga keldi:',
+      eslatmaMatn_(ERTALAB, r, 0, now), eslatmaMatn_(BAJARDI, r, 45, now), eslatmaMatn_(BAJARMADI, r, 0, now)].forEach(function (t, j) {
+      var a = tg_('sendMessage', j ? msg_(Number(i), t) : { chat_id: Number(i), text: t });
+      if (!a.ok) Logger.log('Yuborilmadi: ' + a.description);
+    });
+  });
+  Logger.log('TAYYOR. Eslatma yoqildi, ' + n + ' ta o\'quvchi.');
+}
+/* To'xtatish uchun shuni ishga tushiring */
+function eslatmaniOchirish() { eslatmaTozala_(); Logger.log('Eslatma o\'chirildi.'); }
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
