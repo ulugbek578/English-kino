@@ -1,0 +1,89 @@
+/* Ball, reyting va admin panel. Manzil index.html dagi FL_API da (Google Apps Script, /exec bilan tugaydi). Bo'sh bo'lsa, bu qism o'chiq turadi. Ballar serverda hisoblanadi. */
+(()=>{
+const API=window.FL_API||"";
+/* Kino, podkast, TED: oxirida lug'at testi (ball shu test uchun) */
+const oo=open_;open_=i=>{oo(i);const m=MEDIA[tab].items[i],sh=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  $("[data-seen]").insertAdjacentHTML("beforebegin",`<h2>Test: so'zlarni eslaysizmi?</h2><div id="quiz"></div>`);
+  quiz(sh(m.w).map(w=>{const o=sh([w[1],...sh(m.w.filter(x=>x[1]!==w[1])).slice(0,2).map(x=>x[1])]);return[w[0],o,o.indexOf(w[1])]}),"v"+m.id)};
+if(!API)return;
+const init=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData||"";
+let me=load("ek_me",null),sent=load("ek_sent",{}),busy=0,per="w",wait=0;
+const P={d:"Bugun",w:"Hafta",m:"Oy",y:"Yil"};
+const st=document.createElement("style");st.textContent=`#rw{display:flex;gap:8px;justify-content:flex-end;margin:0 0 14px}#rk,#ad{background:var(--up);border:2px solid var(--main);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700;min-height:44px}#rk b{color:var(--main)}
+.rt{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}.rt>b:first-child{min-width:38px;font-size:22px;text-align:center}.rt span{flex:1;min-width:0}.rt small{display:block;color:var(--soft);font-size:14px}.rt i{font-style:normal;font-weight:800;color:var(--main);font-size:19px}.rt.me{outline:2px solid var(--main)}
+.rf .two{gap:12px}.rf label{display:block}.at{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.at div{background:var(--card);border-radius:14px;padding:12px 14px}.at b{display:block;font-size:26px;color:var(--main)}.gate #rw{display:none}button.rt{width:100%;text-align:left}
+.rf input,.rf select,.rf textarea{font:inherit;color:inherit;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 14px}`;document.head.append(st);
+const rw=document.createElement("div");rw.id="rw";rw.innerHTML=`<button id="ad" hidden>⚙️ Admin</button><button id="rk"></button>`;document.querySelector("#app").before(rw);const bt=$("#rk"),ad=$("#ad");
+const pill=()=>{bt.innerHTML=me?`🏆 <b>${me.w}</b> ball bu hafta`:"🏆 Reyting";ad.hidden=!(me&&me.adm)};
+const call=async o=>{const r=await fetch(API,{method:"POST",body:JSON.stringify({init:init(),...o})});return r.json()};
+const items=()=>{const o={},g=load("ek_less",{}),d=load("ek_done",{}),u=load("speed-reading-24",{}).u||{};
+  for(const k in g)o["g"+k]=g[k];for(const k in d)if(!/^(rev|m)/.test(k))o[k]=1;
+  for(const k in u){const x=u[k]&&u[k].d||{},v=(x.t?1:0)|(x.q?2:0);if(v)o["r"+k]=v}return o};
+const put=m=>{if(m){me=m;save("ek_me",me)}pill()};
+async function sync(){if(!me||!init()||busy)return;
+  const all=items(),it={},n=load("ek_act",0);for(const k in all)if((sent[k]||0)<all[k]||(k[0]==="r"&&(sent[k]||0)!==all[k]))it[k]=all[k];
+  if(!n&&!Object.keys(it).length)return;busy=1;
+  try{const r=await call({act:"add",it,n});if(r.me){Object.assign(sent,it);save("ek_sent",sent);save("ek_act",Math.max(0,load("ek_act",0)-n));put(r.me);if(r.got)toast("+"+r.got+" ball ⭐")}
+    else if(r.err==="reg"){me=null;sent={};save("ek_sent",sent);localStorage.removeItem("ek_me");pill()}}catch(e){}busy=0}
+function toast(t){const p=$("#tt");if(p)p.remove();const e=document.createElement("div");e.id="tt";e.textContent=t;e.setAttribute("role","status");e.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--main);color:var(--on);font-weight:800;font-size:18px;padding:10px 22px;border-radius:18px;max-width:92vw;width:max-content;z-index:9";document.body.append(e);setTimeout(()=>e.remove(),2200)}
+/* Mashq tugaganini sezish: natija saqlanganda +1 (video tugmasi hisoblanmaydi) */
+let vid=0;document.addEventListener("click",e=>{const x=e.target.closest("button");vid=x&&x.dataset.seen?1:0},true);
+const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){set.call(this,k,v);
+  if((k==="ek_less"||k==="ek_done")&&!vid)set.call(this,"ek_act",Math.min(10,load("ek_act",0)+1));
+  if(k==="ek_less"||k==="ek_done"){clearTimeout(wait);wait=setTimeout(sync,900)}};
+const how=`<h2>Ball qanday yig'iladi?</h2><div class="card"><p>📚 Grammatika mashqi: har ⭐ uchun 5 ball</p><p>📖 O'qish: matn 15, savollari 15 ball</p><p>🎵 Qo'shiq testi: 20 ball</p><p>🎬 Kino, podkast, TED: testi 10 ball</p><p>📝 Qisqa test: 10 ball</p><p>🔁 Har bir tugatilgan mashqqa yana 3 ball, kuniga 10 martagacha</p></div>`;
+const tel=t=>t?"+"+t.replace(/-/g," "):"";
+const cls=v=>{const[n,h]=(v||"").replace("-sinf","").split("-");return`<div class="two"><label>Sinf<select name="n" required><option value="">Tanlang</option>${[...Array(11)].map((_,i)=>`<option ${n==i+1?"selected":""}>${i+1}</option>`).join("")}<option ${n==="Boshqa"?"selected":""}>Boshqa</option></select></label><label>Harfi<select name="h"><option value="">Yo'q</option>${[..."ABCDEFGH"].map(x=>`<option ${h===x?"selected":""}>${x}</option>`).join("")}</select></label></div>`};
+const sinf=f=>f.n.value==="Boshqa"||!f.h.value?f.n.value:f.n.value+"-"+f.h.value;
+const ERR={ism:"Ism va familiyani to'liq, faqat harflar bilan yozing.",tel:"Telefon raqamini to'liq yozing: 90 123 45 67",auth:"Botni yopib, qayta oching.",band:"Hozir band. Birozdan keyin urinib ko'ring.",admin:"Bu bo'lim faqat ustoz uchun.",token:"Telegram qabul qilmadi. TOKEN to'g'ri yozilganini tekshiring.",url:"Reyting manzili noto'g'ri.",ozi:"O'zingizni o'chira olmaysiz.",yoq:"Bu o'quvchi topilmadi.",bosh:"Avval xabar yozing."};
+const err=r=>ERR[r&&r.err]||"Bajarilmadi. Qayta urinib ko'ring.";
+function form(first){first=first===true;const m=me||{};own=first?1:2;
+  show(`${first?"":back}<h1>${first?"👋 Keling, tanishamiz!":"Ma'lumotlarim"}</h1><p class="sub">${first?"Darslarni boshlash uchun o'zingizni tanishtiring.":"Xato yozgan bo'lsangiz, to'g'rilang."}</p><form class="rf"><label>Ismingiz<input name="ism" maxlength="20" required autocomplete="given-name" value="${esc(m.ism||"")}"></label><label>Familiyangiz<input name="fam" maxlength="24" required autocomplete="family-name" value="${esc(m.fam||"")}"></label>${cls(m.sinf)}<label>Telefon raqamingiz (yoki ota-onangizniki)<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="90 123 45 67" required autocomplete="tel" value="${esc(tel(m.tel))}"></label><p class="meta" style="margin-bottom:12px">Telefon va to'liq familiyangizni faqat ustoz ko'radi. Reytingda "Aziza K." shaklida chiqadi.</p><button class="btn">${first?"🚀 Boshlash":"Saqlash"}</button><p id="fe" role="status"></p></form>`,!first);own=0;
+  $(".rf").onsubmit=async e=>{e.preventDefault();const f=e.target,o=$("#fe"),b=f.querySelector(".btn");b.disabled=true;o.textContent="Saqlanmoqda…";
+    try{const r=await call({act:"reg",ism:f.ism.value,fam:f.fam.value,sinf:sinf(f),tel:f.tel.value});
+      if(r.me){put(r.me);if(first){sync();if(tab==="learn"||tab==="read")home();else board()}else board();return}o.textContent=err(r);if(first&&!["ism","tel"].includes(r.err))skip(o)}
+    catch(x){o.textContent="Ulanib bo'lmadi. Internetni tekshiring.";if(first)skip(o)}b.disabled=false}}
+/* Videolar ro'yxatsiz ochiq; grammatika, o'qish va reyting uchun ro'yxat kerak */
+const need=()=>init()&&!me&&!free&&(tab==="learn"||tab==="read");let free=0,own=0;
+const os=show;show=(h,i)=>{if(need()&&!own)return form(true);document.body.classList.toggle("gate",own===1);os(h,i)};
+function skip(o){o.insertAdjacentHTML("beforeend",`<button type="button" class="btn alt" id="sk">Hozircha ro'yxatsiz kirish</button>`);$("#sk").onclick=()=>{free=1;home()}}
+/* ---------- Admin panel (ruxsatni server tekshiradi) ---------- */
+let A=null,fc="",fq="";
+async function admin(){show(`${back}<h1>⚙️ Admin panel</h1><p class="sub">Yuklanmoqda…</p>`,true);const h=$("h1");
+  try{const r=await call({act:"a_list"});if(!h.isConnected)return;if(!r.list){$(".sub").textContent=err(r);return}A=r;panel()}catch(e){if(h.isConnected)$(".sub").textContent="Ulanib bo'lmadi. Internetni tekshiring."}}
+function panel(){const L=A.list,C=[...new Set(L.map(x=>x.sinf))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+  show(`${back}<h1>⚙️ Admin panel</h1><div class="at"><div><b>${L.length}</b>ro'yxatda</div><div><b>${L.filter(x=>x.d).length}</b>bugun ishladi</div><div><b>${L.filter(x=>x.w).length}</b>bu hafta ishladi</div><div><b>${L.reduce((a,x)=>a+x.w,0)}</b>haftalik ball</div></div>
+  ${A.hook?"":`<div class="card"><b>Botni ulang</b><p>Shundan keyin /start bosganlarga xush kelibsiz xabari boradi.</p><button class="btn" id="hk">🤖 Botni ulash</button></div>`}
+  <h2>O'quvchilar</h2><div class="rf"><input id="aq" type="search" placeholder="Ism yoki telefon" aria-label="Qidirish" value="${esc(fq)}"><select id="ac" aria-label="Sinf"><option value="">Hamma sinflar</option>${C.map(c=>`<option ${c===fc?"selected":""}>${esc(c)}</option>`).join("")}</select></div><div id="al"></div>
+  <h2>📢 E'lon yuborish</h2><div class="rf"><textarea id="et" rows="4" maxlength="3000" placeholder="Masalan: Ertaga 3-darsni ishlab keling!" aria-label="E'lon matni"></textarea><button class="btn" id="es">Yuborish</button></div>
+  <h2>📊 Kunlik hisobot</h2><div class="rf"><p class="meta" style="margin-bottom:8px">Telegram'ingizga o'zi keladi: ertalab kechagi, kechqurun bugungi natija.</p><div class="two"><label>Ertalab<select id="ra">${[5,6,7,8,9,10,11,12].map(h=>`<option value="${h}" ${h===A.rep.am?"selected":""}>${h}:00</option>`).join("")}</select></label><label>Kechqurun<select id="rp">${[16,17,18,19,20,21,22,23].map(h=>`<option value="${h}" ${h===A.rep.pm?"selected":""}>${h}:00</option>`).join("")}</select></label></div><button class="btn" id="ro">${A.rep.on?"Vaqtni saqlash":"Hisobotni yoqish"}</button>${A.rep.on?`<button class="btn alt" id="rf">Hisobotni o'chirish</button>`:""}<button class="btn alt" id="rn">Hozir yuborib ko'rish</button></div>
+  <h2>👋 /start xabari</h2><div class="rf"><textarea id="st" rows="10" maxlength="3000" aria-label="Start xabari">${esc(A.salom)}</textarea><p class="meta">{ism} o'rniga o'quvchining ismi chiqadi.</p><button class="btn" id="ss">Saqlash</button><button class="btn alt" id="sx">O'zimga sinab yuborish</button></div><p id="am" role="status" style="font-weight:700"></p>`,true);
+  const say2=t=>{$("#am").textContent=t;toast(t)},act=async(b,o,ok)=>{b.disabled=true;let r;try{r=await call(o)}catch(e){r=null}if(b.isConnected){b.disabled=false;say2(r&&r.ok?ok(r):err(r))}return r&&r.ok};
+  const draw=()=>{fq=$("#aq").value;fc=$("#ac").value;const v=fq.toLowerCase(),d=v.replace(/\D/g,"");const R=L.filter(x=>(!fc||x.sinf===fc)&&(!v||(x.ism+" "+x.fam).toLowerCase().includes(v)||d&&x.tel.replace(/\D/g,"").includes(d))).sort((a,b)=>b.w-a.w||a.fam.localeCompare(b.fam));
+    $("#al").innerHTML=`<p class="meta">${R.length} ta o'quvchi, raqam: shu haftadagi ball</p>`+R.map(x=>`<button class="rt" data-aid="${x.id}"><span><strong>${esc(x.fam)} ${esc(x.ism)}</strong><small>${esc(x.sinf)}${x.adm?", admin":""}${x.hid?", reytingda yashirin":""}</small></span><i>${x.w}</i></button>`).join("");
+    document.querySelectorAll("[data-aid]").forEach(b=>b.onclick=()=>pupil(L.find(x=>x.id===+b.dataset.aid)))};draw();$("#aq").oninput=$("#ac").onchange=draw;
+  if($("#hk"))$("#hk").onclick=async e=>{if(await act(e.target,{act:"a_hook",url:API},()=>"Bot ulandi! /start ni sinab ko'ring.")){A.hook=true;const c=document.querySelector("#hk");if(c)c.closest(".card").remove()}};
+  $("#ss").onclick=e=>{A.salom=$("#st").value;act(e.target,{act:"a_salom",t:A.salom},()=>"Saqlandi")};$("#sx").onclick=e=>act(e.target,{act:"a_test"},()=>"Botga yuborildi");
+  const rep=on=>async e=>{const v={am:+$("#ra").value,pm:+$("#rp").value,on};if(await act(e.target,{act:"a_rep",...v},()=>on?"Hisobot yoqildi":"Hisobot o'chirildi")){A.rep=v;panel()}};$("#ro").onclick=rep(1);if($("#rf"))$("#rf").onclick=rep(0);$("#rn").onclick=e=>act(e.target,{act:"a_repnow",pm:new Date().getHours()>=12?1:0},()=>"Hisobot Telegram'ga yuborildi");
+  let sure=0;const rs=()=>{sure=0;$("#es").textContent="Yuborish"};$("#et").oninput=rs;$("#ac").addEventListener("change",rs);
+  $("#es").onclick=async e=>{const t=$("#et").value.trim(),n=L.filter(x=>!fc||x.sinf===fc).length;if(!t)return say2(ERR.bosh);if(!sure){sure=1;e.target.textContent=`Tasdiqlang: ${fc||"hamma"}, ${n} kishiga`;return}sure=0;e.target.textContent="Yuborish";if(await act(e.target,{act:"a_send",t,sinf:fc},r=>`${r.all} tadan ${r.sent} kishiga yuborildi`)&&$("#et"))$("#et").value=""}}
+function pupil(x){show(`<button class="back" id="pb">← Admin panel</button><h1>${esc(x.fam)} ${esc(x.ism)}</h1><p class="sub">Jami ${x.jami} ball, bu hafta ${x.w}, bugun ${x.d}. Oxirgi mashq: ${x.t?new Date(x.t).toLocaleDateString("ru-RU"):"yo'q"}</p>${x.tel?`<p style="font-size:20px;font-weight:700;margin-bottom:14px">📞 <a href="tel:${tel(x.tel).replace(/ /g,"")}" style="color:var(--main)">${esc(tel(x.tel))}</a></p>`:""}<form class="rf"><label>Ism<input name="ism" maxlength="20" required value="${esc(x.ism)}"></label><label>Familiya<input name="fam" maxlength="24" required value="${esc(x.fam)}"></label>${cls(x.sinf)}<label style="margin:6px 0 14px"><input type="checkbox" name="hid" style="width:22px;height:22px;margin:0 8px 0 0;vertical-align:middle" ${x.hid?"checked":""}>Reytingda ko'rsatilmasin</label><button class="btn">Saqlash</button><button type="button" class="btn alt" id="dl">Ro'yxatdan o'chirish</button><p id="fe" role="status"></p></form>`,true);
+  $("#pb").onclick=panel;const o=$("#fe");let sure=0;
+  $(".rf").onsubmit=async e=>{e.preventDefault();const f=e.target,v={ism:f.ism.value,fam:f.fam.value,sinf:sinf(f),hid:f.hid.checked?1:0};o.textContent="Saqlanmoqda…";try{const r=await call({act:"a_edit",id:x.id,...v});if(!o.isConnected)return;if(r.ok)admin();else o.textContent=err(r)}catch(z){o.textContent=err()}};
+  $("#dl").onclick=async e=>{if(!sure){sure=1;e.target.textContent="Tasdiqlang: ball ham o'chadi, qaytarib bo'lmaydi";return}try{const r=await call({act:"a_del",id:x.id});if(!o.isConnected)return;if(r.ok)admin();else o.textContent=err(r)}catch(z){o.textContent=err()}}}
+async function board(){
+  if(!init()){show(`${back}<h1>🏆 Reyting</h1><p class="sub">Reyting faqat Telegram bot ichida ishlaydi. Botni ochib, shu tugmani bosing.</p>${how}`,true);return}
+  if(!me)return form(true);
+  const mine=per;show(`${back}<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p><div class="chips">${Object.entries(P).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}</div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div>${how}`,true);
+  $("#ed").onclick=()=>form();document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{per=b.dataset.per;board()});
+  const L=$("#rl");await sync();
+  try{const r=await call({act:"top",p:mine});if(!L.isConnected)return;if(!r.list)throw 0;
+    L.innerHTML=(r.mine?`<p style="margin:10px 0;font-weight:700">Sizning o'rningiz: ${r.mine} / ${r.n}</p>`:`<p style="margin:10px 0">Bu davrda hali ball yig'madingiz. Bitta mashq ishlang!</p>`)+r.list.map(([n,a,c,b,m])=>`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}</small></span><i>${b}</i></div>`).join("")}
+  catch(e){if(L.isConnected)L.innerHTML=`<p class="sub">Reyting ochilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>`}}
+bt.onclick=board;ad.onclick=admin;if(me&&!me.tel)me=null;pill();
+/* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
+let tr=0;(async function go(){if(!init()){if(tr++<20)setTimeout(go,300);return}
+  let r=null;try{r=await call({act:"me"})}catch(e){}
+  if(r&&r.me){put(r.me);if(document.body.classList.contains("gate"))home();sync()}
+  else if(r&&r.err==="reg"){me=null;sent={};save("ek_sent",sent);localStorage.removeItem("ek_me");pill();if(need())form(true)}})();
+})();
