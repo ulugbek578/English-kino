@@ -1,3 +1,340 @@
+/* QOIDALAR (hamma darslar uchun). Kalit = dars o'rni (0 = 1-dars).
+   t sarlavha, p tushuntirish, fm formula (s ega, h yordamchi, v fe'l, x qo'shimcha), ex misollar [inglizcha, o'zbekcha],
+   tb jadval, bad [xato, to'g'risi, sababi], tip eslab qolish, fr chastota, q tekshiruv savoli [savol, variantlar, to'g'risi, izoh].
+   *yulduzcha* ichidagi so'z rangli chiqadi. */
+(()=>{
+const Q={
+0:[
+{t:"am, is, are nima?",p:["O'zbekchada “Men o'quvchi*man*”, “Biz tayyor*miz*” deymiz. Kimligini so'z oxiridagi qo'shimcha bildiradi.","Inglizchada bunday qo'shimcha yo'q. Uning o'rniga alohida so'z keladi: *am*, *is* yoki *are*.","Ma'nosi bitta, faqat kim haqida gapirayotganimizga qarab o'zgaradi."],
+ex:[["I *am* a pupil.","Men o'quvchiman."],["She *is* a doctor.","U shifokor."],["We *are* ready.","Biz tayyormiz."]],
+q:["“Biz tayyormiz” gapidagi “-miz” o'rnida inglizchada nima keladi?",["hech narsa","are","ready"],1,"We are ready. -miz o'rnida are keldi."]},
+{t:"Kim? Avval shu so'zlarni bilib oling",p:["Bular gapning egasi: “kim?” yoki “nima?” degan savolga javob beradi.","Diqqat: o'zbekchadagi bitta “u” inglizchada uchta so'z."],
+tb:[["*I*","men (doim katta harf bilan)"],["*you*","sen, siz, sizlar"],["*he*","u: o'g'il bola yoki erkak"],["*she*","u: qiz bola yoki ayol"],["*it*","u: narsa, hayvon, joy"],["*we*","biz"],["*they*","ular: odamlar ham, narsalar ham"]],
+q:["Opangiz haqida gapiryapsiz. “U” ni qanday aytasiz?",["he","it","she"],2,"Opa ayol kishi, demak she."]},
+{t:"Kim bilan qaysi biri keladi?",p:["Uchta juftlikni yodlang. Boshqa variant yo'q."],
+fm:[[["I","s"],["am","h"]],[["he · she · it","s"],["is","h"]],[["you · we · they","s"],["are","h"]]],
+ex:[["I *am* happy.","Men xursandman."],["He *is* tall.","U baland bo'yli."],["It *is* my bag.","Bu mening sumkam."],["You *are* clever.","Sen aqllisan."],["They *are* at school.","Ular maktabda."]],
+tip:"*am* faqat I bilan keladi. Bitta odam yoki narsa bo'lsa *is*. Ko'p bo'lsa va you bilan *are*.",
+q:["They ___ my friends.",["am","are","is"],1,"They (ular) bilan doim are."]},
+{t:"Ism yoki boshqa so'z kelsa-chi?",p:["Gap doim I, he, she bilan boshlanmaydi. Ism yoki narsa ham keladi.","Uni ichingizda *he, she, it, we* yoki *they* bilan almashtiring. Shunda javob o'zi chiqadi."],
+tb:[["Ali","he → *is*"],["My mother","she → *is*"],["The book","it → *is*"],["The books","they → *are*"],["Ali and Vali","they (ikki kishi) → *are*"],["My friend and I","we (do'stim va men) → *are*"]],
+ex:[["My mother *is* a teacher.","Onam o'qituvchi."],["Ali and Vali *are* brothers.","Ali va Vali aka-uka."],["My friend and I *are* in class 5A.","Do'stim va men 5-A sinfdamiz."]],
+bad:[["Ali and Vali is here.","Ali and Vali are here.","Ikki kishi, demak they."]],
+q:["Lola and Nodir ___ at home.",["are","is","am"],0,"Lola va Nodir ikki kishi: they are."]},
+{t:"Gapni qanday tuzamiz?",p:["Inglizcha gapda tartib qat'iy: avval *kim*, keyin *am / is / are*, oxirida qolgani.","O'zbekchada bu so'z ko'rinmaydi, shuning uchun uni tashlab ketish oson. Tashlab ketmang!"],
+fm:[[["kim?","s"],["am / is / are","h"],["qanday? kim? qayerda?","v"]]],
+bad:[["I a pupil.","I am a pupil.","am tushib qolgan."],["She happy.","She is happy.","is tushib qolgan."],["He teacher is.","He is a teacher.","is so'zi “kim?”dan keyin turadi."]],
+q:["Qaysi gap to'g'ri?",["My sister tired.","My sister tired is.","My sister is tired."],2,"Kim (my sister) + is + qanday (tired)."]},
+{t:"Qachon ishlatamiz?",p:["am, is, are bilan quyidagi narsalarni aytamiz. Har biriga misolni ovoz chiqarib o'qing."],
+ex:[["My name *is* Aziz.","Ism: Mening ismim Aziz."],["He *is* a driver.","Kasb: U haydovchi."],["I *am* hungry.","Holat: Qornim och."],["We *are* in the park.","Joy: Biz bog'damiz."],["I *am* eleven.","Yosh: Men o'n bir yoshdaman."],["They *are* from Uzbekistan.","Qayerdan: Ular O'zbekistondan."],["It *is* cold today.","Ob-havo: Bugun sovuq."],["It *is* five o'clock.","Vaqt: Soat besh."]],
+bad:[["I have eleven years old.","I am eleven years old.","Yosh have bilan emas, am / is / are bilan aytiladi."]],
+q:["“Men o'n ikki yoshdaman.” Qaysi biri to'g'ri?",["I am twelve.","I have twelve.","I twelve."],0,"Yosh am, is, are bilan aytiladi."]},
+{t:"Kasb oldidan a yoki an",p:["Bitta odamning kasbini aytsak, oldiga *a* qo'yamiz. U “bitta” degan ma'noga yaqin.","So'z unli tovush bilan boshlansa (a, e, i, o), *an* bo'ladi.","Ko'pchilik haqida gapirsak, a va an kerak emas."],
+ex:[["She is *a* nurse.","U hamshira."],["He is *an* engineer.","U muhandis."],["They are doctors.","Ular shifokor."]],
+bad:[["He is teacher.","He is a teacher.","Bitta odam, a kerak."],["They are a pupils.","They are pupils.","Ko'pchilik, a kerak emas."]],
+q:["My brother is ___ engineer.",["a","an","kerak emas"],1,"Engineer unli tovush bilan boshlanadi: an engineer."]},
+{t:"Qisqa shakl",p:["Gapirganda ikki so'z qo'shilib ketadi. Tushib qolgan harf o'rniga tutuq belgisi (') qo'yiladi. Ma'no o'zgarmaydi."],
+tb:[["I am","I*'m*"],["he is, she is, it is","he*'s*, she*'s*, it*'s*"],["you are, we are, they are","you*'re*, we*'re*, they*'re*"]],
+ex:[["I*'m* happy.","Men xursandman."],["She*'s* my sister.","U mening singlim."],["They*'re* late.","Ular kechikdi."]],
+bad:[["Its cold.","It's cold.","It's = it is. Its (belgisiz) esa “uning” degani."]],
+q:["“We are ready.” Qisqa shakli qaysi?",["Were ready.","We're ready.","We's ready."],1,"we + are → we're. a harfi o'rniga ' qo'yildi."]},
+{t:"Hammasini yig'amiz",p:["Har gapda uchta savol bering:","1. Kim haqida? 2. Uni I, he, she, it, we, they dan qaysi biri bilan almashtiraman? 3. am, is yoki are?"],
+tb:[["My cat ___ black.","mushugim = it → *is*"],["The boys ___ tired.","bolalar = they → *are*"],["I ___ at home.","I → *am*"]],
+tip:"I *am*. Bitta: *is*. Ko'p va you: *are*.",
+q:["My shoes ___ new.",["is","am","are"],2,"Shoes (oyoq kiyimlar) ko'p: they are."]}],
+
+1:[
+{t:"“Emas” deymiz: not",p:["Inkor qilish oson: am, is, are dan *keyin* bitta so'z qo'shamiz: *not*. U “emas” degani.","Boshqa hech narsa o'zgarmaydi."],
+fm:[[["I","s"],["am","h"],["not","x"]],[["he · she · it","s"],["is","h"],["not","x"]],[["you · we · they","s"],["are","h"],["not","x"]]],
+ex:[["I am *not* tired.","Men charchamaganman."],["He is *not* a doctor.","U shifokor emas."],["They are *not* at home.","Ular uyda emas."]],
+bad:[["She not is happy.","She is not happy.","not so'zi is dan keyin turadi."],["I no tired.","I am not tired.","Bu yerda no emas, am not kerak."]],
+q:["not qayerda turadi?",["am, is, are dan keyin","gap boshida","am, is, are dan oldin"],0,"She is not happy: avval is, keyin not."]},
+{t:"Inkorning qisqa shakli",p:["Gapirganda ko'pincha qisqa shakl ishlatiladi.","I bilan ehtiyot bo'ling: *amn't* degan so'z yo'q. *I'm not* deymiz."],
+tb:[["I am not","I*'m not*"],["he / she / it is not","he, she, it *isn't*"],["you / we / they are not","you, we, they *aren't*"]],
+ex:[["I*'m not* hungry.","Qornim och emas."],["It *isn't* my pen.","Bu mening ruchkam emas."],["We *aren't* late.","Biz kechikmadik."]],
+bad:[["I amn't cold.","I'm not cold.","amn't degan so'z yo'q."],["He aren't here.","He isn't here.","He bilan is keladi, demak isn't."]],
+q:["My parents ___ at work today.",["isn't","aren't","am not"],1,"My parents = they, demak aren't."]},
+{t:"Savol: ikki so'z joy almashadi",p:["O'zbekchada savol uchun “-mi” qo'shamiz: uyda → uyda*mi*?","Inglizchada qo'shimcha yo'q. *am, is, are* gap boshiga chiqadi, xolos."],
+fm:[[["She","s"],["is","h"],["at home","v"],[".","x"]],[["Is","h"],["she","s"],["at home","v"],["?","x"]]],
+ex:[["*Is* he your brother?","U sening akangmi?"],["*Are* you ready?","Tayyormisan?"],["*Are* they pupils?","Ular o'quvchimi?"],["*Am* I late?","Men kechikdimmi?"]],
+bad:[["She is at home?","Is she at home?","Savolda is boshga chiqadi."],["Is your parents at home?","Are your parents at home?","Your parents = they, demak Are."]],
+q:["“You are tired.” Savolga aylantiring.",["You are tired?","Are tired you?","Are you tired?"],2,"are boshga chiqdi, keyin you: Are you tired?"]},
+{t:"Savolga qisqa javob",p:["Faqat Yes yoki No desak, qo'polroq eshitiladi. Shuning uchun qisqa javob beramiz: *Yes / No + kim + am / is / are*.","Savolda *you* (sen) kelsa, javobda *I* (men) bo'ladi."],
+tb:[["Are you ready?","Yes, I *am*. / No, I*'m not*."],["Is he at home?","Yes, he *is*. / No, he *isn't*."],["Is it cold?","Yes, it *is*. / No, it *isn't*."],["Are they friends?","Yes, they *are*. / No, they *aren't*."]],
+tip:"*Yes* dan keyin qisqartirmaymiz. *No* dan keyin qisqartiramiz.",
+bad:[["Yes, I'm.","Yes, I am.","Yes dan keyin to'liq shakl."],["Yes, she's.","Yes, she is.","Yes dan keyin to'liq shakl."]],
+q:["“Are you hungry?” Qaysi javob to'g'ri?",["Yes, I am.","Yes, I'm.","Yes, you are."],0,"Yes dan keyin to'liq shakl: I am."]},
+{t:"Javobda kim haqida ekanini almashtiramiz",p:["Savolda ism yoki narsa bo'lsa, javobda uni takrorlamaymiz. O'rniga he, she, it yoki they aytamiz."],
+tb:[["Is *Ali* at school?","Yes, *he* is."],["Is *your mother* a nurse?","No, *she* isn't."],["Is *the bag* heavy?","Yes, *it* is."],["Are *the shops* open?","No, *they* aren't."]],
+q:["“Is Madina your sister?” – Yes, ___.",["Madina is","it is","she is"],2,"Madina qiz bola: she is."]},
+{t:"So'roq so'zi bilan savol",p:["Ba'zan “ha” yoki “yo'q” emas, aniq ma'lumot kerak. Unda so'roq so'zini eng boshiga qo'yamiz. Undan keyin yana *am, is, are*, so'ng kim."],
+fm:[[["Where","x"],["is","h"],["Ali","s"],["?","x"]]],
+ex:[["*Who* is she?","U kim?"],["*What* is this?","Bu nima?"],["*Where* are you from?","Sen qayerdansan?"],["*How* are you?","Ahvoling qalay?"],["*How old* is your brother?","Akang necha yoshda?"]],
+bad:[["Where you are from?","Where are you from?","are so'zi you dan oldin turadi."],["How old you?","How old are you?","are tushib qolgan."]],
+q:["“U (o'g'il bola) necha yoshda?”",["How old he is?","How old is he?","How is he old?"],1,"How old + is + he."]},
+{t:"Uchala shaklni solishtiring",p:["Bitta gapning uch ko'rinishi. Yangi gap ko'rsangiz, uni shu uch shaklda ayta olishingiz kerak."],
+tb:[["➕ Darak","She *is* a teacher."],["➖ Inkor","She *isn't* a teacher."],["❓ Savol","*Is* she a teacher?"],["✅ Javob","Yes, she *is*. / No, she *isn't*."]],
+q:["“The boys are at school.” Inkor shakli qaysi?",["The boys isn't at school.","Aren't the boys at school.","The boys aren't at school."],2,"The boys = they, are + not = aren't."]}],
+
+2:[
+{t:"there is, there are nima?",p:["Biror joyda biror narsa yoki kimdir *borligini* aytish uchun ishlatamiz.","O'zbekchadagi “bor” so'ziga to'g'ri keladi. Lekin “bor” gap oxirida, *there is* esa gap boshida turadi."],
+ex:[["*There is* a book on the table.","Stolda kitob bor."],["*There are* two boys in the room.","Xonada ikkita bola bor."]],
+q:["there is / there are qaysi so'zga to'g'ri keladi?",["bor","uning","yaxshi"],0,"There is a book: kitob bor."]},
+{t:"is yoki are?",p:["Narsaning *soniga* qaraymiz. Bitta bo'lsa *is*, ikki va undan ko'p bo'lsa *are*."],
+fm:[[["There","s"],["is","h"],["a + bitta narsa","v"]],[["There","s"],["are","h"],["ko'p narsa + s","v"]]],
+ex:[["There *is* a cat.","Bitta mushuk bor."],["There *are* three cats.","Uchta mushuk bor."],["There *are* some pens.","Bir nechta ruchka bor."],["There *are* many trees.","Ko'p daraxt bor."]],
+bad:[["There is two cars.","There are two cars.","Ikkita, demak are."],["There are a book.","There is a book.","Bitta, demak is."]],
+q:["There ___ five chairs in the room.",["is","are","am"],1,"Beshta stul, ko'p: are."]},
+{t:"Bitta narsa oldidan a yoki an",p:["Bitta narsa haqida gapirsak, oldiga *a* qo'yamiz.","So'z unli *tovush* bilan boshlansa, *an* bo'ladi."],
+tb:[["a","*a* book, *a* dog, *a* park, *a* TV"],["an","*an* apple, *an* egg, *an* orange, *an* umbrella"]],
+bad:[["There is book here.","There is a book here.","Bitta narsa oldida a kerak."],["There is a apple.","There is an apple.","apple unli bilan boshlanadi."]],
+q:["There is ___ egg on the plate.",["a","kerak emas","an"],2,"egg unli tovush bilan boshlanadi: an egg."]},
+{t:"Ko'plik: oxiriga s qo'shamiz",p:["O'zbekchada “uch kitob” deymiz, “uch kitoblar” demaymiz. Inglizchada esa sondan keyin ham ko'plik qo'shimchasi *kerak*."],
+tb:[["Ko'p so'zlar: + s","book → book*s*, cat → cat*s*"],["s, x, ch, sh: + es","bus → bus*es*, box → box*es*"],["undosh + y: ies","city → cit*ies*, baby → bab*ies*"],["Alohida yodlaymiz","man → *men*, woman → *women*, child → *children*"]],
+bad:[["There are three book.","There are three books.","Uchta, demak s kerak."],["There are two childs.","There are two children.","child → children."]],
+q:["There are four ___ in the street.",["bus","buses","buss"],1,"bus s bilan tugaydi: buses."]},
+{t:"Sanab bo'lmaydigan narsalar",p:["Suv, sut, non, choy, pul kabi narsalarni inglizchada “bitta, ikkita” deb sanamaymiz.","Ular bilan doim *is* keladi. Oldiga a emas, *some* (biroz, ozgina) qo'yamiz."],
+ex:[["There *is some* water.","Biroz suv bor."],["There *is some* bread on the table.","Stolda non bor."],["There *is some* milk.","Sut bor."]],
+bad:[["There are some milk.","There is some milk.","milk sanalmaydi: is."],["There is a water.","There is some water.","water oldida a emas, some."]],
+q:["There ___ some milk in the glass.",["is","are","am"],0,"milk sanalmaydi, demak is."]},
+{t:"Bir nechta narsa sanalsa",p:["Gapda ro'yxat bo'lsa, *eng birinchi* narsaga qaraymiz. U bitta bo'lsa is, ko'p bo'lsa are."],
+ex:[["There *is a pen* and two books.","Bitta ruchka va ikkita kitob bor."],["There *are two books* and a pen.","Ikkita kitob va bitta ruchka bor."]],
+q:["There ___ a table and four chairs.",["are","am","is"],2,"Birinchi turgani a table, u bitta: is."]},
+{t:"Qayerda? Joy so'zlari",p:["Odatda joyni gap oxirida aytamiz. O'zbekchadagi “-da” inglizchada alohida so'z va u narsadan *oldin* turadi."],
+tb:[["*in*","ichida: in the bag, in the room"],["*on*","ustida: on the table, on the wall"],["*under*","tagida: under the chair"],["*near*","yaqinida: near my house"],["*next to*","yonida: next to the bank"]],
+ex:[["There is a ball *under* the bed.","Karavot tagida to'p bor."],["There are apples *in* the box.","Qutida olmalar bor."]],
+q:["“Stol ustida ruchka bor.”",["There is a pen in the table.","There is a pen on the table.","On the table a pen."],1,"ustida = on."]},
+{t:"Avval there is, keyin it yoki they",p:["Narsani *birinchi marta* aytsak: There is, There are.","Keyin o'sha narsaning o'zi haqida gapirsak: *It is* (bitta) yoki *They are* (ko'p)."],
+ex:[["There is a dog. *It is* big.","It bor. U katta."],["There are two girls. *They are* my friends.","Ikkita qiz bor. Ular do'stlarim."]],
+bad:[["There is a cat. There is black.","There is a cat. It is black.","O'sha mushuk haqida gapiryapmiz: It."]],
+tip:"Ob-havo va vaqt haqida there emas, *It is* deymiz: It is cold. It is five o'clock.",
+q:["There are some birds in the tree. ___ are small.",["It","There","They"],2,"Qushlar ko'p, ular haqida: They."]},
+{t:"Qisqa shakl va muhim xatolar",p:["Gapirganda there is → *there's* bo'ladi. There are odatda yozuvda qisqartirilmaydi."],
+ex:[["*There's* a bus stop here.","Bu yerda bekat bor."],["*There's no one* in the room.","Xonada hech kim yo'q."]],
+bad:[["On the table is book.","There is a book on the table.","Narsa borligini aytsak, there is bilan boshlaymiz."],["In my town has a park.","There is a park in my town.","“Shahrimda bor” degani has emas, there is."]],
+q:["“Shahrimda muzey bor.”",["There is a museum in my town.","My town is a museum.","In my town has a museum."],0,"Biror joyda bor: There is."]}],
+
+3:[
+{t:"“Yo'q” deymiz: there isn't, there aren't",p:["is yoki are dan keyin *not* qo'shsak, “bor” so'zi “yo'q” ga aylanadi. Odatda qisqa shaklini aytamiz."],
+fm:[[["There","s"],["isn't","h"],["a + bitta narsa","v"]],[["There","s"],["aren't","h"],["any + ko'p narsa","v"]]],
+ex:[["There *isn't* a park here.","Bu yerda park yo'q."],["There *aren't* any shops.","Do'konlar yo'q."]],
+bad:[["There not a park.","There isn't a park.","is tushib qolgan."],["There isn't any books.","There aren't any books.","books ko'p, demak aren't."]],
+q:["There ___ any trees in the yard.",["isn't","aren't","not"],1,"trees ko'plikda: aren't."]},
+{t:"“Bormi?” deb so'raymiz",p:["Savolda *is* yoki *are* gap boshiga chiqadi, *there* undan keyin turadi. Xuddi 2-darsdagidek joy almashadi."],
+fm:[[["Is","h"],["there","s"],["a park","v"],["?","x"]],[["Are","h"],["there","s"],["any shops","v"],["?","x"]]],
+ex:[["*Is there* a bank near here?","Shu yaqinda bank bormi?"],["*Are there* any questions?","Savollar bormi?"]],
+bad:[["There is a bank here?","Is there a bank here?","Savolda is boshga chiqadi."],["Is there any shops?","Are there any shops?","shops ko'p: Are."]],
+q:["“Xonada stullar bormi?”",["Is there any chairs in the room?","There are chairs in the room?","Are there any chairs in the room?"],2,"chairs ko'p, savolda Are boshga chiqadi."]},
+{t:"Qisqa javob",p:["Javobda *there* so'zi qoladi. Yes dan keyin qisqartirmaymiz."],
+tb:[["Is there a park?","Yes, there *is*. / No, there *isn't*."],["Are there any shops?","Yes, there *are*. / No, there *aren't*."]],
+bad:[["Yes, there's.","Yes, there is.","Yes dan keyin to'liq shakl."],["Yes, it is.","Yes, there is.","Savol Is there bilan boshlandi, javobda ham there."]],
+q:["“Are there any boys in the room?” Qaysi javob to'g'ri?",["No, there aren't.","No, they aren't.","No, there isn't."],0,"Are there ...? savoliga: there are / there aren't."]},
+{t:"a, some, any: qaysi biri?",p:["Uchtasi ham narsa oldidan keladi.","*a / an*: bitta narsa.","*some*: bir nechta yoki biroz. Bor gapda ishlatamiz.","*any*: yo'q gapda va savolda ishlatamiz."],
+tb:[["➕ Bor","There are *some* cups."],["➖ Yo'q","There aren't *any* cups."],["❓ Bormi?","Are there *any* cups?"],["☝️ Bitta","There is *a* cup. Is there *a* cup?"]],
+tip:"Bor: *some*. Yo'q va savol: *any*. Bitta narsa: doim *a / an*.",
+bad:[["There aren't some pens.","There aren't any pens.","Yo'q gapda any."],["There are any pens.","There are some pens.","Bor gapda some."]],
+q:["There aren't ___ eggs in the fridge.",["some","any","an"],1,"Yo'q gap: any."]},
+{t:"Sanalmaydigan narsalar: any + is",p:["Suv, sut, non, qog'oz, pul sanalmaydi. Ular bilan *is* yoki *isn't* keladi, lekin so'z any bo'lib qolaveradi.","Demak *any* ni ko'rib shoshib aren't demang. Avval narsaga qarang: sanaladimi?"],
+ex:[["There *isn't any* milk.","Sut yo'q."],["*Is there any* water?","Suv bormi?"],["There *isn't any* bread at home.","Uyda non yo'q."]],
+bad:[["There aren't any milk.","There isn't any milk.","milk sanalmaydi: isn't."]],
+q:["___ there any water in the bottle?",["Are","Do","Is"],2,"water sanalmaydi: Is."]},
+{t:"“Nechta bor?” How many",p:["Sonini so'rash uchun *How many* + ko'plikdagi so'z + *are there* deymiz."],
+fm:[[["How many","x"],["books","v"],["are","h"],["there","s"],["?","x"]]],
+ex:[["*How many* pupils *are there* in your class?","Sinfingizda nechta o'quvchi bor?"],["*There are* thirty.","O'ttizta."]],
+bad:[["How many book are there?","How many books are there?","How many dan keyin ko'plik: books."]],
+q:["How many ___ are there in the room?",["windows","window","a window"],0,"How many dan keyin ko'plik keladi."]},
+{t:"Uchala shaklni solishtiring",p:["Yangi gap uchrasa, ikki savol bering: 1. Narsa bittami, ko'pmi yoki sanalmaydimi? 2. Gap bor, yo'q yoki savolmi?"],
+tb:[["Bitta","There *is a* bus. / There *isn't a* bus. / *Is* there *a* bus?"],["Ko'p","There *are some* buses. / There *aren't any* buses. / *Are* there *any* buses?"],["Sanalmaydi","There *is some* tea. / There *isn't any* tea. / *Is* there *any* tea?"]],
+q:["“Ko'chada mashinalar yo'q.”",["There isn't any cars in the street.","There aren't any cars in the street.","There aren't some cars in the street."],1,"cars ko'p: aren't. Yo'q gapda: any."]}],
+
+5:[
+{t:"Present Simple nima?",p:["Bu zamon *odat* va *doimiy* ishlar haqida. O'zbekchadagi “o'ynayman, o'ynaydi, ishlaydi” shakllariga to'g'ri keladi.","Ish hozir, shu daqiqada bo'layotgan bo'lishi shart emas."],
+ex:[["I *play* football every day.","Odat: Men har kuni futbol o'ynayman."],["My father *works* in a bank.","Doimiy ish: Otam bankda ishlaydi."],["The Sun *rises* in the east.","Doim to'g'ri fakt: Quyosh sharqdan chiqadi."],["I *like* apples.","Yoqtirish: Men olmani yaxshi ko'raman."]],
+q:["Qaysi gap odat haqida?",["Men hozir choy ichyapman.","Men kecha choy ichdim.","Men har kuni choy ichaman."],2,"Har kuni takrorlanadi, demak odat."]},
+{t:"Gap qanday tuziladi?",p:["Avval *kim*, keyin darrov *fe'l* (nima qiladi?), so'ng qolgani. O'zbekchada fe'l oxirida turadi, inglizchada ikkinchi o'rinda.","Bu yerda am, is, are *kerak emas*. Fe'lning o'zi yetarli."],
+fm:[[["I","s"],["drink","v"],["tea · every day","h"]]],
+ex:[["We *live* in Tashkent.","Biz Toshkentda yashaymiz."],["They *speak* English.","Ular inglizcha gapiradi."]],
+bad:[["I am play football.","I play football.","am ortiqcha. Fe'l bor: play."],["I tea drink.","I drink tea.","Fe'l “kim?”dan keyin turadi."]],
+q:["“Men kitob o'qiyman.”",["I read books.","I books read.","I am read books."],0,"Kim (I) + fe'l (read) + nima (books)."]},
+{t:"Eng muhim qoida: he, she, it bilan s",p:["*He, she, it* (bitta odam yoki narsa) bilan fe'l oxiriga *s* qo'shamiz.","I, you, we, they bilan fe'l o'zgarmaydi.","O'zbekchada “u o'ynaydi” deganda ham oxiri o'zgaradi. Inglizchada shu ishni s bajaradi."],
+fm:[[["I · you · we · they","s"],["play","v"]],[["he · she · it","s"],["play","v"],["s","x"]]],
+tb:[["My mother (she)","cook*s*"],["Aziz (he)","play*s*"],["The dog (it)","run*s*"],["My friends (they)","play"],["Aziz and I (we)","play"]],
+bad:[["She play tennis.","She plays tennis.","She bilan s kerak."],["My friends plays chess.","My friends play chess.","My friends = they, s kerak emas."]],
+tip:"Bitta odam yoki narsa bo'lsa, fe'l *s* oladi.",
+q:["My brother ___ in Samarkand.",["live","is live","lives"],2,"My brother = he: live + s."]},
+{t:"s, es yoki ies? Yozish qoidasi",p:["Ko'p fe'llarga oddiy s qo'shiladi. Lekin fe'lning *oxirgi harfiga* qarang."],
+tb:[["Ko'p fe'llar: + s","work → work*s*, read → read*s*"],["ch, sh, s, x, o: + es","watch → watch*es*, wash → wash*es*, fix → fix*es*, go → go*es*"],["undosh + y: ies","study → stud*ies*, cry → cr*ies*"],["unli + y: + s","play → play*s*, buy → buy*s*"],["Maxsus","have → *has*"]],
+bad:[["He studys English.","He studies English.","d undosh: y o'rniga ies."],["She gos to school.","She goes to school.","o bilan tugadi: es."],["He haves a car.","He has a car.","have → has."]],
+q:["She ___ TV in the evening.",["watchs","watches","watch"],1,"watch ch bilan tugaydi: watches."]},
+{t:"s qanday o'qiladi?",p:["Yozuvda s, lekin uch xil eshitiladi. Quyidagi o'qilishlar taxminiy, 🔊 tugmasini bosib tinglang."],
+tb:[["[s]","works, helps, eats"],["[z]","plays, reads, goes"],["[iz]","watches, washes, closes"]],
+ex:[["He work*s*.","U ishlaydi."],["She play*s*.","U o'ynaydi."],["He watch*es* TV.","U televizor ko'radi."]],
+q:["Qaysi so'z oxirida [iz] eshitiladi?",["washes","plays","helps"],0,"sh dan keyin es qo'shildi: washes [iz]."]},
+{t:"Qanchalik tez-tez?",p:["Bu so'zlar odat qanchalik ko'p takrorlanishini bildiradi. Yashil chiziq qancha uzun bo'lsa, shuncha tez-tez."],
+fr:[["always","doim",100],["usually","odatda",80],["often","ko'pincha",60],["sometimes","ba'zan",35],["never","hech qachon",0]],
+tb:[["Fe'ldan *oldin*","She *often* reads."],["am, is, are dan *keyin*","He is *always* late."]],
+bad:[["I go always home early.","I always go home early.","always fe'ldan oldin."],["She never is late.","She is never late.","is dan keyin."],["I never don't eat fish.","I never eat fish.","never o'zi “hech qachon”, yana don't kerak emas."]],
+q:["Qaysi gap to'g'ri?",["We often play chess.","We play often chess.","Often play we chess."],0,"often fe'ldan (play) oldin turadi."]},
+{t:"Vaqtni qanday aytamiz?",p:["Vaqt so'zlari odatda gap oxirida keladi. O'zbekchadagi “-da” inglizchada uch xil bo'ladi."],
+tb:[["*every*","every day, every week: har kuni, har hafta"],["*at* + soat","at seven, at night: soat yettida, tunda"],["*on* + kun","on Monday, on Sundays: dushanba kuni, yakshanbalari"],["*in* + kun qismi, fasl","in the morning, in summer: ertalab, yozda"]],
+ex:[["I get up *at* seven.","Men soat yettida turaman."],["We play football *on* Sundays.","Biz yakshanbalari futbol o'ynaymiz."],["She reads *in* the evening.","U kechqurun kitob o'qiydi."]],
+q:["We have English ___ Monday.",["in","at","on"],2,"Hafta kuni bilan on."]},
+{t:"Hammasini yig'amiz",p:["Har gapda shu uch savolni bering:","1. Kim? Uni he, she, it bilan almashtirsa bo'ladimi? 2. Bo'lsa, fe'lga s qo'shdimmi? 3. Fe'lning oxirgi harfini tekshirdimmi?"],
+ex:[["My sister always *does* her homework in the evening.","Singlim uy vazifasini doim kechqurun qiladi."],["Birds *fly*.","Qushlar uchadi."]],
+q:["Kamola ___ English on Fridays.",["study","studies","studys"],1,"Kamola = she. Undosh + y: studies."]}],
+
+6:[
+{t:"Inkor: don't va doesn't",p:["Present Simple gapda am, is, are yo'q, shuning uchun not ni ularga qo'sha olmaymiz. Yordamga *do* yoki *does* keladi.","do + not = *don't*. does + not = *doesn't*. Ma'nosi: “-maydi, -mayman”."],
+fm:[[["I · you · we · they","s"],["don't","h"],["play","v"]],[["he · she · it","s"],["doesn't","h"],["play","v"]]],
+ex:[["I *don't* like milk.","Men sutni yoqtirmayman."],["We *don't* live here.","Biz bu yerda yashamaymiz."],["He *doesn't* eat fish.","U baliq yemaydi."]],
+bad:[["I not like milk.","I don't like milk.","Yordamchi so'z tushib qolgan."],["She don't work.","She doesn't work.","She bilan doesn't."]],
+q:["My sister ___ like coffee.",["don't","doesn't","isn't"],1,"My sister = she: doesn't."]},
+{t:"s harfi qayerga ketdi?",p:["He, she, it bilan fe'lga s qo'shardik: he play*s*.","Inkor va savolda s ni *does* o'ziga olib qo'yadi: doe*s*. Shuning uchun fe'l *asl holiga* qaytadi."],
+tb:[["He play*s*.","He doe*s*n't play."],["She go*es*.","She doe*s*n't go."],["He *has*.","He doe*s*n't *have*."],["She stud*ies*.","She doe*s*n't study."]],
+bad:[["He doesn't works.","He doesn't work.","s ikki marta kelmaydi."],["She doesn't has a pen.","She doesn't have a pen.","has emas, asl shakl have."]],
+tip:"Bitta gapda s faqat *bir marta*: yo fe'lda, yo does da.",
+q:["My father doesn't ___ a car.",["has","haves","have"],2,"doesn't dan keyin asl shakl: have."]},
+{t:"Savol: Do yoki Does?",p:["O'zbekchada oxiriga “-mi” qo'shamiz. Inglizchada gap *boshiga* Do yoki Does qo'yamiz. Fe'l asl holda qoladi."],
+fm:[[["Do","h"],["you · we · they","s"],["play","v"],["?","x"]],[["Does","h"],["he · she · it","s"],["play","v"],["?","x"]]],
+ex:[["*Do* you speak English?","Siz inglizcha gapirasizmi?"],["*Do* your friends play chess?","Do'stlaringiz shaxmat o'ynaydimi?"],["*Does* she live here?","U shu yerda yashaydimi?"]],
+bad:[["You like tea?","Do you like tea?","Do tushib qolgan."],["Does she likes tea?","Does she like tea?","s ni Does oldi."],["Do your brother play?","Does your brother play?","Your brother = he."]],
+q:["___ your mother work?",["Does","Do","Is"],0,"Your mother = she: Does."]},
+{t:"Qisqa javob",p:["Savol qaysi so'z bilan boshlansa, javob ham o'sha so'z bilan tugaydi. Fe'lni takrorlamaymiz."],
+tb:[["Do you like tea?","Yes, I *do*. / No, I *don't*."],["Do they play?","Yes, they *do*. / No, they *don't*."],["Does he work?","Yes, he *does*. / No, he *doesn't*."],["Does it work?","Yes, it *does*. / No, it *doesn't*."]],
+bad:[["Yes, I like.","Yes, I do.","Qisqa javobda do ishlatamiz."],["Yes, he is.","Yes, he does.","Savol Does bilan edi (Does he work?)."]],
+q:["“Does Ali play football?” Qaysi javob to'g'ri?",["Yes, he is.","Yes, he plays.","Yes, he does."],2,"Does bilan so'raldi, does bilan javob beramiz."]},
+{t:"Do yoki Are? Adashtirmang",p:["Gapda *fe'l* (play, like, live) bo'lsa: *Do / Does*.","Fe'l bo'lmasa, sifat, kasb yoki joy bo'lsa: *Am / Is / Are*. Ikkalasini birga ishlatmaymiz."],
+tb:[["Fe'l bor: like","*Do* you like tea? I *don't* like tea."],["Fe'l yo'q: tired","*Are* you tired? I*'m not* tired."],["Fe'l bor: work","*Does* she work? She *doesn't* work."],["Fe'l yo'q: a nurse","*Is* she a nurse? She *isn't* a nurse."]],
+bad:[["Are you like football?","Do you like football?","like fe'l: Do."],["Do you hungry?","Are you hungry?","hungry fe'l emas: Are."]],
+q:["___ you hungry?",["Do","Are","Does"],1,"hungry (och) fe'l emas, holat: Are."]},
+{t:"So'roq so'zi bilan savol",p:["Aniq ma'lumot kerak bo'lsa, so'roq so'zini Do yoki Does dan *oldin* qo'yamiz."],
+fm:[[["Where","x"],["do","h"],["you","s"],["live","v"],["?","x"]]],
+ex:[["*What* do you eat for breakfast?","Nonushtaga nima yeysan?"],["*Where* does he work?","U qayerda ishlaydi?"],["*When* do lessons start?","Darslar qachon boshlanadi?"],["*What time* do you get up?","Soat nechada turasan?"],["*Why* do you learn English?","Nega ingliz tilini o'rganasan?"]],
+bad:[["Where you live?","Where do you live?","do tushib qolgan."],["Where does he works?","Where does he work?","does bor, fe'lda s yo'q."]],
+q:["“U (qiz) qayerda yashaydi?”",["Where does she live?","Where she lives?","Where do she live?"],0,"Where + does + she + live."]},
+{t:"do so'zining ikki vazifasi",p:["*do* yordamchi so'z ham, “qilmoq” degan oddiy fe'l ham bo'la oladi. Shuning uchun bir gapda ikki marta kelishi mumkin."],
+ex:[["I *do* my homework.","Men uy vazifamni qilaman."],["I *don't do* sport.","Men sport bilan shug'ullanmayman."],["*Does* he *do* his homework?","U uy vazifasini qiladimi?"]],
+q:["She doesn't ___ her homework.",["does","do","is"],1,"doesn't yordamchi, do esa “qilmoq” fe'li, asl shaklda."]},
+{t:"Uchala shaklni solishtiring",p:["Bitta gapni uch xil ayting. Fe'lning oxiriga diqqat qiling."],
+tb:[["➕ Darak","He play*s* chess."],["➖ Inkor","He *doesn't* play chess."],["❓ Savol","*Does* he play chess?"],["✅ Javob","Yes, he *does*. / No, he *doesn't*."]],
+q:["“She likes music.” Savol shakli qaysi?",["Does she likes music?","Is she like music?","Does she like music?"],2,"Does + she + like (s siz)."]}],
+
+7:[
+{t:"Present Continuous nima?",p:["Ish *hozir*, gapirayotgan paytda davom etyapti. O'zbekchadagi “-yap”ga to'g'ri keladi: o'ynay*yap*man, uxla*yap*ti."],
+ex:[["I *am reading*.","Men o'qiyapman."],["She *is sleeping*.","U uxlayapti."],["They *are playing*.","Ular o'ynayapti."]],
+q:["Qaysi gap Present Continuous bo'ladi?",["U har kuni yuguradi.","U hozir yuguryapti.","U kecha yugurdi."],1,"“-yapti” va “hozir”: Present Continuous."]},
+{t:"Gap ikki bo'lakdan yasaladi",p:["Ikkita narsa kerak: *am / is / are* va fe'l + *ing*. Bittasi tushib qolsa, gap buziladi.","am, is, are ni 1-darsdagidek tanlaymiz."],
+fm:[[["I","s"],["am","h"],["play","v"],["ing","x"]],[["he · she · it","s"],["is","h"],["play","v"],["ing","x"]],[["you · we · they","s"],["are","h"],["play","v"],["ing","x"]]],
+ex:[["I *am* cook*ing*.","Men ovqat pishiryapman."],["Ali *is* writ*ing*.","Ali yozyapti."],["The boys *are* runn*ing*.","Bolalar yuguryapti."],["It*'s* rain*ing*.","Yomg'ir yog'yapti."]],
+bad:[["She reading now.","She is reading now.","is tushib qolgan."],["She is read now.","She is reading now.","ing tushib qolgan."],["They is playing.","They are playing.","They bilan are."]],
+q:["Look! The baby ___.",["is smiling","smiling","is smile"],0,"is ham, ing ham kerak."]},
+{t:"ing qanday qo'shiladi?",p:["Ko'p fe'llarga shunchaki ing qo'shamiz. Uchta holatda yozuv o'zgaradi."],
+tb:[["Ko'p fe'llar","work → work*ing*, play → play*ing*, study → study*ing*"],["Oxirida o'qilmaydigan e: e tushadi","write → writ*ing*, make → mak*ing*"],["Qisqa fe'l, oxiri unli + undosh: undosh ikkita","run → run*ning*, sit → sit*ting*, swim → swim*ming*"],["ie → y","lie → l*ying*, die → d*ying*"]],
+bad:[["He is writeing.","He is writing.","e tushib qoladi."],["We are runing.","We are running.","n ikkilanadi."],["She is studing.","She is studying.","y saqlanadi."]],
+q:["“swim” so'ziga ing qo'shing.",["swiming","swimeing","swimming"],2,"i unli, m undosh: m ikkilanadi."]},
+{t:"Qaysi so'zlar yordam beradi?",p:["Gapda shu so'zlarni ko'rsangiz, ko'pincha Present Continuous kerak bo'ladi."],
+tb:[["*now, right now*","hozir, ayni hozir"],["*at the moment*","ayni paytda"],["*Look!*","Qara!"],["*Listen!*","Quloq sol!"],["*Be quiet!*","Jim bo'l!"],["*today, this week*","bugun, shu hafta"]],
+ex:[["*Listen!* Somebody *is singing*.","Quloq sol! Kimdir qo'shiq aytyapti."],["I *am doing* my homework *at the moment*.","Ayni paytda uy vazifamni qilyapman."]],
+q:["Be quiet! Dad ___.",["is sleeping","sleeps","sleep"],0,"Be quiet! hozir bo'layotganini bildiradi."]},
+{t:"Yana uch holatda ishlatamiz",p:["Present Continuous faqat ayni daqiqa uchun emas."],
+ex:[["We *are learning* about animals this week.","Vaqtinchalik: Bu hafta hayvonlar haqida o'rganyapmiz."],["The days *are getting* longer.","O'zgarish: Kunlar uzayib boryapti."],["I *am meeting* Aziz tomorrow.","Kelishilgan reja: Ertaga Aziz bilan uchrashaman."]],
+q:["“I am visiting my aunt on Sunday.” Bu gap nima haqida?",["har haftalik odat","kelishilgan reja","o'tgan voqea"],1,"on Sunday + am visiting: oldindan kelishilgan reja."]},
+{t:"Simple yoki Continuous?",svg:1,p:["O'zbekchaga tarjima qilib ko'ring. “-ydi, -yman” chiqsa Simple. “-yapti, -yapman” chiqsa Continuous."],
+tb:[["Simple: odat","I *drink* tea every day. (ichaman)"],["Continuous: hozir","I *am drinking* tea now. (ichyapman)"],["Simple: kasb","She *teaches* English. (o'qitadi)"],["Continuous: hozir","She *is teaching* now. (o'qityapti)"]],
+tip:"every day, always, usually → *Simple*. now, Look!, at the moment → *Continuous*.",
+q:["My uncle ___ in a bank. It's his job.",["is working","work","works"],2,"Kasb doimiy ish: Simple, he bilan s."]},
+{t:"ing olmaydigan fe'llar",p:["Ba'zi fe'llar harakat emas, *his* yoki *fikr* bildiradi. Hozir haqida gapirsak ham, ularni odatda Present Simple da ishlatamiz."],
+tb:[["His","*like, love, hate, want, prefer*"],["Fikr","*know, understand, remember, forget, believe, mean*"],["Kerak","*need*"]],
+ex:[["I *want* some water now.","Hozir suv ichgim kelyapti."],["I *understand* you.","Seni tushunyapman."]],
+bad:[["I am wanting tea.","I want tea.","want odatda ing olmaydi."],["I am knowing him.","I know him.","know odatda ing olmaydi."]],
+q:["I ___ this word now.",["understand","am understanding","am understand"],0,"understand odatda ing olmaydi."]},
+{t:"Hammasini yig'amiz",p:["Gapni topshirishdan oldin tekshiring:","1. Ish hozir bo'lyaptimi? 2. am, is, are bormi? 3. ing bormi va to'g'ri yozilganmi?"],
+ex:[["My parents *are watching* a film now.","Ota-onam hozir film ko'ryapti."],["Kamola *is sitting* in the garden.","Kamola bog'da o'tiribdi."]],
+q:["My friends ___ a cake now.",["are makeing","are making","is making"],1,"My friends = they: are. make → making, e tushadi."]}],
+
+8:[
+{t:"Inkor: not qo'shamiz",p:["Gapda am, is, are allaqachon bor. Shuning uchun don't kerak emas: ulardan keyin *not* qo'yamiz. Fe'lda *ing* qoladi.","Ma'nosi: “-mayapti, -mayapman”."],
+fm:[[["I","s"],["'m not","h"],["play","v"],["ing","x"]],[["he · she · it","s"],["isn't","h"],["play","v"],["ing","x"]],[["you · we · they","s"],["aren't","h"],["play","v"],["ing","x"]]],
+ex:[["I*'m not* sleep*ing*.","Men uxlamayapman."],["She *isn't* listen*ing*.","U eshitmayapti."],["They *aren't* play*ing*.","Ular o'ynamayapti."]],
+bad:[["He not is sleeping.","He isn't sleeping.","not so'zi is dan keyin."],["I don't sleeping.","I'm not sleeping.","ing bor, demak don't emas."],["She isn't listen.","She isn't listening.","ing tushib qolgan."]],
+q:["We ___ TV now.",["don't watching","aren't watching","aren't watch"],1,"We + aren't + watching."]},
+{t:"Savol: am, is, are boshga chiqadi",p:["2-darsdagi qoidaning o'zi: ikki so'z joy almashadi. Fe'l + ing joyida qoladi."],
+fm:[[["Is","h"],["he","s"],["play","v"],["ing","x"],["?","x"]],[["Are","h"],["you","s"],["play","v"],["ing","x"],["?","x"]]],
+ex:[["*Are* you *listening*?","Eshityapsanmi?"],["*Is* it *raining*?","Yomg'ir yog'yaptimi?"],["*Are* the children *sleeping*?","Bolalar uxlayaptimi?"]],
+bad:[["Do you reading?","Are you reading?","ing bor, demak Are."],["You are reading?","Are you reading?","Are boshga chiqadi."],["Is she cook?","Is she cooking?","ing tushib qolgan."]],
+q:["___ your brother sleeping?",["Does","Are","Is"],2,"Your brother = he, sleeping da ing bor: Is."]},
+{t:"Qisqa javob",p:["Javobda fe'lni takrorlamaymiz: faqat kim + *am / is / are*."],
+tb:[["Are you reading?","Yes, I *am*. / No, I*'m not*."],["Is she cooking?","Yes, she *is*. / No, she *isn't*."],["Are they playing?","Yes, they *are*. / No, they *aren't*."]],
+bad:[["Yes, I'm.","Yes, I am.","Yes dan keyin qisqartirmaymiz."],["Yes, she does.","Yes, she is.","Savol Is bilan boshlandi."]],
+q:["“Is Lola dancing?” Qaysi javob to'g'ri?",["Yes, she is.","Yes, she's.","Yes, she does."],0,"Is bilan so'raldi, Yes dan keyin to'liq: she is."]},
+{t:"“Nima qilyapsan?” So'roq so'zlari",p:["So'roq so'zi eng boshda, undan keyin *am, is, are*, so'ng kim va fe'l + ing."],
+fm:[[["What","x"],["are","h"],["you","s"],["do","v"],["ing","x"],["?","x"]]],
+ex:[["*What* are you doing?","Nima qilyapsan?"],["*Where* is he going?","U qayerga ketyapti?"],["*Why* are they laughing?","Nega ular kulyapti?"],["*Who* are you waiting for?","Kimni kutyapsan?"]],
+bad:[["What you are doing?","What are you doing?","are so'zi you dan oldin."],["What are you do?","What are you doing?","ing tushib qolgan."]],
+q:["“U (qiz) nima yeyapti?”",["What she is eating?","What does she eating?","What is she eating?"],2,"What + is + she + eating."]},
+{t:"Do yoki Are? don't yoki aren't?",p:["Fe'lning oxiriga qarang. *ing* bo'lsa: am, is, are. *ing* bo'lmasa: do, does."],
+tb:[["Hozir (ing bor)","*Are* you play*ing*? I*'m not* play*ing*."],["Odat (ing yo'q)","*Do* you play? I *don't* play."],["Hozir","*Is* she work*ing*? She *isn't* work*ing*."],["Odat","*Does* she work? She *doesn't* work."]],
+tip:"*ing* bor joyda do, does, don't, doesn't yordamchi bo'lib kelmaydi.",
+q:["___ you like ice cream?",["Are","Do","Is"],1,"like da ing yo'q: Do."]},
+{t:"What do you do? va What are you doing?",p:["O'xshaydi, lekin ma'nosi boshqa. Birinchisi *kasb yoki odat*, ikkinchisi *hozirgi ish* haqida."],
+ex:[["What *do* you *do*? I'm a teacher.","Nima ish qilasiz? Men o'qituvchiman."],["What *are* you *doing*? I'm cooking.","Nima qilyapsiz? Ovqat pishiryapman."]],
+q:["Do'stingiz hozir nima qilayotganini so'rang.",["What are you doing?","What do you do?","What you doing?"],0,"Hozirgi ish: are + doing."]},
+{t:"Reja haqida so'raymiz",p:["Oldindan kelishilgan reja haqida ham shu savollarni ishlatamiz. Kelasi vaqtni *tomorrow, on Friday, tonight* kabi so'zlar bildiradi."],
+ex:[["*Are* you *coming* on Friday?","Juma kuni kelasanmi?"],["What *are* you *doing* tonight?","Bugun kechqurun nima qilasan?"],["I*'m not going* to school tomorrow.","Ertaga maktabga bormayman."]],
+q:["“Ular ertaga kelmaydi” (kelishilgan reja).",["They don't coming tomorrow.","They not coming tomorrow.","They aren't coming tomorrow."],2,"They + aren't + coming."]},
+{t:"Uchala shaklni solishtiring",p:["Uchala shaklda ham fe'l ing bilan turadi. Faqat am, is, are ning joyi va not o'zgaradi."],
+tb:[["➕ Darak","She *is* read*ing*."],["➖ Inkor","She *isn't* read*ing*."],["❓ Savol","*Is* she read*ing*?"],["✅ Javob","Yes, she *is*. / No, she *isn't*."]],
+q:["“They are eating.” Inkor shakli qaysi?",["They don't eating.","They aren't eating.","They aren't eat."],1,"are + not = aren't, eating o'zgarmaydi."]}]
+};
+let B=load("ek_qoida",{});
+const r=s=>esc(s).split("*").map((p,i)=>i%2?`<b>${p}</b>`:p).join(""),oz=s=>s.replace(/\*/g,"");
+const st=document.createElement("style");st.textContent=`.q-s{background:var(--card);border-radius:18px;margin:12px 0;padding:0 16px}.q-s>summary{display:flex;gap:12px;align-items:center;min-height:60px;padding:12px 0;cursor:pointer;list-style:none;font-size:19px;font-weight:800;line-height:1.3}.q-s>summary::-webkit-details-marker{display:none}
+.q-s>summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--up);color:var(--main);display:grid;place-items:center;font-style:normal;font-size:16px}.q-s.ok>summary i{background:var(--ok);color:#06281a}.q-s>div{padding-bottom:16px}
+.q-s p{margin:0 0 10px;font-size:17px}.q-s b{color:#ff9a5c}.q-y{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 16px;margin:8px 0;border-radius:16px;border:1px dashed var(--line);color:var(--soft);font-weight:700}
+.q-f{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.q-f span{color:#0d1420;font-size:16px;font-weight:800;border-radius:10px;padding:7px 9px}.q-q .btn{scroll-margin-bottom:120px}.q-s{scroll-margin-top:10px}.q-f .s{background:#6bb8ff}.q-f .h{background:#c99bff}.q-f .v{background:#7ce0a3}.q-f .x{background:#ff9a5c}
+.q-e{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.q-e>span{flex:1;min-width:0;font-size:18px;font-weight:700}.q-e small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.q-t{display:grid;margin:10px 0;border-radius:14px;overflow:hidden;background:var(--up)}.q-t div{padding:10px 14px;border-bottom:2px solid var(--card)}.q-t div:last-child{border:0}.q-t small{display:block;color:var(--soft);font-size:15px}.q-t span{display:block;font-weight:700;font-size:17px}
+.q-b{margin-top:14px}.q-b h4{margin:0 0 4px;font-size:16px;color:var(--no)}.q-b div{padding:8px 0;border-top:1px solid var(--line)}.q-b s{color:var(--no)}.q-b strong{color:var(--ok)}.q-b small{display:block;color:var(--soft);font-size:15px}
+.q-i{background:#3a2f12;border:1px solid var(--main);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:17px}.q-q{border:2px solid var(--main);border-radius:16px;padding:14px;margin-top:16px}.q-q .t{color:var(--main);font-size:15px;font-weight:800;margin:0 0 4px}.q-q .s{font-size:18px;font-weight:700}
+.q-q button{display:block;width:100%;min-height:50px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--up);font-size:17px;font-weight:700}.q-q .ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.q-q .no{border-color:var(--no);color:var(--no)}.q-q .z{margin:10px 0 0}
+.q-r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:8px 0;font-weight:700}.q-r small{display:block;font-weight:400;color:var(--soft)}.q-r i{display:block;height:14px;border-radius:7px;background:#7ce0a3;min-width:3px}.q-s svg{width:100%;height:auto;display:block;margin:6px 0 12px}
+.q-k{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:0 0 14px;border-radius:22px;background:var(--up);color:var(--main);font-weight:700}
+#qo{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:0 16px 40px;overscroll-behavior:contain}#qo>div{max-width:828px;margin:auto}#qo header{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;background:var(--bg);padding:12px 0}#qo header b{flex:1;font-size:20px;line-height:1.25}#qo header button{min-height:46px;padding:8px 18px;border-radius:23px;background:var(--main);color:var(--on);font-weight:750}`;document.head.append(st);
+const ich=(s,test,i)=>(s.p||[]).map(x=>`<p>${r(x)}</p>`).join("")+(s.svg?D69.TL:"")
++(s.fm||[]).map(f=>`<div class="q-f">${f.map(([t,c])=>`<span class="${c}">${esc(t)}</span>`).join("")}</div>`).join("")
++(s.fr||[]).map(([w,z,v])=>`<div class="q-r"><span lang="en">${w}<small>${esc(z)}</small></span><i style="width:${v}%"></i></div>`).join("")
++(s.tb?`<div class="q-t">${s.tb.map(([a,b])=>`<div><small>${r(a)}</small><span>${r(b)}</span></div>`).join("")}</div>`:"")
++(s.ex||[]).map(([a,b])=>`<div class="q-e"><span lang="en">${r(a)}<small lang="uz">${esc(b)}</small></span>${canSay?`<button class="say" data-say="${esc(oz(a))}" aria-label="${esc(oz(a))}: tinglash">🔊</button>`:""}</div>`).join("")
++(s.tip?`<div class="q-i">💡 ${r(s.tip)}</div>`:"")
++(s.bad?`<div class="q-b"><h4>Bunday xato qilmang</h4>${s.bad.map(([a,b,c])=>`<div>❌ <s>${esc(a)}</s><br>✅ <strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join("")}</div>`:"")
++(test?`<div class="q-q" data-qt="${i}"><p class="t">Tushundingizmi?</p><p class="s">${esc(s.q[0])}</p>${s.q[1].map((o,k)=>`<button data-qv="${k}">${esc(o)}</button>`).join("")}<p class="z" role="status"></p></div>`:"");
+const holat=l=>{const b=B[l]||[];let n=0;while(n<Q[l].length&&b[n])n++;return n};
+const blok=(l,i,ochiq,test)=>{const s=Q[l][i],ok=test&&i<holat(l);return`<details class="q-s ${ok?"ok":""}" ${ochiq?"open":""} data-qs="${i}"><summary><i>${ok?"✓":i+1}</i>${esc(s.t)}</summary><div>${ich(s,test,i)}</div></details>`};
+/* Darsdagi qoida: bo'limlar ketma-ket ochiladi. Hamma savol topilgach "Mashqlarni boshlash" chiqadi */
+function chiz(el,l,tugadi){
+  const n=Q[l].length,d=()=>{const h=holat(l);
+    el.innerHTML=`<div class="g-bar" style="margin:4px 0 8px"><i style="width:${h/n*100}%"></i></div><p class="meta">${h<n?`Qoida: ${h} / ${n}. Har bo'lim oxiridagi savolga javob bering, keyingisi ochiladi.`:"Qoida to'liq o'qildi. Istagan bo'limni qayta ochib o'qing."}</p>`
+      +Q[l].map((s,i)=>i<=h?blok(l,i,i===h,1):`<div class="q-y">🔒 ${i+1}. ${esc(s.t)}</div>`).join("")+(h>=n?`<button class="btn" data-qb>Mashqlarni boshlash</button>`:"");
+    for(const q of el.querySelectorAll("[data-qt]")){const i=+q.dataset.qt,[,,a,x]=Q[l][i].q,z=q.querySelector(".z"),bs=[...q.querySelectorAll("button")];
+      const togri=()=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("no")});bs[a].classList.add("ok");z.textContent="✅ "+x};
+      if(i<holat(l))togri();else bs.forEach((b,k)=>b.onclick=()=>{
+        if(k!==a){b.classList.add("no");b.disabled=true;z.textContent="Unday emas. Yuqoridagi qoidani yana bir o'qib, boshqasini tanlang.";return}
+        togri();(B[l]=B[l]||[])[i]=1;save("ek_qoida",B);const oxir=i+1>=n;
+        const nx=document.createElement("button");nx.className="btn";nx.style.cssText="background:var(--main);color:var(--on);border:0;text-align:center";nx.textContent=oxir?"Mashqlarni boshlash":"Keyingi qoida: "+Q[l][i+1].t;q.append(nx);
+        nx.onclick=()=>{if(oxir)return tugadi();d();const e=el.querySelector(`[data-qs="${i+1}"]`);if(e)e.scrollIntoView({block:"start"})};nx.scrollIntoView({block:"nearest"})})}
+    const b=el.querySelector("[data-qb]");if(b)b.onclick=tugadi};
+  d()}
+/* Istalgan joydan qoidani ustma-ust oynada ko'rish */
+let eski;
+const yop=()=>{const e=document.getElementById("qo");if(e){e.remove();document.body.style.overflow="";if(eski&&eski.isConnected)eski.focus({preventScroll:true})}};
+function och(l,nom){yop();eski=document.activeElement;const e=document.createElement("div");e.id="qo";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label","Qoida: "+nom);
+  e.innerHTML=`<div><header><b>📖 ${esc(nom)}</b><button>Yopish</button></header>${Q[l].map((_,i)=>blok(l,i,false,0)).join("")}<button class="btn">Mashqqa qaytish</button></div>`;
+  document.body.append(e);document.body.style.overflow="hidden";const y=[e.querySelector("header button"),e.querySelector(".btn")];y.forEach(b=>b.onclick=yop);y[0].focus()}
+addEventListener("keydown",e=>{if(e.key==="Escape")yop()});
+const os=show;show=(h,i)=>{yop();os(h,i)};/* Orqaga bosilsa, oyna ham yopiladi */
+window.QOIDA={chiz,och,bormi:l=>!!Q[l],tugadi:l=>holat(l)>=Q[l].length,Q};
+})();
+
 // 6–9-darslar: Present Simple va Present Continuous
 // Mashq turlari (k): c = variant tanlash, w = yozish, o = so‘zlarni tartiblash, f = erkin yozish
 // Javobda | belgisi: bir nechta to‘g‘ri javob. Qoidadagi *yulduzcha* ichidagi qism rangli chiqadi.
@@ -6,11 +343,6 @@ const DAY=[["06:30","get up"],["07:00","have breakfast"],["08:00","study at scho
 const TT=[["Dushanba","08:30 English, Maths, History, Sport"],["Seshanba","08:30 Russian, Maths, Biology, Art"],["Chorshanba","08:30 English, Physics, Maths, Music"],["Payshanba","08:30 History, Maths, English, IT"],["Juma","09:25 Maths, Geography, Russian"],["Har kuni","Darslar 12:00 da tugaydi"]];
 const L=[
 {t:"Present Simple: darak gap",i:"Har kuni, doim yoki odatda bo‘ladigan ishlar haqida gapiramiz.",
-fm:[[["I · you · we · they","s"],["play","v"]],[["he · she · it","s"],["play","v"],["s","x"]]],
-r:[["Odat","I *play* football every day.","Men har kuni futbol o‘ynayman."],["U haqida gapirsak, fe’lga s qo‘shamiz","She play*s* the piano.","U pianino chaladi."],["Doim to‘g‘ri fakt","The Sun rise*s* in the east.","Quyosh sharqdan chiqadi."]],
-tb:["-s, -es yoki -ies?",[["Ko‘p fe’llar","work → work*s*, buy → buy*s*"],["-ch, -sh, -s, -x, -o","watch → watch*es*, go → go*es*"],["undosh + y","study → stud*ies*, fly → fl*ies*"],["Maxsus","have → *has*"]]],
-fr:["Qanchalik tez-tez?",[["always","doim",100],["usually","odatda",80],["often","ko‘pincha",60],["sometimes","ba’zan",35],["never","hech qachon",0]],"Bu so‘zlar fe’ldan *oldin* turadi: She *often* reads. Lekin am, is, are dan *keyin* turadi: He is *always* late."],
-bad:[["She play tennis.","She plays tennis."],["He studys English.","He studies English."],["I go always home early.","I always go home early."]],
 e:[
 {h:"Isinish: to‘g‘ri variantni tanlang",k:"c",q:[
 ["My father ___ to work by bus.",["go","goes","gos"],1,"My father = he. go → goes."],["We ___ in Tashkent.",["live","lives","living"],0,"We bilan fe’lga s qo‘shilmaydi."],["Dilnoza ___ her teeth every morning.",["brush","brushs","brushes"],2,"-sh bilan tugasa, es qo‘shamiz."],["The baby ___ at night.",["crys","cry","cries"],2,"Undosh + y: cry → cries."],["I ___ late for school.",["am never","never am","never"],0,"never am / is / are dan keyin turadi."]]},
@@ -20,11 +352,6 @@ e:[
 {h:"Qutidan fe’l tanlab, to‘liq gap yozing",p:"Namuna: We / plov on Fridays (often), cook → We often cook plov on Fridays.",bx:"read  brush  ride  have  take  visit  play  wash  snow",k:"w",q:[["We / books in the library (sometimes)","We sometimes read books in the library."],["She / her teeth at night (always)","She always brushes her teeth at night."],["He / a bike to school (often)","He often rides a bike to school."],["I / breakfast at seven (usually)","I usually have breakfast at seven."],["You / the bus to work (never)","You never take the bus to work."],["They / their grandparents on Sundays (usually)","They usually visit their grandparents on Sundays."],["She / the guitar in the evening (sometimes)","She sometimes plays the guitar in the evening."],["My father / the car on Saturdays (usually)","My father usually washes the car on Saturdays."],["It / in January (often)","It often snows in January."]]}]},
 
 {t:"Present Simple: inkor va so‘roq",i:"«Yo‘q» desak don’t yoki doesn’t, savol bersak Do yoki Does yordamga keladi.",
-fm:[[["I · you · we · they","s"],["don’t","h"],["play","v"]],[["he · she · it","s"],["doesn’t","h"],["play","v"]],[["Do","h"],["you · we · they","s"],["play","v"],["?","x"]],[["Does","h"],["he · she · it","s"],["play","v"],["?","x"]]],
-r:[["Inkor","I *don’t* like milk.","Men sutni yoqtirmayman."],["Inkor","He *doesn’t* eat fish.","U baliq yemaydi."],["So‘roq","*Do* you speak English?","Siz inglizcha gapirasizmi?"],["So‘roq","*Does* she live here?","U shu yerda yashaydimi?"]],
-tb:["Qisqa javoblar",[["Do you ...?","Yes, I *do*. / No, I *don’t*."],["Do they ...?","Yes, they *do*. / No, they *don’t*."],["Does he ...?","Yes, he *does*. / No, he *doesn’t*."],["Does it ...?","Yes, it *does*. / No, it *doesn’t*."]]],
-bad:[["He doesn’t works.","He doesn’t work."],["Does she likes tea?","Does she like tea?"],["Do your brother play?","Does your brother play?"]],
-tip:"Sirli qoida: s harfi bitta gapda bir marta keladi. Uni doe*s* olib qo‘ysa, fe’lda qolmaydi.",
 e:[
 {h:"Isinish: don’t yoki doesn’t?",k:"c",q:[["I ___ understand this word.",["don’t","doesn’t"],0,"I bilan don’t."],["My brother ___ play tennis.",["don’t","doesn’t"],1,"My brother = he."],["Penguins ___ fly.",["don’t","doesn’t"],0,"Penguins = they."],["This phone ___ work.",["don’t","doesn’t"],1,"This phone = it."],["Nodira and I ___ live near the school.",["don’t","doesn’t"],0,"Nodira and I = we."]]},
 {h:"Kamronning jadvali: darak gap",p:"Jadvalga qarang va fe’lni to‘g‘ri yozing.",tb:TT,k:"w",q:[["Kamron (go) ___ to school five days a week.","goes"],["On Monday the lessons (start) ___ at 08:30.","start"],["On Friday he (have) ___ three lessons.","has"],["He (study) ___ two languages: English and Russian.","studies"],["Kamron (do) ___ sport on Monday.","does"],["His classmates (learn) ___ IT on Thursday.","learn"],["School (finish) ___ at 12:00.","finishes"],["They (have) ___ Maths every day.","have"]]},
@@ -37,12 +364,6 @@ e:[
 {h:"To‘g‘ri tarjimani toping",k:"c",q:[["I have lunch at one every day.",["Men har kuni soat birda tushlik qilaman.","Men hozir tushlik qilyapman.","Men soat birda tushlik qilmayman."],0,"every day — har kuni."],["We don’t have a computer at home.",["Uyda kompyuterimiz bor.","Uyda kompyuterimiz yo‘q.","Uyda kompyuter bormi?"],1,"don’t have — yo‘q."],["She doesn’t like cold weather.",["U sovuq havoni yoqtiradi.","U sovuq havoni yoqtiradimi?","U sovuq havoni yoqtirmaydi."],2,"doesn’t like — yoqtirmaydi."],["He doesn’t often watch TV.",["U tez-tez televizor ko‘rmaydi.","U hech qachon televizor ko‘rmaydi.","U doim televizor ko‘radi."],0,"not often — tez-tez emas."],["Do you play any instruments?",["Siz cholg‘u chalmaysiz.","Biror cholg‘u asbobini chalasizmi?","Siz cholg‘u chalyapsizmi?"],1,"Do you ...? — odat haqida savol."]]}]},
 
 {t:"Present Continuous: darak gap",i:"Hozir, ko‘z oldimizda bo‘layotgan ish: «...yapman, ...yapti».",
-fm:[[["I","s"],["am","h"],["play","v"],["ing","x"]],[["he · she · it","s"],["is","h"],["play","v"],["ing","x"]],[["you · we · they","s"],["are","h"],["play","v"],["ing","x"]]],
-r:[["Hozir bo‘lyapti","She *is* cook*ing* dinner.","U kechki ovqat pishiryapti."],["Vaqtinchalik ish","We *are* learn*ing* about animals this week.","Bu hafta hayvonlar haqida o‘rganyapmiz."],["O‘zgarayotgan holat","The days *are* gett*ing* longer.","Kunlar uzayib boryapti."],["Kelishilgan reja","I *am* meet*ing* Aziz tomorrow.","Ertaga Aziz bilan uchrashaman."]],
-tb:["-ing qanday qo‘shiladi?",[["Ko‘p fe’llar","work → work*ing*, buy → buy*ing*"],["Oxiri e: e tushadi","write → writ*ing*, make → mak*ing*"],["Bitta unli + bitta undosh","run → run*ning*, sit → sit*ting*"],["Maxsus","lie → l*ying*, die → d*ying*"]]],
-tl:1,
-tip:"Bu fe’llar odatda -ing olmaydi: *like, love, hate, want, need, know, understand, remember, forget, believe, mean, prefer*.",
-bad:[["She reading now.","She is reading now."],["I am wanting tea.","I want tea."],["He is writeing.","He is writing."]],
 e:[
 {h:"Fe’lga -ing qo‘shing",p:"Namuna: read → reading",k:"w",q:["sleep sleeping","make making","swim swimming","dance dancing","cry crying","sit sitting","drive driving","put putting","open opening","lie lying","wait waiting","run running"].map(s=>{const[a,b]=s.split(" ");return[a+" →",b]})},
 {h:"To‘liq gap yozing",p:"Namuna: I / eat an apple → I am eating an apple.",k:"w",q:[["He / wash the car","He is washing the car."],["We / wait for the bus","We are waiting for the bus."],["Laylo / draw a horse","Laylo is drawing a horse."],["The boys / run","The boys are running."],["I / write a letter","I am writing a letter."],["It / snow","It is snowing."],["You / speak very fast","You are speaking very fast."],["My parents / watch a film","My parents are watching a film."],["She / make a cake","She is making a cake."]]},
@@ -50,11 +371,6 @@ e:[
 {h:"Qutidan fe’l tanlab, gap yozing",p:"Simple yoki Continuous ekanini o‘zingiz hal qiling. Namuna: They / a song now, sing → They are singing a song now.",bx:"read  play  know  sleep  stay  want  wait",k:"w",q:[["She / a magazine now","She is reading a magazine now."],["They / basketball at the moment","They are playing basketball at the moment."],["I / your phone number","I know your phone number."],["Shh! The baby / right now","The baby is sleeping right now."],["We / with our uncle this week","We are staying with our uncle this week."],["He / a new bike for his birthday","He wants a new bike for his birthday."],["I / for my friend now","I am waiting for my friend now."]]}]},
 
 {t:"Present Continuous: inkor va so‘roq",i:"Inkorda not qo‘shamiz. So‘roqda am, is, are gap boshiga chiqadi.",
-fm:[[["I","s"],["’m not","h"],["play","v"],["ing","x"]],[["he · she · it","s"],["isn’t","h"],["play","v"],["ing","x"]],[["you · we · they","s"],["aren’t","h"],["play","v"],["ing","x"]],[["Are","h"],["you","s"],["play","v"],["ing","x"],["?","x"]]],
-r:[["Inkor","She *isn’t* listen*ing*.","U eshitmayapti."],["So‘roq","*Are* you watch*ing* TV?","Televizor ko‘ryapsizmi?"],["So‘roq so‘zi bilan","What *is* he do*ing*?","U nima qilyapti?"],["Reja haqida","*Are* you com*ing* on Friday?","Juma kuni kelasizmi?"]],
-tb:["Qisqa javoblar",[["Are you ...?","Yes, I *am*. / No, I*’m not*."],["Is she ...?","Yes, she *is*. / No, she *isn’t*."],["Are they ...?","Yes, they *are*. / No, they *aren’t*."]]],
-tip:"«Ha» javobi hech qachon qisqarmaydi: *Yes, she is.* Yes, she’s deb bo‘lmaydi.",
-bad:[["Do you reading?","Are you reading?"],["He not is sleeping.","He isn’t sleeping."],["Yes, I’m.","Yes, I am."]],
 e:[
 {h:"Bobur hozir nima qilyapti?",p:"Kun tartibiga qarang. Namuna: 20:10 / he / read a book → He is reading a book.",tb:DAY,k:"w",q:[["06:35 / Bobur / get up","Bobur is getting up."],["07:10 / he / have breakfast","He is having breakfast."],["08:20 / he / study at school","He is studying at school."],["10:00 / Bobur and his friends / sit in class","Bobur and his friends are sitting in class."],["13:10 / they / have lunch","They are having lunch."],["15:30 / he / play football","He is playing football."],["18:20 / he / do homework","He is doing homework."],["22:30 / he / sleep","He is sleeping."]]},
 {h:"Endi inkor gap yozing",p:"Namuna: 06:35 / he / sleep → He isn’t sleeping.",tb:DAY,k:"w",q:[["07:10 / he / study","He isn't studying."],["09:00 / he / play football","He isn't playing football."],["10:00 / they / have lunch","They aren't having lunch."],["13:15 / he / do homework","He isn't doing homework."],["15:20 / the boys / sit in class","The boys aren't sitting in class."],["18:30 / he / watch TV","He isn't watching TV."],["20:10 / he / have dinner","He isn't having dinner."],["23:00 / he / read a book","He isn't reading a book."]]},
@@ -108,18 +424,12 @@ function lesson(m,n,o){const go=o.go;
  const st=el('div','st'),body=el('div');root.append(hero,st,body);
  const yopiq=a=>a>0&&!bor(n,a-1)&&!bor(n,a)&&!o.ustoz();
  const open=p=>{if(p&&yopiq(p-1))p=0;if(p&&!S['q'+n]){S['q'+n]=1;save();o.ball(katak(n))}at[n]=p;tabs();body.textContent='';p?exercise(p-1):rule();};
- const move=p=>{if(p&&yopiq(p-1))return o.xabar('🔒 Avval '+(p-1)+'-mashqni tugating.');open(p);scrollTo(0,0);st.querySelector('.on').scrollIntoView({block:'nearest',inline:'center'})};
+ const move=p=>{if(p&&!S['q'+n]&&!QOIDA.tugadi(o.dars)&&!o.ustoz())return o.xabar('📖 Avval qoidani oxirigacha o‘qing.');if(p&&yopiq(p-1))return o.xabar('🔒 Avval '+(p-1)+'-mashqni tugating.');open(p);scrollTo(0,0);st.querySelector('.on').scrollIntoView({block:'nearest',inline:'center'})};
  const tabs=()=>{const p=at[n]||0,x=st.scrollLeft;st.textContent='';const r=btn(p==0?'on':'','Qoida',()=>move(0));st.append(r);u.e.forEach((_,a)=>{const[d,,t]=cnt(a),ok=d==t||bor(n,a),b=btn(p==a+1?'on':ok?'fin':yopiq(a)?'yop':'',ok?(a+1)+' ✓':(yopiq(a)?'🔒 ':'')+(a+1),()=>move(a+1));b.setAttribute('aria-label',(a+1)+'-mashq');st.append(b)});st.scrollLeft=x};
- function rule(){
-  const f=el('div','c');u.fm.forEach(r=>{const d=el('div','fm');r.forEach(([t,c])=>d.append(el('span',c,t)));f.append(d)});body.append(el('h3',0,'Formula'),f);
-  if(u.tl){const c=el('div','c');c.innerHTML=TL;body.append(el('h3',0,'Farqi nimada?'),c)}
-  const c=el('div','c');u.r.forEach(([k,en,uz])=>{const d=el('div','ex'),l=el('div');l.append(el('div','k',k),rich('div','e',en),el('div',0,uz));const b=btn('','🔊',()=>say(en));b.setAttribute('aria-label','Eshitish');d.append(l,b);c.append(d)});body.append(el('h3',0,'Misollar'),c);
-  body.append(el('h3',0,u.tb[0]),tbl(u.tb[1]));
-  if(u.fr){const c=el('div','c');u.fr[1].forEach(([w,z,v])=>{const d=el('div','fr'),l=el('div'),i=el('i');l.append(el('strong',0,w),el('br'),el('small',0,z));i.style.width=v+'%';d.append(l,i);c.append(d)});c.append(rich('p',0,u.fr[2]));body.append(el('h3',0,u.fr[0]),c)}
-  if(u.tip)body.append(rich('div','tip',u.tip));
-  const w=el('div','c');u.bad.forEach(([a,b])=>{const d=el('div','bad');const s=el('div');s.append('❌ ',el('s',0,a));const g=el('div');g.append('✅ ',el('strong',0,b));d.append(s,g);w.append(d)});body.append(el('h3',0,'Shu xatolardan saqlaning'),w,btn('b w','Mashqlarni boshlash',()=>move(1)))}
+ /* Qoida matni fayl boshidagi QOIDALAR ro'yxatida */
+ function rule(){const q=el('div');body.append(q);QOIDA.chiz(q,o.dars,()=>move(1))}
  function exercise(a){
-  const x=u.e[a],end=el('div');body.append(el('h3',0,(a+1)+'-mashq. '+x.h));if(x.p)body.append(el('p','p',x.p));if(x.bx)body.append(el('div','bx',x.bx));if(x.tb)body.append(tbl(x.tb));
+  const x=u.e[a],end=el('div');body.append(el('h3',0,(a+1)+'-mashq. '+x.h),btn('q-k','📖 Qoidani ko‘rish',()=>QOIDA.och(o.dars,u.t)));if(x.p)body.append(el('p','p',x.p));if(x.bx)body.append(el('div','bx',x.bx));if(x.tb)body.append(tbl(x.tb));
   const tick=()=>{const[d,k,t]=cnt(a),c=el('div','c'),g=el('div','g'),i=el('i');end.textContent='';i.style.width=d/t*100+'%';g.append(i);c.setAttribute('role','status');c.append(el('div','k','Bajarildi: '+d+' / '+t+(x.k=='f'?'':'  •  To‘g‘ri: '+k)),g);
    if(d==t){const y=x.k=='f'||k/t>=.9?3:k/t>=.6?2:1;if(y>bor(n,a)){S['b'+n+'.'+a]=y;save();o.ball(katak(n))}
     if(x.k!='f')c.append(el('div','e',k/t>=.9?'🏆 Barakalla!':k/t>=.7?'👍 Yaxshi natija!':'💪 Qoidani takrorlab, yana urinib ko‘ring.'));
@@ -145,7 +455,7 @@ function lesson(m,n,o){const go=o.go;
   if(x.k=='f')x.q.forEach(([t,ph],b)=>{const c=box(b,t),i=el('textarea'),s=S[key(a,b)];i.setAttribute('aria-label',t);i.placeholder=ph;if(s)i.value=s[0];const h=el('p','p');c.append(i,btn('b w','Saqlash',()=>{if(!i.value.trim()){h.textContent='Avval gaplaringizni yozing.';return}put(b,i.value,1);h.textContent='Saqlandi.'}),h)});
   body.append(end);tick()}
  open(at[n]||0)}
-window.D69={lesson};
+window.D69={lesson,TL};
 })();
 
 /* Grammar topshiriq: har dars alohida, 6 bosqichli o'yin.
@@ -153,10 +463,6 @@ window.D69={lesson};
 (()=>{
 const A=x=>`<b class="g-am">${x}</b>`,I=x=>`<b class="g-is">${x}</b>`,R=x=>`<b class="g-are">${x}</b>`,N=x=>`<b class="g-no">${x}</b>`;
 const LES=[{e:"🙋",t:"am, is, are",d:"Men o'quvchiman. U shifokor. Biz do'stmiz.",
-rule:[
-["Har kimning o'z so'zi bor",`<div class="g-c">🙋 I ${A("am")}<small>I am happy. Men xursandman.</small></div><div class="g-c">👦 he 👧 she 🐶 it ${I("is")}<small>She is happy. U xursand.</small></div><div class="g-c">👨‍👩‍👧 you, we, they ${R("are")}<small>We are happy. Biz xursandmiz.</small></div>`],
-["Uni tashlab ketmang!",`<div class="g-c">Men o'quvchiman.<small>O'zbekchada -man yetarli.</small></div><div class="g-c">I ${A("am")} a pupil.<small>Inglizchada am albatta kerak.</small></div><div class="g-c">❌ I a pupil.<small>Bunday deyilmaydi.</small></div>`],
-["Gapirganda qisqartiramiz",`<div class="g-c">I am → I${A("'m")}</div><div class="g-c">She is → She${I("'s")}</div><div class="g-c">They are → They${R("'re")}</div>`]],
 o:"am,is,are",
 pick:["I _ ten years old.=am=Men o'n yoshdaman.","My mother _ a doctor.=is=Onam shifokor.","We _ in the classroom.=are=Biz sinfdamiz.","The cat _ under the table.=is=Mushuk stol tagida.","You _ my best friend.=are=Sen mening eng yaqin do'stimsan.","Tom and Ann _ happy today.=are=Tom va Ann bugun xursand.","It _ cold in winter.=is=Qishda sovuq bo'ladi.","I _ very hungry.=am=Qornim juda och."],
 build:["I am from Uzbekistan.=Men O'zbekistondanman.","She is my sister.=U mening singlim.","They are at school.=Ular maktabda.","My bag is blue.=Mening sumkam ko'k.","We are good friends.=Biz yaxshi do'stmiz.","He is a football player.=U futbolchi."],
@@ -164,10 +470,6 @@ find:["I is a pupil.=I am a pupil.=I bilan faqat am.","She is tall.=She is tall.
 match:["I'm happy=Men xursandman","She's sad=U xafa","We're tired=Biz charchaganmiz","They're hungry=Ularning qorni och","He's strong=U kuchli","It's hot=Havo issiq"],
 fast:["I=am","she=is","he=is","it=is","we=are","you=are","they=are","my brother=is","my friends=are","the book=is","the books=are","Ali=is","Ali and Vali=are","my teacher=is","the dogs=are"]},
 {e:"🙅",t:"isn't, aren't",d:"Emas deymiz va savol beramiz.",
-rule:[
-["Emas = not",`<div class="g-c">🙋 I'm ${N("not")}<small>I'm not tired. Men charchamaganman.</small></div><div class="g-c">👦 he 👧 she 🐶 it ${I("is")}${N("n't")}<small>He isn't tired. U charchamagan.</small></div><div class="g-c">👨‍👩‍👧 you, we, they ${R("are")}${N("n't")}<small>We aren't tired. Biz charchamaganmiz.</small></div>`],
-["Savolda joyini almashtiramiz",`<div class="g-c">She ${I("is")} at home.<small>U uyda.</small></div><div class="g-c">🔄 ${I("Is")} she at home?<small>U uydami?</small></div><div class="g-c">🔄 ${R("Are")} you ready?<small>Tayyormisan?</small></div>`],
-["Qisqa javob",`<div class="g-c">Are you ready?</div><div class="g-c">✅ Yes, I ${A("am")}.<small>Ha</small></div><div class="g-c">❌ No, I'm ${N("not")}.<small>Yo'q</small></div>`]],
 o:"am not,isn't,aren't",
 pick:["I _ a teacher, I am a pupil.=am not=Men o'qituvchi emasman, o'quvchiman.","He _ at home. He is at school.=isn't=U uyda emas. U maktabda.","We _ sad. We are happy!=aren't=Biz xafa emasmiz. Biz xursandmiz!","The bag _ heavy, it is light.=isn't=Sumka og'ir emas, yengil.","_ you ready?=Are=Tayyormisan?=Am,Is,Are","_ she your sister?=Is=U sening singlingmi?=Am,Is,Are","Are you hungry? Yes, I _.=am=Qorning ochmi? Ha.=am,is,are","Is he a doctor? No, he _.=isn't=U shifokormi? Yo'q."],
 build:["Is she a teacher?=U o'qituvchimi?","Are you at home?=Sen uydamisan?","He isn't my brother.=U mening akam emas.","We aren't late.=Biz kechikmadik.","I'm not hungry.=Qornim och emas.","Are they your friends?=Ular sening do'stlaringmi?"],
@@ -175,10 +477,6 @@ find:["I amn't cold.=I'm not cold.=I amn't degan so'z yo'q.","She isn't angry.=S
 match:["Are you ready?=Tayyormisan?","Is it cold?=Sovuqmi?","I'm not tired=Men charchamaganman","She isn't here=U bu yerda emas","We aren't late=Biz kechikmadik","They aren't friends=Ular do'st emas"],
 fast:["I=am not","she=isn't","he=isn't","it=isn't","we=aren't","you=aren't","they=aren't","my sister=isn't","my parents=aren't","the car=isn't","the cars=aren't","Lola=isn't","Lola and Nodir=aren't","the cats=aren't"]},
 {e:"🍎",t:"there is, there are",d:"Biror narsa bor deymiz.",
-rule:[
-["Bor = there is, there are",`<div class="g-c">🍎 There ${I("is")} an apple.<small>Bitta olma bor.</small></div><div class="g-c">🍎🍎🍎 There ${R("are")} three apples.<small>Uchta olma bor.</small></div>`],
-["Gap there bilan boshlanadi",`<div class="g-c">Stolda kitob bor.</div><div class="g-c">There ${I("is")} a book on the table.<small>Bor + kitob + stolda</small></div>`],
-["Avval there, keyin it yoki they",`<div class="g-c">🐶 There is a dog. ${I("It")} is big.<small>It bor. U katta.</small></div><div class="g-c">👦👦 There are two boys. ${R("They")} are my friends.<small>Ikki bola bor. Ular do'stlarim.</small></div>`]],
 o:"is,are",
 pick:["There _ a cat on the chair.=is=Stulda mushuk bor.","There _ five pupils in the room.=are=Xonada beshta o'quvchi bor.","There _ a bank near my house.=is=Uyim yonida bank bor.","There _ two windows in my room.=are=Xonamda ikkita deraza bor.","There _ some apples in the bag.=are=Sumkada olmalar bor.","There _ a TV in the kitchen.=is=Oshxonada televizor bor.","There is a dog in the garden. _ is big.=It=Bog'da it bor. U katta.=It,They,There","There are two boys outside. _ are my friends.=They=Tashqarida ikki bola bor. Ular do'stlarim.=It,They,There"],
 build:["There is a pen on the desk.=Partada ruchka bor.","There are ten chairs here.=Bu yerda o'nta stul bor.","There is a park in my town.=Shahrimda park bor.","There are birds in the tree.=Daraxtda qushlar bor.","There is a lamp on the table.=Stolda chiroq bor.","There are seven days in a week.=Haftada yetti kun bor."],
@@ -186,10 +484,6 @@ find:["There are a book on the desk.=There is a book on the desk.=Bitta kitob, d
 match:["🐱=There is a cat","🐱🐱=There are two cats","🍎=There is an apple","🍎🍎🍎=There are three apples","🚗🚗=There are two cars","⚽=There is a ball"],
 fast:["a dog=is","two dogs=are","one egg=is","many books=are","a park=is","five cars=are","an apple=is","some pens=are","a school=is","three girls=are","a big tree=is","ten chairs=are"],fp:"There …"},
 {e:"🔍",t:"there isn't, there aren't",d:"Yo'q deymiz va bormi deb so'raymiz.",
-rule:[
-["Yo'q",`<div class="g-c">There ${I("is")}${N("n't")} a park.<small>Park yo'q. (bitta)</small></div><div class="g-c">There ${R("are")}${N("n't")} any shops.<small>Do'konlar yo'q. (ko'p)</small></div>`],
-["Bormi?",`<div class="g-c">🔄 ${I("Is")} there a park?<small>Park bormi?</small></div><div class="g-c">🔄 ${R("Are")} there any shops?<small>Do'konlar bormi?</small></div><div class="g-c">✅ Yes, there is. ❌ No, there isn't.</div>`],
-["a, some, any",`<div class="g-c">☝️ ${A("a")} = bitta<small>There is a cup.</small></div><div class="g-c">✅ ${I("some")} = bor gapda<small>There are some cups.</small></div><div class="g-c">❌❓ ${R("any")} = yo'q va savolda<small>There aren't any cups. Are there any cups?</small></div>`]],
 o:"isn't,aren't",
 pick:["There _ a cinema here. We watch films at home.=isn't=Bu yerda kinoteatr yo'q. Filmni uyda ko'ramiz.","There _ any apples. The box is empty.=aren't=Olma yo'q. Quti bo'sh.","_ there a park near your house?=Is=Uying yonida park bormi?=Is,Are","_ there any shops in this street?=Are=Bu ko'chada do'konlar bormi?=Is,Are","Is there a bank here? Yes, there _.=is=Bu yerda bank bormi? Ha, bor.=is,are,isn't","Are there any boys in the room? No, there _.=aren't=Xonada bolalar bormi? Yo'q.=are,isn't,aren't","There are _ cups on the table.=some=Stolda piyolalar bor.=a,some,any","There isn't _ milk in the fridge.=any=Muzlatkichda sut yo'q.=a,some,any"],
 build:["Is there a park here?=Bu yerda park bormi?","There isn't a hospital here.=Bu yerda kasalxona yo'q.","There aren't any cars.=Mashinalar yo'q.","Are there any questions?=Savollar bormi?","There is some water.=Suv bor.","There aren't any clouds today.=Bugun bulut yo'q."],
@@ -257,7 +551,7 @@ const REV=[
 {d:4, q:"To'g'ri so'roq gapni toping.", o:["Is there any chairs in the room?", "There any chairs are in the room?", "Are there any chairs in the room?"], a:2, x:"Chairs ko'plikda, so'roqda Are boshga o'tadi."},
 {d:4, q:"“Bugun dars yo'q.” Tarjimasini toping.", o:["There not a lesson today.", "There aren't a lesson today.", "There isn't a lesson today."], a:2, x:"A lesson bitta, gap inkor: There isn't."}
 ];
-const ST=[["rule","📖","Qoida","3 ta qisqa ekran"],["pick","🎯","To'g'risini tanla","8 ta savol"],["build","🧩","Gap tuz","6 ta gap"],["find","🕵️","Xatoni top","6 ta gap"],["match","🔗","Juftini top","6 ta juftlik"],["fast","⚡","Tezkor o'yin","45 soniya"]];
+const ST=[["rule","📖","Qoida","Batafsil tushuntirish va misollar"],["pick","🎯","To'g'risini tanla","8 ta savol"],["build","🧩","Gap tuz","6 ta gap"],["find","🕵️","Xatoni top","6 ta gap"],["match","🔗","Juftini top","6 ta juftlik"],["fast","⚡","Tezkor o'yin","45 soniya"]];
 let G=load("ek_less",{}),cur=null,step=null;
 /* Qulf: oldingi dars tugamaguncha keyingisi yopiq. Boshlab qo'yilgan dars va ustoz (admin) uchun ochiq */
 let D=load("ek_rev5",{ans:[],best:-1});
@@ -280,7 +574,10 @@ const st=document.createElement("style");st.textContent=`#nb{white-space:nowrap;
 .g-f{border-radius:18px;padding:16px 18px;margin-top:20px;background:var(--okbg)}.g-f.no{background:var(--card);border:2px solid var(--no)}.g-f b{font-size:20px}
 .g-big{font-size:42px;font-weight:800;text-align:center;margin:26px 0}.g-e{font-size:64px;text-align:center;margin-top:30px}
 @media (prefers-reduced-motion:no-preference){.g-f,.g-e{animation:gp .25s}@keyframes gp{from{transform:scale(.85);opacity:0}}}`;document.head.append(st);
-const top=(p,t)=>`${back}<div class="g-bar"><i style="width:${p}%"></i></div><p class="meta">${t}</p>`;
+/* Mashq ustidagi va xatodan keyingi "Qoidani ko'rish" tugmasi */
+const qk=(i,t)=>`<button class="q-k" data-qo="${i}">📖 ${t||"Qoidani ko'rish"}</button>`;
+document.addEventListener("click",e=>{const x=e.target.closest("[data-qo]");if(x)QOIDA.och(+x.dataset.qo,LES[x.dataset.qo].t)});
+const top=(p,t)=>`${back}<div class="g-bar"><i style="width:${p}%"></i></div><p class="meta">${t}</p>${step!==null&&QOIDA.bormi(cur)&&ST[step][0]!=="fast"?qk(cur):""}`;
 const old=learn;learn=()=>{cur=step=null;
   if(mode!=="lessons"){const m=mode;if(m==="tests")mode="lessons";old();mode=m;$(".chips").outerHTML=chips();return}
   show(`<h1>Grammar topshiriq</h1>${chips()}`+LES.map((l,i)=>{const s=ST.reduce((a,_,j)=>a+(G[i+"."+j]||0),0),k=!ochiq(i);
@@ -288,11 +585,11 @@ const old=learn;learn=()=>{cur=step=null;
 /* ---------- 5-dars: 50 savollik takrorlash ---------- */
 const togri=d=>REV.filter((q,i)=>(!d||q.d===d)&&D.ans[i]===q.a).length,saqla=()=>save("ek_rev5",D);
 function rev(){step=null;const l=LES[cur],n=D.ans.length;if(n>=REV.length)return revEnd();
-  show(`${back}<p class="meta">${cur+1}-dars</p><h1>${l.e} ${l.t}</h1><p class="sub">${l.d}</p>`+l.rule.map(([t,x])=>`<div class="card"><b>${t}</b><p lang="en">${x}</p></div>`).join("")+`<button class="btn" id="n">${n?`Davom etish: ${n+1}-savol`:"Testni boshlash"}</button>`,true);$("#n").onclick=()=>revQ()}
+  show(`${back}<p class="meta">${cur+1}-dars</p><h1>${l.e} ${l.t}</h1><p class="sub">${l.d}</p>`+l.rule.map(([t,x],j)=>`<div class="card"><b>${t}</b><p lang="en">${x}</p></div>`.replace(/<\/div>$/,`<div style="margin-top:10px">${qk(j,"To'liq qoida")}</div></div>`)).join("")+`<button class="btn" id="n">${n?`Davom etish: ${n+1}-savol`:"Testni boshlash"}</button>`,true);$("#n").onclick=()=>revQ()}
 function revQ(){const i=D.ans.length;if(i>=REV.length)return revEnd();const q=REV[i];
   show(top(i/REV.length*100,`${i+1} / ${REV.length}, to'g'ri: ${togri()}`)+`<p class="g-q">${esc(q.q).replace("___","<u>?</u>")}</p><div class="g-o l">${q.o.map(x=>`<button lang="en">${esc(x)}</button>`).join("")}</div><div id="f" role="status"></div>`,true);
   const bs=[...document.querySelectorAll(".g-o button")];bs.forEach((b,k)=>b.onclick=()=>{D.ans.push(k);saqla();bs.forEach(x=>x.disabled=true);bs[q.a].classList.add("ok");const g=k===q.a;if(!g)b.classList.add("no");
-    $("#f").innerHTML=`<div class="g-f ${g?"":"no"}"><b>${g?"To'g'ri! 🎉":"Unday emas"}</b><p>${esc(q.x)}</p></div><button class="btn" id="n">${i+1<REV.length?"Davom etish":"Natijani ko'rish"}</button>`;$("#n").onclick=revQ;$("#n").scrollIntoView({block:"nearest"})})}
+    $("#f").innerHTML=`<div class="g-f ${g?"":"no"}"><b>${g?"To'g'ri! 🎉":"Unday emas"}</b><p>${esc(q.x)}</p></div>${g?"":`<div style="margin-top:14px">${qk(q.d-1,"Shu qoidani o'qish")}</div>`}<button class="btn" id="n">${i+1<REV.length?"Davom etish":"Natijani ko'rish"}</button>`;$("#n").onclick=revQ;$("#n").scrollIntoView({block:"nearest"})})}
 function revEnd(){const s=togri(),n=REV.length;
   if(!D.done){D.done=1;D.best=Math.max(D.best,s);D.t=Date.now();saqla();
     for(let j=0;j<4;j++){const m=REV.filter(q=>q.d===j+1).length,k=cur+"."+j;G[k]=Math.max(G[k]||0,rate(togri(j+1),m))}save("ek_less",G)}
@@ -300,7 +597,7 @@ function revEnd(){const s=togri(),n=REV.length;
   $("#qt").onclick=()=>{D.ans=[];D.done=0;saqla();revQ()};
   if($("#xt"))$("#xt").onclick=()=>{show(`${back}<h1>Xatolarim</h1>`+REV.map((q,i)=>D.ans[i]===q.a?"":`<div class="card"><b>${i+1}. ${esc(q.q)}</b><p>❌ ${esc(q.o[D.ans[i]])}</p><p>✅ ${esc(q.o[q.a])}</p><p class="meta">${esc(q.x)}</p></div>`).join("")+`<button class="btn" id="n">Natijaga qaytish</button>`,true);$("#n").onclick=revEnd}}
 function yangi(){step=null;const l=LES[cur],c=cur;show(`${back}<div id="d6"></div>`,true);
-  D69.lesson($("#d6"),l.n,{ustoz,xabar:yop,go:()=>{if(c<LES.length-1){cur=c+1;les();scrollTo(0,0)}else home()},
+  D69.lesson($("#d6"),l.n,{dars:c,ustoz,xabar:yop,go:()=>{if(c<LES.length-1){cur=c+1;les();scrollTo(0,0)}else home()},
     ball:a=>{let z=0;a.forEach((v,j)=>{const k=c+"."+j;if(v>(G[k]||0)){G[k]=v;z=1}});if(z){B69[c]=Date.now();save("ek_69t",B69);save("ek_less",G)}}})}
 function les(){if(LES[cur].rev)return rev();if(LES[cur].n!=null)return yangi();step=null;const l=LES[cur],nx=ST.findIndex((_,j)=>!G[cur+"."+j]);
   show(`${back}<p class="meta">${cur+1}-dars</p><h1 lang="en">${l.e} ${l.t}</h1><p class="sub">${l.d}</p>`+ST.map((s,j)=>{const g=G[cur+"."+j],k=nx>=0&&j>nx&&!g;
@@ -309,7 +606,7 @@ function end(n,msg){const k=cur+"."+step;G[k]=Math.max(G[k]||0,n);save("ek_less"
   show(`${back}<div class="g-e">${n===3?"🏆":n===2?"🎉":"💪"}</div><p class="g-big">${stars(n)}</p><h1 style="text-align:center">${n===3?"Zo'r!":n===2?"Yaxshi!":"Yana urinib ko'ring"}</h1><p class="sub" style="text-align:center">${msg}</p>${j<5?`<button class="btn" data-gs="${j+1}">Keyingisi: ${ST[j+1][2]}</button>`:`<button class="btn" data-gl="${cur}">Darsga qaytish</button>`}<button class="btn alt" data-gs="${j}">Yana o'ynash</button>`,true)}
 const rate=(s,n)=>s/n>=.9?3:s/n>=.6?2:1;
 function run(j){step=j;const l=LES[cur],k=ST[j][0];
-  if(k==="rule"){let i=0;const d=()=>{const[t,h]=l.rule[i];show(`${top((i+1)/3*100,"Qoida "+(i+1)+" / 3")}<h1>${t}</h1><div lang="en">${h}</div><button class="btn" id="n">${i<2?"Tushundim, keyingisi":"Mashqqa o'tamiz!"}</button>`,true);$("#n").onclick=()=>{if(++i<3)d();else end(3,"Qoidani bilib oldingiz. Endi mashq qilamiz.")}};return d()}
+  if(k==="rule"){show(`${back}<p class="meta">${cur+1}-dars, qoida</p><h1 lang="en">${l.e} ${l.t}</h1><div id="qd"></div>`,true);return QOIDA.chiz($("#qd"),cur,()=>{end(3,"Qoidani bilib oldingiz. Endi mashq qilamiz.");scrollTo(0,0)})}
   if(k==="match")return match(l);if(k==="fast")return fast(l);
   const all=sh(l[k]),Q=all.map(q=>[q,0]),n=Q.length;let ok=0,dn=0;
   const next=()=>{if(!Q.length)return end(rate(ok,n),`${n} tadan ${ok} tasini birinchi urinishda topdingiz.`);
@@ -350,6 +647,8 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   else if(d.gs){const j=+d.gs;if(j&&!G[cur+"."+j]&&!G[cur+"."+(j-1)]&&!ustoz())return yop(`🔒 Avval "${ST[j-1][2]}" mashqini bajaring.`);run(j)}});
 /* 10-dars: 9 mavzu bo'yicha aralash test. 6 qism, har qismda har mavzudan bittadan savol. Savol: matn|variantlar|izoh. To'g'ri variant doim BIRINCHI yoziladi, ekranda aralashadi */
 LES.push({e:"🎓",t:"Katta takrorlash: aralash test",d:"9 mavzu, 6 qism, 54 ta savol.",mix:1,rule:[]});
+/* MAV mavzusi qaysi darsning qoidasida */
+const MQ=[0,1,2,3,5,6,7,8,7];
 const MAV=["am, is, are","Inkor va savol: isn't, Are you?","there is, there are","there isn't, Are there?","Present Simple: darak gap","Present Simple: don't, Does?","Present Continuous: darak gap","Present Continuous: inkor va so'roq","Simple yoki Continuous?"];
 const MIX=[
 ["My parents ___ at work now.|are;is;am|My parents = they, shuning uchun are.","The weather ___ cold today.|is;are;am|The weather = it, shuning uchun is.","Xatosiz gapni toping.|The children are hungry.;The children is hungry.;The children am hungry.|Children ko'plikda = they, shuning uchun are.","My brother and I ___ good at chess.|are;am;is|My brother and I = we, shuning uchun are.","“Men o'n ikki yoshdaman.” Tarjimasini toping.|I am twelve.;I have twelve.;I twelve.|Yosh am, is, are bilan aytiladi: I am twelve.","Your keys ___ on the table and your phone ___ in the bag.|are / is;is / are;are / are|Keys = they (are), phone = it (is)."],
@@ -369,7 +668,7 @@ const d0=D69.lesson;D69.lesson=(m,n,o)=>d0(m,n,n===3?{...o,go:()=>home()}:o);
 function mix(){step=null;const nx=ST.findIndex((_,j)=>!G[cur+"."+j]),l=LES[cur];let r="";
   if(nx<0&&ST.every((_,j)=>xt(j))){const s=ST.reduce((a,_,j)=>a+sj(j),0);
     r=`<div class="card"><p class="g-big" style="margin:8px 0">${s>=45?"🏆":s>=30?"🎉":"💪"} ${s} / 54</p>${MAV.map((t,d)=>{const c=ST.filter((_,j)=>X[j].a[X[j].o.indexOf(d)]===0).length;return`<p style="margin-top:8px">${t}: <b>${c} / 6</b>${c<4?" · takrorlang":""}</p><div class="g-bar" style="margin:4px 0 12px"><i style="width:${c/6*100}%"></i></div>`}).join("")}</div>`}
-  show(`${back}<p class="meta">${cur+1}-dars</p><h1>${l.e} ${l.t}</h1><p class="sub">Har qismda 9 ta savol, har mavzudan bittadan. 8 tasi to'g'ri bo'lsa, ⭐⭐⭐</p>${r}`+ST.map((_,j)=>{const g=G[cur+"."+j],k=nx>=0&&j>nx&&!g&&!ustoz();
+  show(`${back}<p class="meta">${cur+1}-dars</p><h1>${l.e} ${l.t}</h1><p class="sub">Har qismda 9 ta savol, har mavzudan bittadan. 8 tasi to'g'ri bo'lsa, ⭐⭐⭐</p>${r}<div class="card"><b>📖 Avval qoidalarni takrorlang</b><p style="margin-top:10px">${[0,1,2,3,5,6,7,8].map(i=>qk(i,LES[i].t)).join(" ")}</p></div>`+ST.map((_,j)=>{const g=G[cur+"."+j],k=nx>=0&&j>nx&&!g&&!ustoz();
     return`<button class="card ${g?"done":""} ${k?"g-l":""}" data-mx="${j}" ${j===nx?'style="border:2px solid var(--main)"':""}><span class="row"><span style="font-size:30px">${k?"🔒":"📝"}</span><span><span class="name">${j+1}-qism</span><span class="meta">${g?stars(g):j===nx?(X[j]&&X[j].a.length?`Davom eting: ${X[j].a.length} / 9`:"Shu yerdan boshlang"):"9 ta savol"}</span></span></span></button>`}).join(""),true);
   document.querySelectorAll("[data-mx]").forEach(b=>b.onclick=()=>{const j=+b.dataset.mx;if(b.classList.contains("g-l"))return yop(`🔒 Avval ${j}-qismni tugating.`);
     if(!X[j]||xt(j)){X[j]={o:sh([0,1,2,3,4,5,6,7,8]),a:[]};xs()}mixQ(j)})}
@@ -377,7 +676,7 @@ function mixQ(j){step=j;const P=X[j],i=P.a.length;if(i>=9)return mixEnd(j);const
   show(top(i/9*100,`${j+1}-qism: ${i+1} / 9, to'g'ri: ${sj(j)}`)+`<p class="meta">${MAV[d]}</p><p class="g-q">${esc(q.q).replace(/___/g,"<u>?</u>")}</p><div class="g-o l">${V.map(v=>`<button lang="en">${esc(q.o[v])}</button>`).join("")}</div><div id="f" role="status"></div>`,true);
   const bs=[...document.querySelectorAll(".g-o button")];bs.forEach((b,k)=>b.onclick=()=>{const g=V[k]===0;P.a.push(V[k]);xs();bs.forEach(x=>x.disabled=true);bs[V.indexOf(0)].classList.add("ok");if(!g)b.classList.add("no");
     if(P.a.length===9){const key=cur+"."+j,y=yul(sj(j));if(y>(G[key]||0)){G[key]=y;B69[cur]=Date.now();save("ek_69t",B69)}save("ek_less",G)}
-    $("#f").innerHTML=`<div class="g-f ${g?"":"no"}"><b>${g?"To'g'ri! 🎉":"Unday emas"}</b><p>${esc(q.x)}</p></div><button class="btn" id="n">${i<8?"Davom etish":"Natijani ko'rish"}</button>`;$("#n").onclick=()=>mixQ(j);$("#n").scrollIntoView({block:"nearest"})})}
+    $("#f").innerHTML=`<div class="g-f ${g?"":"no"}"><b>${g?"To'g'ri! 🎉":"Unday emas"}</b><p>${esc(q.x)}</p></div>${g?"":`<div style="margin-top:14px">${qk(MQ[d],"Shu qoidani o'qish")}</div>`}<button class="btn" id="n">${i<8?"Davom etish":"Natijani ko'rish"}</button>`;$("#n").onclick=()=>mixQ(j);$("#n").scrollIntoView({block:"nearest"})})}
 function mixEnd(j){step=j;const P=X[j],s=sj(j),n=yul(s),xato=P.o.map((d,i)=>P.a[i]?`<div class="card"><p class="meta">${MAV[d]}</p><b>${esc(MIX[d][j].q)}</b><p>❌ ${esc(MIX[d][j].o[P.a[i]])}</p><p>✅ ${esc(MIX[d][j].o[0])}</p><p class="meta">${esc(MIX[d][j].x)}</p></div>`:"").join("");
   show(`${back}<div class="g-e">${n===3?"🏆":n===2?"🎉":"💪"}</div><p class="g-big">${s} / 9 ${stars(n)}</p><h1 style="text-align:center">${n===3?"Zo'r!":n===2?"Yaxshi!":"Yana urinib ko'ring"}</h1>${j<5?`<button class="btn" id="kq">Keyingisi: ${j+2}-qism</button>`:`<button class="btn" id="kq">Umumiy natijam</button>`}<button class="btn alt" id="yq">Shu qismni qayta ishlash</button>${xato?`<h2>Xatolarim</h2>${xato}`:""}`,true);
   const ol=k=>{X[k]={o:sh([0,1,2,3,4,5,6,7,8]),a:[]};xs();mixQ(k)};
