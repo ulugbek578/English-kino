@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Future Leaders</title><script>FL_API="https://script.google.com/macros/s/AKfycbyH6vTeaCe_7PlMkEYWib0ujByLJ_CuChZuXGkYLmH8UGZeszSav5LHon4V7PNKfK2i/exec"</script><script src="read.js?v=2" defer></script><script src="songs.js" defer></script><script src="tabs.js" defer></script><script src="grammar.js?v=2" defer></script><script src="rating.js?v=4" defer></script>
+<title>Future Leaders</title><script>FL_API="https://script.google.com/macros/s/AKfycbyH6vTeaCe_7PlMkEYWib0ujByLJ_CuChZuXGkYLmH8UGZeszSav5LHon4V7PNKfK2i/exec"</script><script src="reading3.js?v=1" defer></script><script src="songs.js" defer></script><script src="tabs.js" defer></script><script src="grammar.js?v=2" defer></script><script src="rating.js?v=4" defer></script>
 <script src="https://telegram.org/js/telegram-web-app.js" async onload="initTelegram()"></script>
 <style>
 :root{color-scheme:dark;--bg:#0d1420;--card:#182233;--up:#223047;--ink:#f3f6fb;--soft:#a8b6ca;--line:#2b3a52;--main:#ffb938;--on:#241700;--ok:#7ce0a3;--okbg:#143a29;--no:#ffa197;--nobg:#4a2022}
@@ -208,18 +208,20 @@ B1:[{id:"ZsV3QYHHk8s"},{id:"6VBU1elC71c"},{id:"uG6Q35w99fI"},{id:"miL4ybFbAOI"},
 B2:[{id:"3ddlSW6SEh8"},{id:"oy3YhZ1jSSQ"},{id:"Rua6YFUL6xw"},{id:"a9pucauDRbU"},{id:"QgKMIrcvopA"},{id:"xIYFTdBK2Uk"},{id:"oVzAT5VRPAM"},{id:"VnxihlpUmtE"}],
 C1:[{id:"1J0Itxe8bTM"},{id:"xkLhi8kqVg4"},{id:"7mW22E8ePZA"},{id:"qF56NqTTWQ0"}]
 };
+/* READING MARATHON 2: har bir to'liq tugagan kun uchun 10 ball, matnlar marafon2.html da */
+const MARAFON2=[{id:"marafon2-01"},{id:"marafon2-02"},{id:"marafon2-03"},{id:"marafon2-04"},{id:"marafon2-05"},{id:"marafon2-06"},{id:"marafon2-07"},{id:"marafon2-08"},{id:"marafon2-09"},{id:"marafon2-10"},{id:"marafon2-11"},{id:"marafon2-12"},{id:"marafon2-13"},{id:"marafon2-14"},{id:"marafon2-15"},{id:"marafon2-16"},{id:"marafon2-17"},{id:"marafon2-18"},{id:"marafon2-19"},{id:"marafon2-20"},{id:"marafon2-21"},{id:"marafon2-22"},{id:"marafon2-23"},{id:"marafon2-24"},{id:"marafon2-25"},{id:"marafon2-26"},{id:"marafon2-27"},{id:"marafon2-28"},{id:"marafon2-29"},{id:"marafon2-30"}];
 addEventListener("DOMContentLoaded",()=>{
   const KEY="english-stories",LV=Object.keys(STORIES),ALL=LV.flatMap(l=>STORIES[l]),COL={A1:"#8fd6a8",A2:"#8fd0f0",B1:"#ffd166",B2:"#ffa56b",C1:"#e7a3e0"};
   const BALL=Date.parse("2026-12-28T06:00:00+05:00"); // server yangi ro'yxatni olib ulgurishi uchun ballar shu vaqtdan yoziladi
   const ok=x=>{const v=load(KEY,{}).v||{};return !!(v[x.id]&&v[x.id].ok)};
-  const yoz=()=>{if(Date.now()<BALL)return;let n=0;ALL.forEach(x=>{if(ok(x)&&!done["v"+x.id]){done["v"+x.id]=1;n++}});if(n)save("ek_done",done)};
+  const yoz=()=>{if(Date.now()<BALL)return;let n=0;const M=load("reading-marafon-2",{}).u||{};MARAFON2.forEach((x,i)=>{const d=M[i+1]&&M[i+1].d||{};if(["k","v","b","t","q","m","g"].every(t=>d[t])&&!done["v"+x.id]){done["v"+x.id]=1;n++}});ALL.forEach(x=>{if(ok(x)&&!done["v"+x.id]){done["v"+x.id]=1;n++}});if(n)save("ek_done",done)};
   const st=document.createElement("style");st.textContent=`.es{background:#2f3282;border-radius:20px;padding:18px;margin:0 0 8px;color:#fff}.es b{display:block;font-size:25px;line-height:1.15;font-weight:800}.es p{color:#dcdefa;margin:6px 0 12px}.es div{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.es button{background:var(--c);color:#1b1d38;border-radius:12px;min-height:58px;text-align:center;font-weight:800;font-size:19px;line-height:1.15}.es small{display:block;font-size:13px;font-weight:600}`;document.head.append(st);
   const om=media;media=()=>{om();const h=document.querySelector("#app .hero");if(tab!=="podkast"||!h)return;
     h.insertAdjacentHTML("afterend",`<section class="es"><b lang="en">🎧 English Stories</b><p>${ALL.length} ta inglizcha hikoya, A1 dan C1 gacha. Darajangizni tanlang. ${ALL.filter(ok).length} tasi tugadi.</p><div>${LV.map(l=>`<button data-es="${l}" style="--c:${COL[l]}">${l}<small>${STORIES[l].filter(ok).length}/${STORIES[l].length}</small></button>`).join("")}</div></section>`)};
   document.addEventListener("click",e=>{const b=e.target.closest("[data-es]");if(!b)return;const s=load(KEY,{});s.l=b.dataset.es;save(KEY,s);try{sessionStorage.setItem("ek_tab","podkast")}catch(x){}location.href="english-stories.html"});
   let t="";try{t=sessionStorage.getItem("ek_tab");sessionStorage.removeItem("ek_tab")}catch(x){}
   yoz();if(t==="podkast"&&!inner){tab=t;home()}
-  addEventListener("pageshow",e=>{if(e.persisted&&tab==="podkast"&&!inner){yoz();home()}});
+  addEventListener("pageshow",e=>{if(e.persisted){yoz();if(tab==="podkast"&&!inner)home()}});
 });
 </script>
 </body>
