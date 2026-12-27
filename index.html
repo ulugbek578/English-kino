@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Future Leaders</title><script>FL_API="https://script.google.com/macros/s/AKfycbyH6vTeaCe_7PlMkEYWib0ujByLJ_CuChZuXGkYLmH8UGZeszSav5LHon4V7PNKfK2i/exec"</script><script src="read.js" defer></script><script src="songs.js" defer></script><script src="tabs.js" defer></script><script src="grammar.js?v=2" defer></script><script src="rating.js?v=3" defer></script>
+<title>Future Leaders</title><script>FL_API="https://script.google.com/macros/s/AKfycbyH6vTeaCe_7PlMkEYWib0ujByLJ_CuChZuXGkYLmH8UGZeszSav5LHon4V7PNKfK2i/exec"</script><script src="read.js?v=2" defer></script><script src="songs.js" defer></script><script src="tabs.js" defer></script><script src="grammar.js?v=2" defer></script><script src="rating.js?v=4" defer></script>
 <script src="https://telegram.org/js/telegram-web-app.js" async onload="initTelegram()"></script>
 <style>
 :root{color-scheme:dark;--bg:#0d1420;--card:#182233;--up:#223047;--ink:#f3f6fb;--soft:#a8b6ca;--line:#2b3a52;--main:#ffb938;--on:#241700;--ok:#7ce0a3;--okbg:#143a29;--no:#ffa197;--nobg:#4a2022}
@@ -197,6 +197,30 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(d.link)tg?tg.openLink(d.link):window.open(d.link,"_blank","noopener");else if(d.say)say(d.say);else if(d.mode){mode=d.mode;learn()}
   else if(d.topic){topic=d.topic;list("")}else if("cards" in d)cards();else if(d.seen){mark("m"+d.seen);b.textContent="✓ Ko'rilgan"}});
 home();
+</script>
+<script>
+/* ===== ENGLISH STORIES: Podkast bo'limi ichidagi papka. Videolar va topshiriqlar english-stories.html da.
+   Shu ro'yxatdagi har bir tugatilgan hikoya uchun 10 ball beriladi (rating.js yuboradi, server shu ro'yxatdan tekshiradi). */
+const STORIES={
+A1:[{id:"NUXHJMbNL7U"},{id:"-Wh8L6Ag5wI"},{id:"xVOtjsqcElg"},{id:"AvcRorLf7bY"},{id:"kNkdL2Un4M0"},{id:"-91fPhf8CMw"},{id:"7He2QzawjhQ"},{id:"_kFpwYMUfRM"},{id:"m_tC7kRuijg"},{id:"gEWE4EbIiRE"},{id:"Iu4vJptypeI"},{id:"xXyatU-l07w"},{id:"Sgq-ykHqLGY"},{id:"JbCX2a93dWE"},{id:"fsaXNt2gLR0"},{id:"3lThIyVuZuw"},{id:"Rs79C_meJsQ"},{id:"Y6ihx27xjk0"},{id:"usymjvyy_mM"},{id:"HfyZT7m70_4"},{id:"Vefz12dCAFU"},{id:"XMjF2IUlh2E"},{id:"7JcF3-Hf6RI"},{id:"MRAxQkERAIQ"},{id:"V-bJXi5EBtk"},{id:"3bU9UT3qy0g"},{id:"n7C4kRc1zrM"},{id:"qU2Rxlaf6u0"}],
+A2:[{id:"VuZLf5azatQ"},{id:"9Ar7smu4D_M"},{id:"9v4eZ-1vrLM"},{id:"tmlEE3LI4xM"},{id:"c8c5A3mPIuE"},{id:"hhG75_0b4ms"},{id:"bZUAgS6yZ2I"},{id:"D3IlOetnk3Y"},{id:"Fg13PmGILVw"},{id:"8l_jzNVL-xk"},{id:"ZHnzfOXUG-s"},{id:"Dq98crkNmNo"},{id:"pQBTiAesxvc"},{id:"ll1miBn904A"},{id:"i8a3UrGl_LI"},{id:"CCr-gNIGzaM"},{id:"dVO2O4Wjszg"},{id:"Bb0FuA8i9z0"},{id:"TBddFDX2mVQ"},{id:"9-0N99UAODs"},{id:"X7IPTkaGU9s"},{id:"W0_dnoRmYz8"},{id:"ZmCFrBTyDQs"},{id:"abfq-AeGuCI"},{id:"XUqkpE2Umw8"},{id:"7dhkOKZlhOw"},{id:"4_X03oaBGGQ"},{id:"6J4QpOjKr-s"},{id:"VlO8_6y6WoU"}],
+B1:[{id:"ZsV3QYHHk8s"},{id:"6VBU1elC71c"},{id:"uG6Q35w99fI"},{id:"miL4ybFbAOI"},{id:"0jnQxKYXhh0"},{id:"M2Y8JBntBRg"},{id:"yM5wGkA3GfQ"},{id:"4jCpU8zsR_Q"},{id:"y2LUA9LY1tU"},{id:"ZFJyC3-2vRw"},{id:"g5ygWdsi1Zo"},{id:"p0rK98tpraw"},{id:"DHaaxUADv14"},{id:"Tnpwm3sdveo"},{id:"4V_YpZviP2I"},{id:"4ByjSkHtvHo"},{id:"7gCz3kWfHEA"},{id:"knPrDXvts1o"},{id:"lSFzupXF18g"},{id:"UEWUNEYYMvA"},{id:"8oeG3Wy94n4"},{id:"R5Rp-0W-iGo"},{id:"ZnN50b7aaxk"},{id:"3MgO_Z8HzoI"},{id:"0q7UdHvxVPw"},{id:"gBCUqBGFe70"},{id:"cyQi0ZqbLhU"},{id:"uLCEFPHMVkI"},{id:"Z3fp56SV5uI"},{id:"KS5QBoXZH6k"},{id:"9p57yGLIXTI"}],
+B2:[{id:"3ddlSW6SEh8"},{id:"oy3YhZ1jSSQ"},{id:"Rua6YFUL6xw"},{id:"a9pucauDRbU"},{id:"QgKMIrcvopA"},{id:"xIYFTdBK2Uk"},{id:"oVzAT5VRPAM"},{id:"VnxihlpUmtE"}],
+C1:[{id:"1J0Itxe8bTM"},{id:"xkLhi8kqVg4"},{id:"7mW22E8ePZA"},{id:"qF56NqTTWQ0"}]
+};
+addEventListener("DOMContentLoaded",()=>{
+  const KEY="english-stories",LV=Object.keys(STORIES),ALL=LV.flatMap(l=>STORIES[l]),COL={A1:"#8fd6a8",A2:"#8fd0f0",B1:"#ffd166",B2:"#ffa56b",C1:"#e7a3e0"};
+  const BALL=Date.parse("2026-12-28T06:00:00+05:00"); // server yangi ro'yxatni olib ulgurishi uchun ballar shu vaqtdan yoziladi
+  const ok=x=>{const v=load(KEY,{}).v||{};return !!(v[x.id]&&v[x.id].ok)};
+  const yoz=()=>{if(Date.now()<BALL)return;let n=0;ALL.forEach(x=>{if(ok(x)&&!done["v"+x.id]){done["v"+x.id]=1;n++}});if(n)save("ek_done",done)};
+  const st=document.createElement("style");st.textContent=`.es{background:#2f3282;border-radius:20px;padding:18px;margin:0 0 8px;color:#fff}.es b{display:block;font-size:25px;line-height:1.15;font-weight:800}.es p{color:#dcdefa;margin:6px 0 12px}.es div{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.es button{background:var(--c);color:#1b1d38;border-radius:12px;min-height:58px;text-align:center;font-weight:800;font-size:19px;line-height:1.15}.es small{display:block;font-size:13px;font-weight:600}`;document.head.append(st);
+  const om=media;media=()=>{om();const h=document.querySelector("#app .hero");if(tab!=="podkast"||!h)return;
+    h.insertAdjacentHTML("afterend",`<section class="es"><b lang="en">🎧 English Stories</b><p>${ALL.length} ta inglizcha hikoya, A1 dan C1 gacha. Darajangizni tanlang. ${ALL.filter(ok).length} tasi tugadi.</p><div>${LV.map(l=>`<button data-es="${l}" style="--c:${COL[l]}">${l}<small>${STORIES[l].filter(ok).length}/${STORIES[l].length}</small></button>`).join("")}</div></section>`)};
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-es]");if(!b)return;const s=load(KEY,{});s.l=b.dataset.es;save(KEY,s);try{sessionStorage.setItem("ek_tab","podkast")}catch(x){}location.href="english-stories.html"});
+  let t="";try{t=sessionStorage.getItem("ek_tab");sessionStorage.removeItem("ek_tab")}catch(x){}
+  yoz();if(t==="podkast"&&!inner){tab=t;home()}
+  addEventListener("pageshow",e=>{if(e.persisted&&tab==="podkast"&&!inner){yoz();home()}});
+});
 </script>
 </body>
 </html>
