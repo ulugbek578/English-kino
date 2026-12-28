@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Haftalik reyting kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>📅 Haftalik reyting kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>Chapda "Fayllar" yonidagi <b>+</b> → <b>Skript</b>. Nomini <b>Haftalik</b> deb yozing.</li><li>Ichidagi yozuvni o'chirib, kodni joylashtiring. <b>Boshqa fayllarga tegmang.</b></li><li>💾 Saqlash belgisini bosing.</li><li>Tepadagi ro'yxatdan <b>haftalikniYoqish</b> ni tanlab, <b>Ishga tushirish</b> ni bosing. Telegramga o'tgan hafta natijasi keladi.</li><li><b>Joylashtirish → Joylashtirishlarni boshqarish</b> → qalamcha ✏️ → Versiya: <b>Yangi versiya</b> → <b>Joylashtirish</b>.</li></ol>
+<p>6-qadamda "Yangi joylashtirish" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* HAFTALIK. Bu fayl Code.gs va Himoya dan KEYIN turadi, ularni o'zgartirmaydi.
+   Reytingga "Kecha", "O'tgan hafta" va "Jami" ni qo'shadi. O'tgan hafta balli 25- va 26-ustunlarda saqlanadi. */
+var HU = 25;
+function haftaUstun_(s) {
+  if (s.getMaxColumns() < HU + 1) s.insertColumnsAfter(s.getMaxColumns(), HU + 1 - s.getMaxColumns());
+  if (s.getRange(1, HU, 1, 1).getValues()[0][0] !== 'Oldingi hafta') s.getRange(1, HU, 1, 2).setValues([['Oldingi hafta', 'Oldingi hafta balli']]);
+}
+/* Yangi haftadagi birinchi mashqdan oldin eski haftaning balli chetga olib qo'yiladi */
+var haftaAdd_ = typeof add_ === 'function' ? add_ : null;
+if (haftaAdd_) add_ = function (s, row, r, q, K) {
+  if (r[7] !== K.w && Number(r[8]) > 0) { haftaUstun_(s); s.getRange(row, HU, 1, 2).setValues([[r[7], Number(r[8])]]); }
+  return haftaAdd_(s, row, r, q, K);
+};
+function haftaBall_(r, x, p, K, k, o) {
+  if (p === 'j') return Number(r[4]) || 0;
+  if (p === 'k') return r[5] === k ? Number(r[6]) : r[20] === k ? Number(r[21]) : 0;
+  if (p === 'o') return r[7] === o ? Number(r[8]) : x[0] === o ? Number(x[1]) : 0;
+  return pt_(r, p, K);
+}
+top_ = function (id, p, K) {
+  p = /^[dwmykoj]$/.test(p) ? p : 'w';
+  var s = sheet_(), now = Date.now(), k = keys_(new Date(now - 86400000)).d, o = keys_(new Date(now - 7 * 86400000)).w, R = all_(s), X = [];
+  if (p === 'o' && R.length && s.getMaxColumns() > HU) X = s.getRange(2, HU, R.length, 2).getValues();
+  var a = R.map(function (r, i) { return [r, haftaBall_(r, X[i] || [], p, K, k, o)]; }).filter(function (z) {
+    var r = z[0]; return z[1] > 0 && Number(r[0]) && !adm_(r) && !yes_(r[18]) && (!holat_(r) || holat_(r) === 'ha' || Number(r[0]) === id);
+  }).sort(function (x, y) { return y[1] - x[1]; });
+  var place = 0, mine = null, list = [];
+  a.forEach(function (z, i) {
+    var r = z[0], me = Number(r[0]) === id;
+    place = i && a[i - 1][1] === z[1] ? place : i + 1;
+    if (me) mine = place;
+    if (i < 50) list.push([place, r[1] + ' ' + String(r[2]).charAt(0) + '.', r[3], z[1], me ? 1 : 0]);
+  });
+  return { p: p, list: list, mine: mine, n: a.length, v: 2 };
+};
+
+/* BIR MARTA ISHGA TUSHIRILADI: o'tgan hafta ballarini tiklaydi va natijani ustozga yuboradi */
+function haftalikniYoqish() {
+  if (!haftaAdd_) throw new Error('Bu fayl Himoya dan pastda turishi kerak. Faylni o\'chirib, qaytadan + orqali qo\'shing.');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000); var n = 0;
+  try {
+    var s = sheet_(), K = keys_(new Date()), R = all_(s); haftaUstun_(s);
+    // Bot 27-dekabrda ochilgan: 28-dekabr haftasida (Jami - shu hafta) = o'tgan hafta balli
+    if (K.w === 'W20261228') R.forEach(function (r, i) {
+      var b = Number(r[4]) - Number(r[8]);
+      if (r[7] === K.w && b > 0 && !s.getRange(i + 2, HU, 1, 1).getValues()[0][0]) { s.getRange(i + 2, HU, 1, 2).setValues([['W20261221', b]]); n++; }
+    });
+  } finally { lock.releaseLock(); }
+  SpreadsheetApp.flush();
+  var T = keys_(new Date()), q = function (p) { return top_(0, p, T); }, L = q('o'), J = q('j');
+  var t = '📅 Haftalik reyting tayyor!\n\nHech narsa o\'chmagan. O\'tgan hafta ishlaganlar: ' + L.n + ' ta\n' +
+    L.list.slice(0, 5).map(function (x) { return x[0] + '. ' + x[1] + ' (' + x[2] + '): ' + x[3] + ' ball'; }).join('\n') +
+    '\n\nJami balli borlar: ' + J.n + ' ta\n\nEndi oxirgi qadam: Joylashtirish → Joylashtirishlarni boshqarish → ✏️ → Yangi versiya → Joylashtirish.';
+  ustozlar_(s).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: t }); });
+  Logger.log(t);
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
