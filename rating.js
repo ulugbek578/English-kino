@@ -8,7 +8,8 @@ const oo=open_;open_=i=>{oo(i);const m=MEDIA[tab].items[i],sh=a=>a.map(x=>[Math.
 if(!API)return;
 const init=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData||"";
 let me=load("ek_me",null),sent=load("ek_sent",{}),busy=0,per="w",wait=0;
-const P={d:"Bugun",w:"Hafta",m:"Oy",y:"Yil"};
+/* k, o, j ni server Haftalik fayli o'rnatilgandan keyin biladi (javobda v:2 keladi) */
+const P={d:"Bugun",k:"Kecha",w:"Bu hafta",o:"O'tgan hafta",m:"Oy",y:"Yil",j:"Jami"};let v2=load("ek_v2",0);
 const st=document.createElement("style");st.textContent=`#rw{display:flex;gap:8px;justify-content:flex-end;margin:0 0 14px}#rk,#ad{background:var(--up);border:2px solid var(--main);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700;min-height:44px}#rk b{color:var(--main)}
 .rt{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}.rt>b:first-child{min-width:38px;font-size:22px;text-align:center}.rt span{flex:1;min-width:0}.rt small{display:block;color:var(--soft);font-size:14px}.rt i{font-style:normal;font-weight:800;color:var(--main);font-size:19px}.rt.me{outline:2px solid var(--main)}
 .rf .two{gap:12px}.rf label{display:block}.at{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.at div{background:var(--card);border-radius:14px;padding:12px 14px}.at b{display:block;font-size:26px;color:var(--main)}.gate #rw,.gate nav,#rw:has([hidden]){display:none}.wl{background:linear-gradient(135deg,#3b2a5e,#1d3a5c);border-radius:20px;padding:20px 18px;margin-bottom:20px}.wl h1{font-size:25px;margin-bottom:8px}.wl .ic{font-size:26px;letter-spacing:10px;margin-top:10px}nav button{position:relative;font-size:12px!important;min-width:0}#nb{position:absolute;top:3px;left:54%;background:var(--main);color:var(--on);font-weight:800;font-size:11px;line-height:1.5;padding:0 6px;border-radius:9px}button.rt{width:100%;text-align:left}
@@ -63,7 +64,7 @@ let A=null,fc="",fq="";
 async function admin(){show(`${back}<h1>⚙️ Admin panel</h1><p class="sub">Yuklanmoqda…</p>`,true);const h=$("h1");
   try{const r=await call({act:"a_list"});if(!h.isConnected)return;if(!r.list){$(".sub").textContent=err(r);return}A=r;panel()}catch(e){if(h.isConnected)$(".sub").textContent="Ulanib bo'lmadi. Internetni tekshiring."}}
 function panel(){const L=A.list,C=[...new Set(L.map(x=>x.sinf))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
-  show(`${back}<h1>⚙️ Admin panel</h1><div class="at"><div><b>${L.length}</b>ro'yxatda</div><div><b>${L.filter(x=>x.d).length}</b>bugun ishladi</div><div><b>${L.filter(x=>x.w).length}</b>bu hafta ishladi</div><div><b>${L.reduce((a,x)=>a+x.w,0)}</b>haftalik ball</div></div>
+  show(`${back}<h1>⚙️ Admin panel</h1><div class="at"><div><b>${L.length}</b>ro'yxatda</div><div><b>${L.filter(x=>x.d).length}</b>bugun ishladi</div><div><b>${L.filter(x=>x.w).length}</b>bu hafta ishladi</div><div><b>${L.reduce((a,x)=>a+x.w,0)}</b>haftalik ball</div><div><b>${L.filter(x=>x.jami).length}</b>jami ishlagan</div><div><b>${L.reduce((a,x)=>a+x.jami,0)}</b>jami ball</div></div><p class="meta">Haftalik ball har dushanba 0 dan boshlanadi. Jami ball o'chmaydi.</p>
   <button class="btn" id="sb">📊 Statistikani ko'rish</button>
   ${A.hook?"":`<div class="card"><b>Botni ulang</b><p>Shundan keyin /start bosganlarga xush kelibsiz xabari boradi.</p><button class="btn" id="hk">🤖 Botni ulash</button></div>`}
   <h2>O'quvchilar</h2><div class="rf"><input id="aq" type="search" placeholder="Ism yoki telefon" aria-label="Qidirish" value="${esc(fq)}"><select id="ac" aria-label="Sinf"><option value="">Hamma sinflar</option>${C.map(c=>`<option ${c===fc?"selected":""}>${esc(c)}</option>`).join("")}</select></div><div id="al"></div>
@@ -72,8 +73,8 @@ function panel(){const L=A.list,C=[...new Set(L.map(x=>x.sinf))].sort((a,b)=>par
   <h2>👋 /start xabari</h2><div class="rf"><textarea id="st" rows="10" maxlength="3000" aria-label="Start xabari">${esc(A.salom)}</textarea><p class="meta">{ism} o'rniga o'quvchining ismi chiqadi.</p><button class="btn" id="ss">Saqlash</button><button class="btn alt" id="sx">O'zimga sinab yuborish</button></div><p id="am" role="status" style="font-weight:700"></p>`,true);
   $("#sb").onclick=stat;
   const say2=t=>{$("#am").textContent=t;toast(t)},act=async(b,o,ok)=>{b.disabled=true;let r;try{r=await call(o)}catch(e){r=null}if(b.isConnected){b.disabled=false;say2(r&&r.ok?ok(r):err(r))}return r&&r.ok};
-  const draw=()=>{fq=$("#aq").value;fc=$("#ac").value;const v=fq.toLowerCase(),d=v.replace(/\D/g,"");const R=L.filter(x=>(!fc||x.sinf===fc)&&(!v||(x.ism+" "+x.fam).toLowerCase().includes(v)||d&&x.tel.replace(/\D/g,"").includes(d))).sort((a,b)=>b.w-a.w||a.fam.localeCompare(b.fam));
-    $("#al").innerHTML=`<p class="meta">${R.length} ta o'quvchi, raqam: shu haftadagi ball</p>`+R.map(x=>`<button class="rt" data-aid="${x.id}"><span><strong>${esc(x.fam)} ${esc(x.ism)}</strong><small>${esc(x.sinf)}${x.adm?", admin":""}${x.hid?", reytingda yashirin":""}</small></span><i>${x.w}</i></button>`).join("");
+  const draw=()=>{fq=$("#aq").value;fc=$("#ac").value;const v=fq.toLowerCase(),d=v.replace(/\D/g,"");const R=L.filter(x=>(!fc||x.sinf===fc)&&(!v||(x.ism+" "+x.fam).toLowerCase().includes(v)||d&&x.tel.replace(/\D/g,"").includes(d))).sort((a,b)=>b.w-a.w||b.jami-a.jami||a.fam.localeCompare(b.fam));
+    $("#al").innerHTML=`<p class="meta">${R.length} ta o'quvchi, o'ngda: jami ball</p>`+R.map(x=>`<button class="rt" data-aid="${x.id}"><span><strong>${esc(x.fam)} ${esc(x.ism)}</strong><small>${esc(x.sinf)}${x.adm?", admin":""}${x.hid?", reytingda yashirin":""}. Bu hafta: ${x.w}</small></span><i>${x.jami}</i></button>`).join("");
     document.querySelectorAll("[data-aid]").forEach(b=>b.onclick=()=>pupil(L.find(x=>x.id===+b.dataset.aid)))};draw();$("#aq").oninput=$("#ac").onchange=draw;
   if($("#hk"))$("#hk").onclick=async e=>{if(await act(e.target,{act:"a_hook",url:API},()=>"Bot ulandi! /start ni sinab ko'ring.")){A.hook=true;const c=document.querySelector("#hk");if(c)c.closest(".card").remove()}};
   $("#ss").onclick=e=>{A.salom=$("#st").value;act(e.target,{act:"a_salom",t:A.salom},()=>"Saqlandi")};$("#sx").onclick=e=>act(e.target,{act:"a_test"},()=>"Botga yuborildi");
@@ -101,11 +102,17 @@ function pupil(x){show(`<button class="back" id="pb">← Admin panel</button><h1
 async function board(){
   if(!init()){show(`<h1>🏆 Reyting</h1><p class="sub">Reyting faqat Telegram bot ichida ishlaydi. Botni ochib, shu tugmani bosing.</p>${how}`,false);return}
   if(!me)return form(true);
-  const mine=per;show(`<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p><div class="chips">${Object.entries(P).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}</div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div>${how}`,false);
+  const mine=per;show(`<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p><div class="chips">${Object.entries(P).filter(([k])=>v2||!"koj".includes(k)).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}</div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div>${how}`,false);
   $("#ed").onclick=()=>form();document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{per=b.dataset.per;board()});
   const L=$("#rl");await sync();
   try{const r=await call({act:"top",p:mine});if(!L.isConnected)return;if(!r.list)throw 0;
-    L.innerHTML=(r.mine?`<p style="margin:10px 0;font-weight:700">Sizning o'rningiz: ${r.mine} / ${r.n}</p>`:`<p style="margin:10px 0">Bu davrda hali ball yig'madingiz. Bitta mashq ishlang!</p>`)+r.list.map(([n,a,c,b,m])=>`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}</small></span><i>${b}</i></div>`).join("")}
+    if(!!r.v!==!!v2){v2=r.v?1:0;save("ek_v2",v2);if(!v2&&"koj".includes(per))per="w";return board()}
+    const rows=l=>l.map(([n,a,c,b,m])=>`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}</small></span><i>${b}</i></div>`).join("");
+    /* Yangi kun yoki hafta boshida ro'yxat bo'sh: ballar o'chmaganini aytib, oldingi natijani ko'rsatamiz */
+    const yan=mine==="w"||mine==="d",al=v2?(mine==="d"?"k":"o"):"m";let eski=null;
+    if(yan&&r.list.length<3)try{eski=await call({act:"top",p:al})}catch(e){}if(!L.isConnected)return;
+    L.innerHTML=(r.mine?`<p style="margin:10px 0;font-weight:700">Sizning o'rningiz: ${r.mine} / ${r.n}</p>`:`<p style="margin:10px 0">${yan&&!r.list.length?(mine==="w"?"🌱 Yangi hafta boshlandi. Birinchi bo'lib ball yig'ing!":"🌱 Yangi kun boshlandi. Birinchi bo'lib ball yig'ing!"):{k:"Kecha ball yig'magansiz.",o:"O'tgan hafta ball yig'magansiz."}[mine]||"Bu davrda hali ball yig'madingiz. Bitta mashq ishlang!"}</p>`)+rows(r.list)
+      +(eski&&eski.list&&eski.list.length?`<h2>${{k:"Kechagi natija",o:"O'tgan hafta natijasi",m:"Shu oy natijasi"}[al]}</h2><p class="meta">Ballaringiz o'chmagan, hammasi saqlanadi.</p>${rows(eski.list)}`:"")}
   catch(e){if(L.isConnected)L.innerHTML=`<p class="sub">Reyting ochilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>`}}
 ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
