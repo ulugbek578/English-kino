@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Himoya 4 kodi</title>
+<style>body{font:18px/1.5 sans-serif;background:#0d1420;color:#fff;margin:auto;max-width:640px;padding:20px}button{font-size:24px;font-weight:700;padding:22px;width:100%;border:0;border-radius:16px;background:#ffb938;color:#111}button:disabled{opacity:.4}textarea{width:100%;height:110px;box-sizing:border-box}li{margin:8px 0}#s{font-weight:700;color:#ffb938}</style>
+<h1>🛡 Himoya 4 kodi</h1><button id="b" disabled>📋 NUSXALASH</button><p id="s" role="status">Kod yuklanmoqda…</p>
+<ol><li>Apps Script: "Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Himoya4</b>. U eng pastda tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. Boshqa fayllarga tegmang.</li><li>💾 ni bosing.</li><li><b>hammasiniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li></ol>
+<textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="q">
+/* ---------- QALQON: qo'shimcha himoya ----------
+   1) juda tez yig'ilgan ball haqida ustozga xabar  2) bitta telefon raqami ikki kishida bo'lsa, xabar
+   3) ism yoki sinf o'zgarsa, xabar; kuniga ko'pi 3 marta  4) har kecha reytingning zaxira nusxasi, 7 kunlik */
+var TEZ_BALL = 200, TEZ_DAQIQA = 10; // 10 daqiqada 200 balldan oshsa, ustoz biladi
+var QX_ = [];
+function ustozga_(t) { ustozlar_(sheet_()).forEach(function (i) { try { tg_('sendMessage', { chat_id: i, text: t }); } catch (e) {} }); }
+var qAdd_ = add_;
+add_ = function (s, row, r, q, K) {
+  var oldin = Number(r[4]) || 0, o = qAdd_(s, row, r, q, K);
+  try {
+    var got = (Number(r[4]) || 0) - oldin, now = Date.now(), k = 'tz' + r[0], b = arO_(k);
+    if (got > 0 && !adm_(r)) {
+      if (!b || now - b.t > TEZ_DAQIQA * 60000) b = { t: now, s: 0 };
+      b.s += got; arY_(k, b, 1200);
+      if (b.s >= TEZ_BALL && !arO_('tzx' + r[0])) {
+        arY_('tzx' + r[0], 1, 21600);
+        QX_.push('⚠️ Tez yig\'ilgan ball\n\n👤 ' + r[1] + ' ' + r[2] + ' (' + r[3] + ')\n⭐ ' + TEZ_DAQIQA + ' daqiqada ' + b.s + ' ball\n\nBu aldash degani emas: internetsiz bajarilgan mashqlar birdan kelgan bo\'lishi ham mumkin. O\'quvchidan bir so\'rab ko\'ring.');
+      }
+    }
+  } catch (e) {}
+  return o;
+};
+var qHandle_ = handle_;
+handle_ = function (id, q) {
+  QX_ = [];
+  var eski = null, reg = q.act === 'reg', ustoz = false;
+  if (reg) {
+    var s = sheet_(), row = find_(s, id); ustoz = ustozlar_(s).indexOf(id) >= 0;
+    if (row) {
+      eski = s.getRange(row, 1, 1, USTUN).getValues()[0];
+      if (!ustoz && Number(arO_('ism' + id + keys_(new Date()).d) || 0) >= 3) return { err: 'band' };
+    }
+  }
+  var o = qHandle_(id, q);
+  try {
+    if (reg && o && o.me && !ustoz) {
+      var m = o.me, kim = m.ism + ' ' + m.fam + ' (' + m.sinf + ')', bir = all_(sheet_()).filter(function (r) { return Number(r[0]) !== id && m.tel && String(r[19]) === m.tel; });
+      if (eski && (eski[1] !== m.ism || eski[2] !== m.fam || eski[3] !== m.sinf)) {
+        var ik = 'ism' + id + keys_(new Date()).d; arY_(ik, Number(arO_(ik) || 0) + 1, 21600);
+        QX_.push('✏️ O\'quvchi ma\'lumotini o\'zgartirdi\n\nOldin: ' + eski[1] + ' ' + eski[2] + ' (' + eski[3] + ')\nHozir: ' + kim);
+      }
+      if (bir.length && (!eski || String(eski[19]) !== m.tel)) QX_.push('📞 Bitta raqam ikki kishida\n\n' + kim + ' yozgan +' + m.tel.replace(/-/g, ' ') + ' raqami bu o\'quvchida ham bor:\n' + bir.slice(0, 5).map(function (r) { return '• ' + r[1] + ' ' + r[2] + ' (' + r[3] + ')'; }).join('\n') + '\n\nAka-uka yoki opa-singil bo\'lishi mumkin. Yoki bir o\'quvchi ikkinchi marta yozilgan.');
+    }
+    QX_.forEach(ustozga_);
+  } catch (e) {}
+  return o;
+};
+/* Har kecha soat 3 atrofida. "Zaxira-1" (dushanba) ... "Zaxira-7" (yakshanba), yashirin varaqlar */
+function kunlikZaxira() {
+  var s = sheet_(), b = s.getParent(), nom = 'Zaxira-' + Utilities.formatDate(new Date(), ZONE, 'u'), n = s.getLastRow(), w = s.getLastColumn(); if (n < 2) return 0;
+  var v = s.getRange(1, 1, n, w).getValues(), z = b.getSheetByName(nom) || b.insertSheet(nom);
+  z.clearContents();
+  if (z.getMaxColumns() < w) z.insertColumnsAfter(z.getMaxColumns(), w - z.getMaxColumns());
+  if (z.getMaxRows() < n) z.insertRowsAfter(z.getMaxRows(), n - z.getMaxRows());
+  z.getRange(1, 1, n, w).setValues(v); try { z.hideSheet(); } catch (e) {}
+  return n - 1;
+}
+/* BIR MARTA ISHGA TUSHIRILADI: Himoya, Arena va zaxirani birga yoqadi */
+function hammasiniYoqish() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'kunlikZaxira') ScriptApp.deleteTrigger(t); });
+  var n = kunlikZaxira();
+  arenaniYoqish();
+  ScriptApp.newTrigger('kunlikZaxira').timeBased().everyDays(1).atHour(3).nearMinute(0).inTimezone(ZONE).create();
+  ustozga_('🗂 Zaxira yoqildi: ' + n + ' ta o\'quvchining bali saqlab qo\'yildi. Har kecha yangilanadi, oxirgi 7 kun turadi.');
+  try { himoyaniYoqish(); } catch (e) { ustozga_('⚠️ Himoya to\'liq yoqilmadi: ' + e.message); throw e; }
+  Logger.log('HAMMASI TAYYOR. Endi: Yangi versiya (Новая версия).');
+}
+</script>
+<script>
+const $=i=>document.getElementById(i),t=$("t"),s=$("s");
+const ol=async f=>{const r=await fetch(f+"?"+Date.now());if(!r.ok)throw 0;return new DOMParser().parseFromString(await r.text(),"text/html").getElementById("k").textContent.trim()};
+Promise.all([ol("himoya%20(1).html"),ol("arena-kod.html")]).then(([h,a])=>{t.value="/* HIMOYA 4 + ARENA. Fayllar ro'yxatining ENG PASTIDA tursin. Yoqish: hammasiniYoqish, keyin yangi versiya. */\n"+h+"\n\n"+a.split("haftaAdd2_").join("h4Add_").split("arHandle_").join("h4Handle_")+"\n\n"+$("q").textContent.trim()+"\n";$("b").disabled=false;s.textContent="Kod tayyor. Sariq tugmani bosing."}).catch(()=>{s.textContent="Kod yuklanmadi. Sahifani yangilang."});
+$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}s.textContent=ok?"✅ Nusxalandi! Endi Apps Script'ga qo'ying.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."};
+</script></html>
