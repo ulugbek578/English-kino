@@ -31,7 +31,7 @@ async function och(){
   show(`<h1>💎 CEFR kursi</h1><p class="sub">Tekshirilmoqda…</p>`,false);const h=$("h1");let r=null;
   try{r=await FL.call({act:"cefr"})}catch(e){}
   if(!h.isConnected)return;
-  if(r&&r.cefr){try{sessionStorage.setItem("cefr",JSON.stringify({k:r.k,t:r.t,init,api:window.FL_API}))}catch(e){}location.href="cefr.html";return}
+  if(r&&r.cefr){try{sessionStorage.setItem("cefr",JSON.stringify({k:r.k,t:r.t,init,api:window.FL_API}))}catch(e){}location.href="cefr.html?"+Date.now();return}
   if(r&&r.err==="cefr")return yopiq("Bu pullik kurs. Kirish uchun ustozingizga murojaat qiling: Raxmatov Ulug'bek. Ustoz ruxsat bergach, shu yerdan ochiladi.",1);
   if(r&&r.err==="reg")return yopiq("Avval botda ro'yxatdan o'ting.",0);
   yopiq(r&&r.me?"Kurs tez orada ochiladi.":"Ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",1)}
