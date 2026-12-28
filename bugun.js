@@ -242,7 +242,7 @@ window.bugun=()=>{
   let P=load("ek_bugun",null);olov(P);const d=daraja();
   if(!P||P.k!==sana()||P.d!==d||!P.L.length){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
   const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};dYangila(n);
-  show(`<div class="b-t"><h1>${me.ism?`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+daraxt()+
+  show(`<div class="b-t"><h1>${me.ism?`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+(window.UNVON?UNVON.karta():"")+daraxt()+
   (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, pastdagi bo'limlardan tanlang.":"Pastdagi bo'limlardan istaganingizni takrorlang."}</p></div>`
     :`<p class="sub" style="margin-bottom:4px">Bugungi ${N} ta vazifa. Bajarildi: ${n} / ${N}</p><div class="b-p"><i style="width:${n/N*100}%"></i></div>`)+
   P.L.map((t,i)=>`<button class="b-c ${ok[i]?"done":i===nx?"nav":""}" data-bv="${i}"><span class="row"><span class="e">${ok[i]?"✓":t.b}</span><span><span class="name">${esc(t.n)}</span><span class="meta">${ok[i]?"Bajarildi":esc(t.s)}</span></span></span>${i===nx?`<span class="btn">▶ Boshlash</span>`:""}</button>`).join("")+

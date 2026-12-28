@@ -20,7 +20,23 @@ const call=async o=>{const r=await fetch(API,{method:"POST",body:JSON.stringify(
 const items=()=>{const o={},g=load("ek_less",{}),d=load("ek_done",{}),u=load("speed-reading-24",{}).u||{};
   for(const k in g)o["g"+k]=g[k];for(const k in d)if(!/^(rev|m)/.test(k))o[k]=1;
   for(const k in u){const x=u[k]&&u[k].d||{},v=(x.t?1:0)|(x.q?2:0);if(v)o["r"+k]=v}return o};
-const put=m=>{if(m){me=m;save("ek_me",me)}pill()};
+/* ---------- UNVONLAR ---------- Jami ballga qarab beriladi, ball sarflanmaydi. [kerakli ball, belgi, o'zbekcha, inglizcha] */
+const UNV=[[0,"🌱","Boshlovchi","Beginner"],[1000,"🔎","Izlanuvchi","Explorer"],[3000,"📘","Bilimdon","Scholar"],[7000,"⭐","Zukko","Bright Star"],[15000,"🎓","Ustoz yordamchisi","Teacher's Helper"],[30000,"🏆","Chempion","Champion"],[50000,"👑","Future Leader","Future Leader"]];
+const uno=b=>UNV.reduce((a,x,i)=>b>=x[0]?i:a,0),son=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
+const put=m=>{if(m){me=m;save("ek_me",me);tabrik()}pill()};
+/* Yangi unvon olinganda bir marta tabriklaymiz */
+function tabrik(){const n=uno(me.jami||0),e=load("ek_unvon",-1);if(n===e||me.adm)return;save("ek_unvon",n);if(n<=e||!n)return;
+  const u=UNV[n],d=document.createElement("div");d.className="u-t";d.setAttribute("role","dialog");d.setAttribute("aria-label","Yangi unvon");d.innerHTML=`<div>${[...Array(26)].map((_,i)=>`<s style="left:${i*37%100}%;background:${["#ffb938","#7ce0a3","#7cc8ff","#ff9ccb"][i%4]};animation-delay:${i%9*.13}s"></s>`).join("")}<i>${u[1]}</i><small>Yangi unvon!</small><h2>${esc(u[2])}</h2><p lang="en">${esc(u[3])}</p><p>Tabriklaymiz, ${esc(me.ism)}! Siz ${son(me.jami)} ball yig'dingiz.</p><button class="btn">Rahmat!</button></div>`;
+  document.body.append(d);d.querySelector("button").onclick=()=>d.remove();d.querySelector("button").focus()}
+/* Bugun va Reyting sahifasidagi unvon kartasi */
+const ukarta=()=>{if(!me)return"";const j=me.jami||0,n=uno(j),u=UNV[n],k=UNV[n+1];return`<div class="u-k"><i>${u[1]}</i><div><b>${esc(u[2])}</b> <span lang="en">${esc(u[3])}</span><div class="u-p"><em style="width:${k?Math.max(2,(j-u[0])/(k[0]-u[0])*100):100}%"></em></div><small>${k?`"${esc(k[2])}" ${k[1]} unvoniga ${son(k[0]-j)} ball qoldi`:"Eng yuqori unvon sizniki!"}</small></div></div>`};
+window.UNVON={karta:ukarta};
+const uhow=()=>`<h2>Unvonlar</h2><p class="meta">Jami ballingizga qarab beriladi. Ball kamaymaydi, unvon yo'qolmaydi.</p>${UNV.map((x,i)=>{const h=me?uno(me.jami||0):-1;return`<div class="rt ${i===h?"me":""}"><b>${x[1]}</b><span><strong>${esc(x[2])}</strong><small lang="en">${esc(x[3])}</small></span><i>${i<=h?"✓":son(x[0])}</i></div>`}).join("")}`;
+/* Ro'yxatdagi ismlar yonida unvon: jami ballar ro'yxatidan olinadi (birinchi 50 ta), 5 daqiqa eslab qolinadi */
+let JAM=null,jv=0;async function jamlar(){if(!v2)return{};if(JAM&&Date.now()-jv<3e5)return JAM;try{const r=await call({act:"top",p:"j"});if(r.list){const m={};r.list.forEach(([,a,c,b])=>{const k=a+"|"+c;m[k]=k in m?-1:b});JAM=m;jv=Date.now()}}catch(e){}return JAM||{}}
+const ust=document.createElement("style");ust.textContent=`.u-k{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#3b2a5e,#1d3a5c);border-radius:18px;padding:13px 16px;margin:10px 0 14px}.u-k>i{font-style:normal;font-size:38px;line-height:1}.u-k>div{flex:1;min-width:0}.u-k b{font-size:19px}.u-k span{color:#cfd9ea;font-size:15px}.u-k small{color:#cfd9ea;font-size:14px}.u-p{height:9px;border-radius:9px;background:#0005;overflow:hidden;margin:7px 0 5px}.u-p em{display:block;height:100%;background:var(--main);border-radius:9px}.rt .u-n{color:var(--main);font-weight:700}
+.u-t{position:fixed;inset:0;z-index:20;background:#060b14d9;display:grid;place-items:center;padding:20px}.u-t>div{position:relative;overflow:hidden;background:linear-gradient(160deg,#4a3376,#1d3a5c);border:2px solid var(--main);border-radius:26px;padding:30px 24px;text-align:center;max-width:380px;width:100%}.u-t i{font-style:normal;font-size:84px;line-height:1.1;display:block}.u-t small{color:var(--main);font-weight:800;font-size:18px}.u-t h2{font-size:32px;margin:4px 0 0;line-height:1.15}.u-t p{margin:6px 0 0;color:#dbe4f2}.u-t .btn{margin-top:20px}.u-t>div>:not(s){position:relative}.u-t s{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:0}
+@media(prefers-reduced-motion:no-preference){.u-t i{animation:ui .8s cubic-bezier(.3,1.6,.5,1)}.u-t s{animation:us 2.6s linear infinite}}@keyframes ui{0%{transform:scale(.2) rotate(-25deg)}}@keyframes us{0%{opacity:1}to{transform:translateY(520px) rotate(420deg);opacity:.2}}`;document.head.append(ust);
 async function sync(){if(!me||!init()||busy)return;
   const all=items(),it={},n=load("ek_act",0);for(const k in all)if((sent[k]||0)<all[k]||(k[0]==="r"&&(sent[k]||0)!==all[k]))it[k]=all[k];
   if(!n&&!Object.keys(it).length)return;busy=1;
@@ -102,12 +118,12 @@ function pupil(x){show(`<button class="back" id="pb">← Admin panel</button><h1
 async function board(){
   if(!init()){show(`<h1>🏆 Reyting</h1><p class="sub">Reyting faqat Telegram bot ichida ishlaydi. Botni ochib, shu tugmani bosing.</p>${how}`,false);return}
   if(!me)return form(true);
-  const mine=per;show(`<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p><div class="chips">${Object.entries(P).filter(([k])=>v2||!"koj".includes(k)).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}<button class="chip" data-ar="och">⚔️ Arena</button></div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div><div id="ara">${window.ARENA?ARENA.karta():""}</div>${how}`,false);
+  const mine=per;show(`<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p>${ukarta()}<div class="chips">${Object.entries(P).filter(([k])=>v2||!"koj".includes(k)).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}<button class="chip" data-ar="och">⚔️ Arena</button></div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div><div id="ara">${window.ARENA?ARENA.karta():""}</div>${uhow()}${how}`,false);
   $("#ed").onclick=()=>form();document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{per=b.dataset.per;board()});
   const L=$("#rl");await sync();
   try{const r=await call({act:"top",p:mine});if(!L.isConnected)return;if(!r.list)throw 0;
     if(!!r.v!==!!v2){v2=r.v?1:0;save("ek_v2",v2);if(!v2&&"koj".includes(per))per="w";return board()}
-    const rows=l=>l.map(([n,a,c,b,m])=>`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}</small></span><i>${b}</i></div>`).join("");
+    const J=await jamlar();if(!L.isConnected)return;const rows=l=>l.map(([n,a,c,b,m])=>{const jb=m?me.jami:mine==="j"&&l===r.list?b:J[a+"|"+c],u=jb>=0?UNV[uno(jb)]:null;return`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}${u?` · <span class="u-n">${u[1]} ${esc(u[2])}</span>`:""}</small></span><i>${b}</i></div>`}).join("");
     /* Yangi kun yoki hafta boshida ro'yxat bo'sh: ballar o'chmaganini aytib, oldingi natijani ko'rsatamiz */
     const yan=mine==="w"||mine==="d",al=v2?(mine==="d"?"k":"o"):"m";let eski=null;
     if(yan&&r.list.length<3)try{eski=await call({act:"top",p:al})}catch(e){}if(!L.isConnected)return;
