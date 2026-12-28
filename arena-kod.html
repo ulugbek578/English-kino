@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Arena klub kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>⚔️ Arena klub kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>Chapda "Fayllar" yonidagi <b>+</b> → <b>Skript</b>. Nomini <b>Arena</b> deb yozing.</li><li>Ichidagi yozuvni o'chirib, kodni joylashtiring. <b>Boshqa fayllarga tegmang.</b></li><li>💾 Saqlash belgisini bosing.</li><li>Tepadagi ro'yxatdan <b>arenaniYoqish</b> ni tanlab, <b>Ishga tushirish</b> ni bosing. Telegramga o'tgan hafta natijasi keladi.</li><li><b>Joylashtirish → Joylashtirishlarni boshqarish</b> → qalamcha ✏️ → Versiya: <b>Yangi versiya</b> → <b>Joylashtirish</b>.</li></ol>
+<p>6-qadamda "Yangi joylashtirish" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* ARENA. Bu fayl Code.gs va Himoya dan KEYIN turadi, ularni o'zgartirmaydi.
+   1-qism: haftalik reyting. 2-qism: Arena klub (jonli jang). 3-qism: sertifikatni Telegramga yuborish.
+   Reytingga "Kecha", "O'tgan hafta" va "Jami" ni qo'shadi. O'tgan hafta va o'tgan oy ballari 25-28-ustunlarda saqlanadi. */
+var HU = 25;
+function haftaUstun_(s) {
+  if (s.getMaxColumns() < HU + 3) s.insertColumnsAfter(s.getMaxColumns(), HU + 3 - s.getMaxColumns());
+  if (s.getRange(1, HU + 2, 1, 1).getValues()[0][0] !== 'Oldingi oy') s.getRange(1, HU, 1, 4).setValues([['Oldingi hafta', 'Oldingi hafta balli', 'Oldingi oy', 'Oldingi oy balli']]);
+}
+/* Yangi haftadagi birinchi mashqdan oldin eski haftaning balli chetga olib qo'yiladi */
+var haftaAdd2_ = typeof add_ === 'function' ? add_ : null;
+if (haftaAdd2_) add_ = function (s, row, r, q, K) {
+  if (r[7] !== K.w && Number(r[8]) > 0) { haftaUstun_(s); s.getRange(row, HU, 1, 2).setValues([[r[7], Number(r[8])]]); }
+  if (r[9] !== K.m && Number(r[10]) > 0) { haftaUstun_(s); s.getRange(row, HU + 2, 1, 2).setValues([[r[9], Number(r[10])]]); }
+  return haftaAdd2_(s, row, r, q, K);
+};
+function haftaBall_(r, x, p, K, k, o) {
+  if (p === 'j') return Number(r[4]) || 0;
+  if (p === 'k') return r[5] === k ? Number(r[6]) : r[20] === k ? Number(r[21]) : 0;
+  if (p === 'o') return r[7] === o ? Number(r[8]) : x[0] === o ? Number(x[1]) : 0;
+  return pt_(r, p, K);
+}
+top_ = function (id, p, K) {
+  p = /^[dwmykoj]$/.test(p) ? p : 'w';
+  var s = sheet_(), now = Date.now(), k = keys_(new Date(now - 86400000)).d, o = keys_(new Date(now - 7 * 86400000)).w, R = all_(s), X = [];
+  if (p === 'o' && R.length && s.getMaxColumns() > HU) X = s.getRange(2, HU, R.length, 2).getValues();
+  var a = R.map(function (r, i) { return [r, haftaBall_(r, X[i] || [], p, K, k, o)]; }).filter(function (z) {
+    var r = z[0]; return z[1] > 0 && Number(r[0]) && !adm_(r) && !yes_(r[18]) && (!holat_(r) || holat_(r) === 'ha' || Number(r[0]) === id);
+  }).sort(function (x, y) { return y[1] - x[1]; });
+  var place = 0, mine = null, list = [];
+  a.forEach(function (z, i) {
+    var r = z[0], me = Number(r[0]) === id;
+    place = i && a[i - 1][1] === z[1] ? place : i + 1;
+    if (me) mine = place;
+    if (i < 50) list.push([place, r[1] + ' ' + String(r[2]).charAt(0) + '.', r[3], z[1], me ? 1 : 0]);
+  });
+  return { p: p, list: list, mine: mine, n: a.length, v: 2 };
+};
+
+/* BIR MARTA ISHGA TUSHIRILADI: o'tgan hafta ballarini tiklaydi va natijani ustozga yuboradi */
+function arenaniYoqish() {
+  if (!haftaAdd2_) throw new Error('Bu fayl Himoya dan pastda turishi kerak. Faylni o\'chirib, qaytadan + orqali qo\'shing.');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000); var n = 0;
+  try {
+    var s = sheet_(), K = keys_(new Date()), R = all_(s); haftaUstun_(s);
+    // Bot 27-dekabrda ochilgan: 28-dekabr haftasida (Jami - shu hafta) = o'tgan hafta balli
+    if (K.w === 'W20261228') R.forEach(function (r, i) {
+      var b = Number(r[4]) - Number(r[8]);
+      if (r[7] === K.w && b > 0 && !s.getRange(i + 2, HU, 1, 1).getValues()[0][0]) { s.getRange(i + 2, HU, 1, 2).setValues([['W20261221', b]]); n++; }
+    });
+  } finally { lock.releaseLock(); }
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'qahramonElon') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('qahramonElon').timeBased().everyDays(1).atHour(8).nearMinute(0).inTimezone(ZONE).create();
+  SpreadsheetApp.flush();
+  var T = keys_(new Date()), q = function (p) { return top_(0, p, T); }, L = q('o'), J = q('j');
+  var t = '⚔️ Arena klub va haftalik reyting tayyor!\n\nHech narsa o\'chmagan. O\'tgan hafta ishlaganlar: ' + L.n + ' ta\n' +
+    L.list.slice(0, 5).map(function (x) { return x[0] + '. ' + x[1] + ' (' + x[2] + '): ' + x[3] + ' ball'; }).join('\n') +
+    '\n\nJami balli borlar: ' + J.n + ' ta\n\nEndi oxirgi qadam: Joylashtirish → Joylashtirishlarni boshqarish → ✏️ → Yangi versiya → Joylashtirish.';
+  ustozlar_(s).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: t }); });
+  Logger.log(t);
+}
+
+/* ---------- ARENA KLUB: ikki o'quvchi bir vaqtda, jonli bellashadi ----------
+   Jang holati keshda turadi (tez), natija "Arena" varag'iga yoziladi. G'alaba 3, durang 1 ochko. */
+var AR_SAVOL = 10, AR_JIM = 25000, AR_KUNLIK = 5; // bir juftlikning kuniga 5 ta jangi hisoblanadi
+function arO_(k) { var t = CacheService.getScriptCache().get(k); return t ? JSON.parse(t) : null; }
+function arY_(k, v, s) { CacheService.getScriptCache().put(k, JSON.stringify(v), s); }
+function arMen_(id) {
+  var m = arO_('arn' + id); if (m) return m;
+  var s = sheet_(), row = find_(s, id); if (!row) return null;
+  var r = s.getRange(row, 1, 1, USTUN).getValues()[0], h = holat_(r); if (!adm_(r) && h && h !== 'ha') return { kut: 1 };
+  m = { id: id, n: r[1] + ' ' + String(r[2]).charAt(0) + '.', s: r[3], adm: adm_(r) }; arY_('arn' + id, m, 600); return m;
+}
+function arKor_(M, id) {
+  var i = M.p.indexOf(id), o = M.k[1 - i];
+  return { g: M.g, seed: M.seed, m: M.m, op: { n: o.n, s: o.s }, kut: Math.max(0, M.t - Date.now()) };
+}
+function arBosh_(a, b, m) {
+  var M = { g: Utilities.getUuid().slice(0, 8), seed: Math.floor(Math.random() * 1e9), m: m, p: [a.id, b.id], k: [a, b], t: Date.now() + 6000 };
+  arY_('arg' + M.g, M, 900); arY_('aru' + a.id, M.g, 40); arY_('aru' + b.id, M.g, 40); return M;
+}
+function arQulf_(f) { var l = LockService.getScriptLock(); if (!l.tryLock(8000)) return { err: 'band' }; try { return f(); } finally { l.releaseLock(); } }
+function arena_(id, q) {
+  var c = CacheService.getScriptCache(), rk = 'arr' + id + Math.floor(Date.now() / 60000), cnt = Number(c.get(rk) || 0) + 1;
+  c.put(rk, String(cnt), 70); if (cnt > 90) return { err: 'band' };
+  var men = arMen_(id); if (!men) return { err: 'reg' }; if (men.kut) return { err: 'tasdiq' };
+  if (yopiq_(id)) return { err: 'kanal' };
+  var now = Date.now(), m = /^[sga]$/.test(q.m) ? q.m : 'a';
+  if (q.act === 'd_top') return arTop_(id, q.p);
+  if (q.act === 'd_p') return arYur_(id, q);
+  if (q.act === 'd_yoq') return arQulf_(function () { arY_('arq', (arO_('arq') || []).filter(function (x) { return x.id !== id; }), 60); c.remove('aru' + id); if (/^\d{4}$/.test(q.kod)) { var x = arO_('ark' + q.kod); if (x && x.id === id) c.remove('ark' + q.kod); } return { ok: 1 }; });
+  return arQulf_(function () {
+    var g = arO_('aru' + id), M = g && arO_('arg' + g); if (M) { c.remove('aru' + id); return arKor_(M, id); }
+    if (q.act === 'd_q') { // tezkor raqib: navbatda kim bo'lsa, o'sha bilan
+      var L = (arO_('arq') || []).filter(function (x) { return x.t > now - 10000 && x.id !== id; }), o = L.shift();
+      if (o) { arY_('arq', L, 60); M = arBosh_(men, o.k, 'a'); c.remove('aru' + id); return arKor_(M, id); }
+      L.push({ id: id, k: men, t: now }); arY_('arq', L, 60); return { kutish: 1 };
+    }
+    if (q.act === 'd_kod') {
+      var kod; do kod = String(Math.floor(1000 + Math.random() * 9000)); while (c.get('ark' + kod));
+      arY_('ark' + kod, { id: id, k: men, m: m }, 600); return { kod: kod };
+    }
+    if (q.act === 'd_kut') return arO_('ark' + q.kod) ? { kutish: 1 } : { err: 'kod' };
+    if (q.act === 'd_kir') {
+      var x = /^\d{4}$/.test(q.kod) && arO_('ark' + q.kod); if (!x) return { err: 'kod' }; if (x.id === id) return { err: 'oz' };
+      c.remove('ark' + q.kod); M = arBosh_(men, x.k, x.m); c.remove('aru' + id); return arKor_(M, id);
+    }
+    return { err: 'xato' };
+  });
+}
+/* Har javobdan keyin holat yuboriladi va raqibning holati qaytadi */
+function arYur_(id, q) {
+  var M = arO_('arg' + String(q.g).slice(0, 8)); if (!M) return { err: 'jang' };
+  var i = M.p.indexOf(id); if (i < 0) return { err: 'jang' };
+  var now = Date.now(), k = 'arp' + M.g, R = arO_('ars' + M.g); if (R) return arNat_(R, i);
+  var a = arO_(k + i) || { i: 0, ok: 0, ms: 0 }, n = Math.min(AR_SAVOL, Math.max(a.i, Math.floor(Number(q.i)) || 0));
+  if (n > a.i) { a.ok = Math.min(n, a.ok + n - a.i, Math.max(a.ok, Math.floor(Number(q.ok)) || 0)); a.ms = Math.max(n * 500, Math.min(n * 13000, Math.floor(Number(q.ms)) || 0)); a.i = n; }
+  a.t = now; arY_(k + i, a, 900);
+  var b = arO_(k + (1 - i)) || { i: 0, ok: 0, ms: 0, t: M.t }, ketdi = b.i < AR_SAVOL && now - Math.max(b.t, M.t) > AR_JIM;
+  if (a.i === AR_SAVOL && (b.i === AR_SAVOL || ketdi || now > M.t + 150000)) {
+    R = arQulf_(function () {
+      var z = arO_('ars' + M.g); if (z) return z;
+      var y = b.i < AR_SAVOL ? i : a.ok !== b.ok ? (a.ok > b.ok ? i : 1 - i) : Math.abs(a.ms - b.ms) < 300 ? -1 : a.ms < b.ms ? i : 1 - i, p = []; p[i] = [a.ok, a.ms]; p[1 - i] = [b.ok, b.ms];
+      z = { y: y, p: p, ketdi: b.i < AR_SAVOL ? 1 : 0 }; arY_('ars' + M.g, z, 900); z.ochko = arYoz_(M, y); arY_('ars' + M.g, z, 900); return z;
+    });
+    if (R.err) return { op: { i: b.i, ok: b.ok } };
+    return arNat_(R, i);
+  }
+  return { op: { i: b.i, ok: b.ok, uzoq: ketdi ? 1 : 0 } };
+}
+function arNat_(R, i) { return { r: { y: R.y < 0 ? 'd' : R.y === i ? 'g' : 'm', men: R.p[i], op: R.p[1 - i], ketdi: R.ketdi, ochko: R.ochko ? (R.y < 0 ? 1 : R.y === i ? 3 : 0) : 0, lim: R.ochko ? 0 : 1 } }; }
+function arYoz_(M, y) {
+  var K = keys_(new Date()), jk = 'arj' + K.d + Math.min(M.p[0], M.p[1]) + '_' + Math.max(M.p[0], M.p[1]), n = Number(arO_(jk) || 0); if (n >= AR_KUNLIK) return 0;
+  arY_(jk, n + 1, 21600);
+  var s = varaq_('Arena', ['ID', 'Ism', 'Sinf', 'G\'alaba', 'Durang', 'Mag\'lubiyat', 'Ochko', 'Hafta', 'Haftalik ochko']);
+  M.k.forEach(function (o, i) {
+    if (o.adm) return;
+    var row = find_(s, o.id), r = row ? s.getRange(row, 1, 1, 9).getValues()[0] : [o.id, o.n, o.s, 0, 0, 0, 0, K.w, 0], b = y < 0 ? 1 : y === i ? 3 : 0;
+    r[1] = o.n; r[2] = o.s; r[y < 0 ? 4 : y === i ? 3 : 5] = Number(r[y < 0 ? 4 : y === i ? 3 : 5]) + 1; r[6] = Number(r[6]) + b;
+    r[8] = (r[7] === K.w ? Number(r[8]) : 0) + b; r[7] = K.w;
+    if (row) s.getRange(row, 1, 1, 9).setValues([r]); else { s.appendRow(r); SpreadsheetApp.flush(); }
+  });
+  return 1;
+}
+function arTop_(id, p) {
+  var s = varaq_('Arena', ['ID', 'Ism', 'Sinf', 'G\'alaba', 'Durang', 'Mag\'lubiyat', 'Ochko', 'Hafta', 'Haftalik ochko']), n = s.getLastRow(), K = keys_(new Date());
+  var L = n < 2 ? [] : s.getRange(2, 1, n - 1, 9).getValues(), b = function (r) { return p === 'j' ? Number(r[6]) : r[7] === K.w ? Number(r[8]) : 0; }, me = L.filter(function (r) { return Number(r[0]) === id; })[0];
+  L = L.filter(function (r) { return b(r) > 0; }).sort(function (x, y) { return b(y) - b(x) || Number(y[3]) - Number(x[3]); });
+  return { list: L.slice(0, 20).map(function (r, i) { return [i && b(L[i - 1]) === b(r) ? 0 : i + 1, r[1], r[2], b(r), Number(r[0]) === id ? 1 : 0]; }), men: me ? [Number(me[3]), Number(me[4]), Number(me[5]), Number(me[6])] : [0, 0, 0, 0],
+    navbat: (arO_('arq') || []).filter(function (x) { return x.t > Date.now() - 10000 && x.id !== id; }).length };
+}
+
+/* ---------- QAHRAMONLAR: kecha, o'tgan hafta va o'tgan oyda eng ko'p ball yig'gan o'quvchi ---------- */
+function qahramon_() {
+  var now = new Date(), K = keys_(now), ck = 'qah' + K.d, z = arO_(ck); if (z) return z;
+  var s = sheet_(), R = all_(s), X = R.length && s.getMaxColumns() >= HU + 3 ? s.getRange(2, HU, R.length, 4).getValues() : [];
+  var o = new Date(Utilities.formatDate(now, ZONE, 'yyyy-MM') + '-01T00:00:00+05:00'), kd = keys_(new Date(now.getTime() - 86400000)).d, kw = keys_(new Date(now.getTime() - 7 * 86400000)).w, km = keys_(new Date(o.getTime() - 86400000)).m;
+  var f = { d: [kd, function (r) { return r[5] === kd ? r[6] : r[20] === kd ? r[21] : 0; }], w: [kw, function (r, x) { return r[7] === kw ? r[8] : x[0] === kw ? x[1] : 0; }], m: [km, function (r, x) { return r[9] === km ? r[10] : x[2] === km ? x[3] : 0; }] }, out = {};
+  Object.keys(f).forEach(function (p) {
+    var a = R.map(function (r, i) { return [r, Number(f[p][1](r, X[i] || [])) || 0]; }).filter(function (z) { var r = z[0]; return z[1] > 0 && Number(r[0]) && !adm_(r) && !yes_(r[18]) && (!holat_(r) || holat_(r) === 'ha'); }), b = a.reduce(function (m, z) { return Math.max(m, z[1]); }, 0);
+    out[p] = { k: f[p][0], b: b, L: a.filter(function (z) { return z[1] === b; }).slice(0, 3).map(function (z) { return [Number(z[0][0]), z[0][1] + ' ' + String(z[0][2]).charAt(0) + '.', z[0][3]]; }) };
+  });
+  arY_(ck, out, 3600); return out;
+}
+/* Ilovaga: ism va sinf, faqat o'ziga "men" belgisi (ID chiqmaydi) */
+function qahJavob_(id) {
+  var q = qahramon_(), o = {}; ['d', 'w', 'm'].forEach(function (p) { o[p] = { k: q[p].k, b: q[p].b, L: q[p].L.map(function (x) { return [x[1], x[2], x[0] === id ? 1 : 0]; }) }; }); return { q: o };
+}
+/* Har kuni soat 8 atrofida: g'olibni tabriklaydi va ustozga xabar beradi. Hafta: dushanba, oy: har oyning 1-kuni */
+function qahramonElon() {
+  var now = new Date(), K = keys_(now), p = props_(); if (p.getProperty('QAH') === K.d) return; p.setProperty('QAH', K.d);
+  var q = qahramon_(), D = ['d']; if (Utilities.formatDate(now, ZONE, 'u') === '1') D.push('w'); if (Utilities.formatDate(now, ZONE, 'dd') === '01') D.push('m');
+  var nom = { d: 'Kun qahramoni', w: 'Hafta qahramoni', m: 'Oy qahramoni' }, hisob = [];
+  D.forEach(function (x) { q[x].L.forEach(function (z) {
+    hisob.push('🏅 ' + nom[x] + ': ' + z[1] + ' (' + z[2] + '), ' + q[x].b + ' ball');
+    try { tg_('sendMessage', msg_(z[0], '🏅 Tabriklaymiz! Siz ' + nom[x].toUpperCase() + ' bo\'ldingiz!\n\nEng ko\'p ball: ' + q[x].b + '. Ilovani oching, sertifikatingiz sizni kutyapti. 🎓')); } catch (e) {}
+  }); });
+  if (hisob.length) ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: hisob.join('\n') }); });
+}
+
+/* ---------- Sertifikat rasmi o'quvchining o'z Telegramiga boradi ---------- */
+function sert_(id, q) {
+  if (!arMen_(id)) return { err: 'reg' };
+  var k = 'sr' + id, n = Number(arO_(k) || 0); if (n >= 10) return { err: 'limit' };
+  var b = String(q.rasm || '').replace(/^data:image\/jpeg;base64,/, ''); if (!b || b.length > 900000) return { err: 'rasm' };
+  arY_(k, n + 1, 21600);
+  var r = UrlFetchApp.fetch('https://api.telegram.org/bot' + props_().getProperty('TOKEN').trim() + '/sendPhoto', { method: 'post', muteHttpExceptions: true,
+    payload: { chat_id: String(id), caption: '🎓 Tabriklaymiz! Sertifikatingiz: ' + String(q.nom || '').replace(/[<>]/g, '').slice(0, 80), photo: Utilities.newBlob(Utilities.base64Decode(b), 'image/jpeg', 'certificate.jpg') } });
+  return JSON.parse(r.getContentText()).ok ? { ok: 1 } : { err: 'token' };
+}
+var arHandle_ = typeof handle_ === 'function' ? handle_ : null;
+if (arHandle_) handle_ = function (id, q) { return /^d_/.test(q.act) ? arena_(id, q) : q.act === 's_cert' ? sert_(id, q) : q.act === 'q_kim' ? (arMen_(id) && !yopiq_(id) ? qahJavob_(id) : { err: 'reg' }) : arHandle_(id, q); };
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>

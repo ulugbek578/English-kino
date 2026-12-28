@@ -102,7 +102,7 @@ function pupil(x){show(`<button class="back" id="pb">← Admin panel</button><h1
 async function board(){
   if(!init()){show(`<h1>🏆 Reyting</h1><p class="sub">Reyting faqat Telegram bot ichida ishlaydi. Botni ochib, shu tugmani bosing.</p>${how}`,false);return}
   if(!me)return form(true);
-  const mine=per;show(`<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p><div class="chips">${Object.entries(P).filter(([k])=>v2||!"koj".includes(k)).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}</div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div>${how}`,false);
+  const mine=per;show(`<h1>🏆 Reyting</h1><p class="sub">${esc(me.ism)} ${esc(me.fam)}, ${esc(me.sinf)}. Jami: ${me.jami} ball <button class="back" id="ed" style="display:inline;padding:4px 8px">O'zgartirish</button></p><div class="chips">${Object.entries(P).filter(([k])=>v2||!"koj".includes(k)).map(([k,t])=>`<button class="chip ${k===per?"on":""}" data-per="${k}">${t}</button>`).join("")}<button class="chip" data-ar="och">⚔️ Arena</button></div><div id="rl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div><div id="ara">${window.ARENA?ARENA.karta():""}</div>${how}`,false);
   $("#ed").onclick=()=>form();document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{per=b.dataset.per;board()});
   const L=$("#rl");await sync();
   try{const r=await call({act:"top",p:mine});if(!L.isConnected)return;if(!r.list)throw 0;
@@ -114,6 +114,8 @@ async function board(){
     L.innerHTML=(r.mine?`<p style="margin:10px 0;font-weight:700">Sizning o'rningiz: ${r.mine} / ${r.n}</p>`:`<p style="margin:10px 0">${yan&&!r.list.length?(mine==="w"?"🌱 Yangi hafta boshlandi. Birinchi bo'lib ball yig'ing!":"🌱 Yangi kun boshlandi. Birinchi bo'lib ball yig'ing!"):{k:"Kecha ball yig'magansiz.",o:"O'tgan hafta ball yig'magansiz."}[mine]||"Bu davrda hali ball yig'madingiz. Bitta mashq ishlang!"}</p>`)+rows(r.list)
       +(eski&&eski.list&&eski.list.length?`<h2>${{k:"Kechagi natija",o:"O'tgan hafta natijasi",m:"Shu oy natijasi"}[al]}</h2><p class="meta">Ballaringiz o'chmagan, hammasi saqlanadi.</p>${rows(eski.list)}`:"")}
   catch(e){if(L.isConnected)L.innerHTML=`<p class="sub">Reyting ochilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>`}}
+/* Arena klub (arena.js) va sertifikat serverga shu orqali murojaat qiladi */
+window.FL={call};for(const f of['arena','sertifikat']){const s=document.createElement('script');s.src=f+'.js?v=1';document.head.append(s)}
 ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
 let tr=0;(async function go(){if(!init()){if(tr++<20)setTimeout(go,300);return}
