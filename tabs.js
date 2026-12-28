@@ -1,4 +1,4 @@
-/* Bo'limlarni birlashtirish: Serial + Kino, Podkast + TED. Mashq bo'limi "Grammar topshiriq" deb ataladi. */
+document.head.append(Object.assign(document.createElement("script"),{src:"cefr.js?v=1"}));/* Bo'limlarni birlashtirish: Serial + Kino, Podkast + TED. Mashq bo'limi "Grammar topshiriq" deb ataladi. */
 (()=>{
 const join=(a,b,h,s)=>{const A=MEDIA[a],B=MEDIA[b];
   A.parts=[[A.h,A.s,A.items.length],[B.h,B.s,B.items.length]];
