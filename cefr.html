@@ -57,7 +57,7 @@ async function bosh(){
   try{S=JSON.parse(sessionStorage.getItem("cefr"))||{}}catch(e){}
   if(!S.k)return location.replace("./");
   try{KAL=await crypto.subtle.importKey("raw",Uint8Array.from(atob(S.k),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
-    const r=await fetch("cefr.bin?v=2");if(!r.ok)throw 0;D=JSON.parse(new TextDecoder().decode(await och(await r.arrayBuffer())));uy()}
+    const r=await fetch("cefr.bin?v=3");if(!r.ok)throw 0;D=JSON.parse(new TextDecoder().decode(await och(await r.arrayBuffer())));uy()}
   catch(e){try{sessionStorage.removeItem("cefr")}catch(z){}xona(`<h1>Kurs ochilmadi</h1><p class="s">Internetni tekshiring, keyin bosh sahifaga qaytib, CEFR kursini qayta oching.</p>`)}}
 
 /* ---------- Ovoz ---------- */
@@ -120,7 +120,7 @@ const aral=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 function ytUy(b){xona(`<h1>${b.e} ${esc(b.n)}</h1><p class="s">${esc(b.i)}</p>`+b.K.map((k,i)=>{const V=k.L.flatMap(l=>l.V);return`<button class="c" data-k="${i}"><span class="row"><i>${k.e}</i><span><span class="nm">${esc(k.n)}</span><span class="s">${esc(k.i)}<br>${bajar(V)} / ${V.length} bajarildi</span></span></span></button>`}).join("")+`<p class="s">Yangi podkastlar shu yerga qo'shilib boradi.</p>`,uy);
   $$("[data-k]").forEach(x=>x.onclick=()=>{const k=b.K[+x.dataset.k];kanal(b,k,Math.min(N["d_"+k.id]||0,k.L.length-1))})}
 function kanal(b,k,d,joy){const L=k.L[d];N["d_"+k.id]=d;yoz();
-  xona(`<h1>${k.e} ${esc(k.n)}</h1><div class="ch" role="group" aria-label="Daraja">${k.L.map((l,i)=>`<button data-d="${i}" class="${i===d?"on":""}" aria-pressed="${i===d}">${l.n}<small>${bajar(l.V)} / ${l.V.length}</small></button>`).join("")}</div>`+L.V.map((v,i)=>`<button class="c vk" data-v="${i}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span><b lang="en">${esc(v[1])}</b><span class="s">${N["y"+v[0]]?"✅ ":""}${v[4]} ${v[3]}</span></span></button>`).join(""),()=>ytUy(b));
+  xona(`<h1>${k.e} ${esc(k.n)}</h1><div class="ch" role="group" aria-label="Daraja">${k.L.map((l,i)=>`<button data-d="${i}" class="${i===d?"on":""}" aria-pressed="${i===d}">${l.n}<small>${bajar(l.V)} / ${l.V.length}</small></button>`).join("")}</div><p class="s">${L.i?esc(L.i)+". ":""}Hamma videolar ochiq, xohlaganingizdan boshlang.</p>`+L.V.map((v,i)=>`<button class="c vk" data-v="${i}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span><b lang="en">${esc(v[1])}</b><span class="s">${N["y"+v[0]]?"✅ ":""}${v[4]} ${v[3]}</span></span></button>`).join(""),()=>ytUy(b));
   $$("[data-d]").forEach(x=>x.onclick=()=>kanal(b,k,+x.dataset.d));$$("[data-v]").forEach(x=>x.onclick=()=>video(b,k,d,+x.dataset.v));
   if(joy!=null){const x=$(`[data-v="${joy}"]`);if(x)x.scrollIntoView({block:"center"})}}
 function video(b,k,d,i){const V=k.L[d].V,v=V[i],id="y"+v[0],orqa=()=>kanal(b,k,d,i);let sub=1;
