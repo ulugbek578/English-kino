@@ -2,10 +2,10 @@
    Reja kun davomida o'zgarmaydi. Kamida bitta vazifa bajarilgan kun ketma-ket kunlar hisobiga qo'shiladi. */
 (()=>{
 const DAR={
-a:{n:"🌱 Boshlang'ich",s:"1–4-sinf",video:["gogo","masha"],oqish:["leaders","savollar"]},
+a:{n:"🌱 Boshlang'ich",s:"1–4-sinf",video:["gogo","masha","peppa"],oqish:["leaders","savollar"]},
 b:{n:"🚀 O'rta",s:"5–7-sinf",video:["masha","media"],oqish:["leaders","savollar","speed"]},
 c:{n:"🏆 Yuqori",s:"8–11-sinf",video:["media"],oqish:["speed","marathon"]}};
-const MULT={gogo:["gogo.html","gogo39",39,"🐲","Gogo Loves English"],masha:["masha.html","mult50",50,"🐻","Masha and The Bear"]};
+const MULT={gogo:["gogo.html","gogo39",39,"🐲","Gogo Loves English"],masha:["masha.html","mult50",50,"🐻","Masha and The Bear"],peppa:["peppa.html","peppa1",107,"🐷","Peppa Pig"]};
 const KURS={
 leaders:{n:"English Reading & Comprehension",b:"✨",x:"erc-uz-1",f:"leaders.html#u",kun:30,q:["oqish","sozlar","qoida","mashq","oyin","gapirish"]},
 savollar:{n:"Big Questions, Simple Answers",b:"🌍",x:"big-questions-1",f:"savollar.html#u",kun:17,q:["o","s","b","t","g","d"]},

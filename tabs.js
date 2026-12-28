@@ -9,10 +9,11 @@ join("podkast","ted","Podkast va TED","Yo'lda tinglang yoki katta g'oyalarni tom
 const name=(t,i,n)=>{document.querySelector(`nav [data-tab="${t}"]`).innerHTML=`<i>${i}</i>${n}`};
 name("serial","🎬","Kino, serial");name("podkast","🎧","Podkast, TED");name("learn","📚","Grammar topshiriq");
 const st=document.createElement("style");st.textContent="nav button{line-height:1.2}";document.head.append(st);
-/* Multfilm darslari: gogo.html va masha.html. Qismlar tartib bilan ochiladi, har biri uchun 10 ball (rating.js o'zi yuboradi). */
+/* Multfilm darslari: gogo.html, peppa.html va masha.html. Qismlar tartib bilan ochiladi, har biri uchun 10 ball (rating.js o'zi yuboradi). */
+let peppa=0;fetch("peppa.html",{method:"HEAD"}).then(r=>{peppa=r.ok;if(peppa&&tab==="serial"&&!inner)home()}).catch(()=>{});
 let gogo=0;fetch("gogo.html",{method:"HEAD"}).then(r=>{gogo=r.ok;if(gogo&&tab==="serial"&&!inner)home()}).catch(()=>{});
 const karta=(f,k,N,b,t,z)=>{const n=load(k,{}).done||0;return`<button class="card ${n>=N?"done":""}" data-mult="${f}"><span class="row"><span class="num">${n>=N?"✓":b}</span><span><span class="name" lang="en">${t}</span>${z?`<span class="meta" style="color:var(--main);font-weight:700">${z}</span>`:""}<span class="meta">${n} / ${N} qism tugadi${n<N?`. Navbatda: ${n+1}-qism`:""}</span></span></span></button>`};
-const mult=()=>`<h2>Multfilm darslari</h2><p class="sub">Qismni ko'ring, 4 ta vazifani bajaring, shunda keyingi qism qulfi ochiladi.</p>`+(gogo?karta("gogo.html","gogo39",39,"🐲","Gogo Loves English","🌱 Boshlang'ich o'quvchilar uchun"):"")+karta("masha.html","mult50",50,"🐻","Masha and The Bear","")+`<button class="card" data-mult="multfilmlar.html"><span class="row"><span class="num">🎞</span><span><span class="name">Multfilm seriallar</span><span class="meta" style="color:var(--main);font-weight:700">11 ta serial, A2 dan C1 gacha</span><span class="meta">443 ta qism, birin-ketin ochiladi</span></span></span></button>`;
+const mult=()=>`<h2>Multfilm darslari</h2><p class="sub">Qismni ko'ring, 4 ta vazifani bajaring, shunda keyingi qism qulfi ochiladi.</p>`+(gogo?karta("gogo.html","gogo39",39,"🐲","Gogo Loves English","🌱 Boshlang'ich o'quvchilar uchun"):"")+(peppa?karta("peppa.html","peppa1",107,"🐷","Peppa Pig","🌱 Boshlang'ich o'quvchilar uchun"):"")+karta("masha.html","mult50",50,"🐻","Masha and The Bear","")+`<button class="card" data-mult="multfilmlar.html"><span class="row"><span class="num">🎞</span><span><span class="name">Multfilm seriallar</span><span class="meta" style="color:var(--main);font-weight:700">11 ta serial, A2 dan C1 gacha</span><span class="meta">443 ta qism, birin-ketin ochiladi</span></span></span></button>`;
 document.addEventListener("click",e=>{const x=e.target.closest("[data-mult]");if(x)location.href=x.dataset.mult+"?"+Date.now()});
 addEventListener("pageshow",e=>{if(e.persisted&&tab==="serial")location.reload()});
 media=()=>{
@@ -33,6 +34,6 @@ const oh=home;home=()=>tab!=="bugun"?oh():window.bugun?bugun():show(`<h1>Bugungi
 document.addEventListener("click",e=>{if(tab==="serial"&&e.target.closest("[data-mult]"))S("ek_qayt","serial")},true);
 if(q!=="serial"&&(!so||q==="bugun"))tab="bugun";
 addEventListener("DOMContentLoaded",()=>{if(q==="bugun")tab="bugun";
-  document.head.append(Object.assign(document.createElement("script"),{src:"bugun.js?v=1",onerror:()=>{b.remove();if(tab==="bugun"){tab="serial";home()}}}))});
+  document.head.append(Object.assign(document.createElement("script"),{src:"bugun.js?v=2",onerror:()=>{b.remove();if(tab==="bugun"){tab="serial";home()}}}))});
 home();
 })();
