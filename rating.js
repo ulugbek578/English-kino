@@ -115,7 +115,7 @@ async function board(){
       +(eski&&eski.list&&eski.list.length?`<h2>${{k:"Kechagi natija",o:"O'tgan hafta natijasi",m:"Shu oy natijasi"}[al]}</h2><p class="meta">Ballaringiz o'chmagan, hammasi saqlanadi.</p>${rows(eski.list)}`:"")}
   catch(e){if(L.isConnected)L.innerHTML=`<p class="sub">Reyting ochilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>`}}
 /* Arena klub (arena.js) va sertifikat serverga shu orqali murojaat qiladi */
-window.FL={call};for(const f of['arena','sertifikat']){const s=document.createElement('script');s.src=f+'.js?v=1';document.head.append(s)}
+window.FL={call};for(const f of['arena','sertifikat']){const s=document.createElement('script');s.src=f+'.js?v=2';document.head.append(s)}
 ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
 let tr=0;(async function go(){if(!init()){if(tr++<20)setTimeout(go,300);return}
