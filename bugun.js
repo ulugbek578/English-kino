@@ -60,7 +60,7 @@ const ishlar=()=>{const O=x=>Object.values(x||{}),bor=x=>O(x).filter(Boolean).le
   for(const k of["speed-reading-24","reading-articles-book1","reading-marafon-2"])for(const x of O(L(k).u))n+=bor(x&&x.d);
   for(const k of["erc-uz-1","big-questions-1"])for(const x of O(L(k).done))n+=bor(x);
   for(const x of O(L("voc-1").d))n+=bor(x);
-  for(const b of O(L("library-1")))for(const x of O(b&&b.done))n+=bor(x);
+  for(const b of[...O(L("library-1")),...O(L("jasur-1"))])for(const x of O(b&&b.done))n+=bor(x);
   n+=Object.keys(L("cefr_n")).filter(k=>!/^d_/.test(k)).length;
   n+=O(L("english-stories").v).filter(x=>x&&x.ok).length;
   return n};
