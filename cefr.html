@@ -86,7 +86,9 @@ async function bosh(){
       /* Reading Part 2: 10 ta moslashtirish testi (reading_part2.json) */
       const q2=await fetch("reading_part2.json?v=1");if(q2.ok)o.P=await q2.json();
       /* Reading Part 3: 10 ta sarlavha topish testi (reading_part3.json) */
-      const q3=await fetch("reading_part3.json?v=1");if(q3.ok)o.V=await q3.json()}}catch(z){}
+      const q3=await fetch("reading_part3.json?v=1");if(q3.ok)o.V=await q3.json();
+      /* Reading Part 4: 10 ta matn, har birida 9 ta savol (reading_part4.json) */
+      const q4=await fetch("reading_part4.json?v=1");if(q4.ok)o.F=await q4.json()}}catch(z){}
     ustozmi();uy()}
   catch(e){try{sessionStorage.removeItem("cefr")}catch(z){}xona(`<h1>Kurs ochilmadi</h1><p class="s">Internetni tekshiring, keyin bosh sahifaga qaytib, CEFR kursini qayta oching.</p>`)}}
 
@@ -107,10 +109,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)
 
 /* ---------- Bosh sahifa va bo'limlar ---------- */
 function uy(){const M=S.t?`Muddati: ${new Date(S.t).toLocaleDateString("ru-RU")} gacha`:"";
-  xona(`<h1>💎 CEFR kursi</h1><p class="s">Raxmatov Ulug'bek. ${M}</p>`+D.b.map((b,i)=>{if(b.M)return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}</span></span></span></button>`;if(b.K){const V=b.K.flatMap(k=>k.L.flatMap(l=>l.V));return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${V.filter(v=>N["y"+v[0]]).length} / ${V.length} bajarildi</span></span></span></button>`}const n=b.T.filter((t,j)=>korin(t)&&N[b.id+(j+1)]).length+(b.O?oqN(b):0)+(b.P?moN(b):0)+(b.V?svN(b):0);return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${n} / ${b.T.filter(korin).length+(b.O?b.O.length:0)+(b.P?b.P.length:0)+(b.V?b.V.length:0)} bajarildi</span></span></span></button>`}).join(""));
+  xona(`<h1>💎 CEFR kursi</h1><p class="s">Raxmatov Ulug'bek. ${M}</p>`+D.b.map((b,i)=>{if(b.M)return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}</span></span></span></button>`;if(b.K){const V=b.K.flatMap(k=>k.L.flatMap(l=>l.V));return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${V.filter(v=>N["y"+v[0]]).length} / ${V.length} bajarildi</span></span></span></button>`}const n=b.T.filter((t,j)=>korin(t)&&N[b.id+(j+1)]).length+(b.O?oqN(b):0)+(b.P?moN(b):0)+(b.V?svN(b):0)+(b.F?toN(b):0);return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${n} / ${b.T.filter(korin).length+(b.O?b.O.length:0)+(b.P?b.P.length:0)+(b.V?b.V.length:0)+(b.F?b.F.length:0)} bajarildi</span></span></span></button>`}).join(""));
   $$("[data-b]").forEach(x=>x.onclick=()=>bolim(+x.dataset.b))}
-function bolim(i){const b=D.b[i];if(b.K)return ytUy(b);if(b.M)return mockUy(b);xona(`<h1>${b.e} ${esc(b.n)}</h1><p class="s">${esc(b.i)}</p>`+(b.H?qismlar(b)+(b.T.length?"<h2>Aralash mashqlar</h2>":""):"")+(b.O||b.P||b.V?(b.O?oqPapka(b):"")+(b.P?moPapka(b):"")+(b.V?svPapka(b):"")+oqKut+(b.T.some(korin)?"<h2>Boshqa matnlar</h2>":""):"")+b.T.map((t,j)=>{if(!korin(t))return"";const z=N[b.id+(j+1)],q=kutar(t);return`<button class="c" data-t="${j}"><span class="row"><i>${q?"🔒":z?"✅":j+1}</i><span><span class="nm" lang="en">${esc(t.n)}</span><span class="s">${esc(t.d)}${q?`<br>${sana(t.och)} da ochiladi. Hozir faqat sizga ko'rinadi`:""}${z&&z[1]?`<br>Eng yaxshi natija: ${z[0]} / ${z[1]}`:""}</span></span></span></button>`}).join("")+`<p class="s">Yangi topshiriqlar shu yerga qo'shilib boradi.</p>`,uy);
-  if(b.O)$("#o1").onclick=()=>oq(b);if(b.P)$("#o2").onclick=()=>mo(b);if(b.V)$("#o3").onclick=()=>sv(b);if(b.H)$("#h1").onclick=()=>yuz(b);if(b.R)$("#h2").onclick=()=>ras(b);
+function bolim(i){const b=D.b[i];if(b.K)return ytUy(b);if(b.M)return mockUy(b);xona(`<h1>${b.e} ${esc(b.n)}</h1><p class="s">${esc(b.i)}</p>`+(b.H?qismlar(b)+(b.T.length?"<h2>Aralash mashqlar</h2>":""):"")+(b.O||b.P||b.V||b.F?(b.O?oqPapka(b):"")+(b.P?moPapka(b):"")+(b.V?svPapka(b):"")+(b.F?toPapka(b):"")+oqKut+(b.T.some(korin)?"<h2>Boshqa matnlar</h2>":""):"")+b.T.map((t,j)=>{if(!korin(t))return"";const z=N[b.id+(j+1)],q=kutar(t);return`<button class="c" data-t="${j}"><span class="row"><i>${q?"🔒":z?"✅":j+1}</i><span><span class="nm" lang="en">${esc(t.n)}</span><span class="s">${esc(t.d)}${q?`<br>${sana(t.och)} da ochiladi. Hozir faqat sizga ko'rinadi`:""}${z&&z[1]?`<br>Eng yaxshi natija: ${z[0]} / ${z[1]}`:""}</span></span></span></button>`}).join("")+`<p class="s">Yangi topshiriqlar shu yerga qo'shilib boradi.</p>`,uy);
+  if(b.O)$("#o1").onclick=()=>oq(b);if(b.P)$("#o2").onclick=()=>mo(b);if(b.V)$("#o3").onclick=()=>sv(b);if(b.F)$("#o4").onclick=()=>to(b);if(b.H)$("#h1").onclick=()=>yuz(b);if(b.R)$("#h2").onclick=()=>ras(b);
   $$("[data-t]").forEach(x=>x.onclick=()=>({s:gapir,d:dikt}[b.id]||mashq)(b,+x.dataset.t,()=>bolim(i)));joyda=i}
 
 /* Natija: eng yaxshisi saqlanadi, har urinish ustozga boradi */
@@ -272,9 +274,9 @@ ${i<b.O.length-1?`<button class="btn" id="kd">Keyingi matn →</button>`:""}`,()
     juft($("#jf"),A,s=>tam("j",s));yozdir($("#yz"),Y,s=>tam("y",s))};mashq5()}
 
 /* ---------- Reading Part 2: 8 ta matn va A–J fikrlar (2 tasi ortiqcha). b.P[i] = {t, u, s:[[fikr,tarjima] x10], x:[[nom,matn,tarjima] x8], a:"8 ta harf", e:[[matndagi dalil,izoh] x8], o:{harf:nega ortiqcha}, w:[[so'z,tarjima]]}
-   Natija kodi r31 dan boshlanadi: r31 = 1-test ... r40 = 10-test. So'z mashqi: rx1, rx2 ... Yangi qism (Part 4...) tayyor bo'lganda oqKut ro'yxatidan olinadi ---------- */
+   Natija kodi r31 dan boshlanadi: r31 = 1-test ... r40 = 10-test. So'z mashqi: rx1, rx2 ... Yangi qism (Part 5, Articles) tayyor bo'lganda oqKut ro'yxatidan olinadi ---------- */
 const moK=i=>"r"+(31+i),moN=b=>b.P.filter((_,i)=>N[moK(i)]).length,HF="ABCDEFGHIJ";
-const oqKut=[4,5,6].map(n=>`<div class="c" style="opacity:.75"><span class="row"><i>🔒</i><span><span class="nm">Part ${n}</span><span class="s">Tez orada</span></span></span></div>`).join("");
+const oqKut=["Part 5","Articles"].map(n=>`<div class="c" style="opacity:.75"><span class="row"><i>🔒</i><span><span class="nm">${n}</span><span class="s">Tez orada</span></span></span></div>`).join("");
 const moPapka=b=>`<button class="c" id="o2" style="border:2px solid var(--main)"><span class="row"><i>🔗</i><span><span class="nm">Part 2</span><span class="s">${b.P.length} ta test: matnga mos fikrni topish<br>${moN(b)} / ${b.P.length} bajarildi</span></span></span></button>`;
 function mo(b,joy){const P=b.P,n=moN(b),k=P.findIndex((_,i)=>!N[moK(i)]);
   xona(`<h1>🔗 Reading Part 2</h1><p class="s">Har testda 8 ta matn va 10 ta fikr. Hamma testlar ochiq, tartib bilan ishlagan ma'qul.</p><div class="g" role="img" aria-label="${n} / ${P.length} bajarildi"><i style="width:${n/P.length*100}%"></i></div><p class="s">${n} / ${P.length} bajarildi</p>
@@ -343,6 +345,43 @@ ${i<b.V.length-1?`<button class="btn" id="kd">Keyingi test →</button>`:""}`,()
   const soz5=()=>{const Z={},A=aral(W).slice(0,8),Y=aral(W.filter(c=>c[0].length<22&&!A.slice(0,3).includes(c))).slice(0,5),ja=A.length+Y.length;$("#n2").innerHTML="";
     const tam=(m,s)=>{Z[m]=s;if(Object.keys(Z).length<2)return;const u=Z.j+Z.y;if(!N[kw]||u>=N[kw][0])N[kw]=[u,ja];yoz();$("#n2").innerHTML=`<div class="c"><p class="ntj">${u/ja>=.9?"🏆":u/ja>=.6?"👍":"💪"} ${u} / ${ja}</p><button class="btn alt" id="qb">Boshqa so'zlar bilan yana</button></div>`;$("#qb").onclick=()=>{soz5();$("#jf").scrollIntoView()}};
     juft($("#jf"),A,s=>tam("j",s));yozdir($("#yz"),Y,s=>tam("y",s))};soz5()}
+
+/* ---------- Reading Part 4: uzun matn, 21–24 variantli (A–D), 25–29 True / False / Not Given. b.F[i] = {t, u, p:[abzas], z:[tarjima], q:[[savol,[4 variant]] x4, [gap] x5], a:"9 ta harf" (25–29 da A=True, B=False, C=Not Given), e:[[matndagi dalil,izoh] x9], w:[[so'z,tarjima]]}
+   Natija kodi r51 dan boshlanadi: r51 = 1-test ... r60 = 10-test. So'z mashqi: rz1, rz2 ... ---------- */
+const toK=i=>"r"+(51+i),toN=b=>b.F.filter((_,i)=>N[toK(i)]).length,TFN=["True","False","Not Given"];
+const toPapka=b=>`<button class="c" id="o4" style="border:2px solid var(--main)"><span class="row"><i>📖</i><span><span class="nm">Part 4</span><span class="s">${b.F.length} ta test: uzun matn va 9 ta savol<br>${toN(b)} / ${b.F.length} bajarildi</span></span></span></button>`;
+function to(b,joy){const P=b.F,n=toN(b),k=P.findIndex((_,i)=>!N[toK(i)]);
+  xona(`<h1>📖 Reading Part 4</h1><p class="s">Har testda bitta uzun matn va 9 ta savol (21–29). Hamma testlar ochiq, tartib bilan ishlagan ma'qul.</p><div class="g" role="img" aria-label="${n} / ${P.length} bajarildi"><i style="width:${n/P.length*100}%"></i></div><p class="s">${n} / ${P.length} bajarildi</p>
+<details class="c"><summary>Qanday ishlanadi?</summary><p style="margin-top:8px">1. Avval savollarni o'qing va asosiy so'zlarni belgilab oling.<br>2. Matnni o'qing. Savollar ko'pincha matn tartibida keladi.<br>3. <b lang="en">True</b>: matn xuddi shuni aytadi, faqat boshqa so'z bilan.<br>4. <b lang="en">False</b>: matn <b>teskarisini</b> yoki boshqa narsani aytadi.<br>5. <b lang="en">Not Given</b>: matnda bu haqda <b>ma'lumot yo'q</b>. O'zingiz bilgan narsaga emas, faqat matnga suyaning.<br>6. <span lang="en">all, only, always, never, completely</span> so'zlariga ehtiyot bo'ling: ular ko'pincha tuzoq.</p></details>${k>=0?`<button class="btn" id="dv">${n?"Davom etish":"Boshlash"}: ${k+1}-test</button>`:`<p class="f">🏆 Hamma testlar bajarildi!</p>`}`+P.map((d,i)=>{const z=N[toK(i)];return`<button class="c" data-h="${i}"><span class="row"><i style="font-size:22px;font-weight:800">${z?"✅":i+1}</i><span><span class="nm" lang="en" style="font-size:18px">${esc(d.t)}</span><span class="s">${esc(d.u)}${z?`<br>Eng yaxshi natija: ${z[0]} / ${z[1]}`:""}</span></span></span></button>`}).join("")+`<p class="s">Matnlar: @Multilevel_Academy. Tahlil, tarjima va mashqlar: Raxmatov Ulug'bek.</p>`,()=>bolim(D.b.indexOf(b)));
+  if(k>=0)$("#dv").onclick=()=>toDars(b,k);$$("[data-h]").forEach(x=>x.onclick=()=>toDars(b,+x.dataset.h));
+  if(joy!=null){const x=$(`[data-h="${joy}"]`);if(x)x.scrollIntoView({block:"center"})}}
+function toDars(b,i){const d=b.F[i],k=toK(i),kw="rz"+(i+1),W=d.w,m0=d.q.length,J=Array(m0).fill(-1),T=[...d.a].map(x=>HF.indexOf(x));let ogoh=0;
+  const V=m=>d.q[m][1]||TFN,nom=(m,z)=>(d.q[m][1]?HF[z]+") ":"")+V(m)[z];
+  const kart=([s],m)=>`<div class="c" data-x="${m}"><b lang="en" style="font-size:18px">${m+21}. ${esc(s)}</b>${V(m).map((_,z)=>`<button class="o" data-o="${z}" lang="en" aria-pressed="false">${esc(nom(m,z))}</button>`).join("")}</div>`;
+  xona(`<p class="s">Reading Part 4, ${i+1}-test / ${b.F.length}</p><h1 lang="en">${esc(d.t)}</h1><p class="s">${esc(d.u)}</p>
+<details class="c"><summary>Lug'at: ${W.length} ta so'z</summary>${W.map(([x,z])=>`<div class="w"><span lang="en"><b>${esc(x)}</b><small lang="uz">${esc(z)}</small></span></div>`).join("")}</details>
+<h2 id="mh">1. Matnni o'qing</h2><div class="c mt" lang="en">${d.p.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+<h2 id="sh">2. To'g'ri javobni tanlang (21–24)</h2>${d.q.slice(0,4).map(kart).join("")}
+<h2>True, False yoki Not Given? (25–29)</h2><p class="s">True: matnga mos. False: matnga zid. Not Given: matnda ma'lumot yo'q.</p>${d.q.slice(4).map((q,m)=>kart(q,m+4)).join("")}
+<button class="btn" id="tk">Javoblarni tekshirish</button><p id="h" role="status" class="f"></p><div id="nt"></div>
+<h2>4. So'z yodlash: fleshkartlar</h2><div id="fl"></div><h2>5. So'z yodlash: bog'lang</h2><p class="s">Inglizchasini bosing, keyin o'zbekchasini bosing.</p><div id="jf"></div><h2>6. So'z yodlash: yozing</h2><div id="yz"></div><div id="n2" role="status"></div>
+${i<b.F.length-1?`<button class="btn" id="kd">Keyingi test →</button>`:""}<button class="mq" id="mq4" style="text-align:center">❓ Savollar</button>`,()=>to(b,i));
+  if($("#kd"))$("#kd").onclick=()=>toDars(b,i+1);
+  /* Suzuvchi tugma: savoldan matnga va matndan aynan o'sha savolga qaytaradi */
+  const mq=$("#mq4");let ySav=0,yMat=0;const pastda=()=>$("#sh").getBoundingClientRect().top<innerHeight*.5,yangila=()=>{if(!mq.isConnected)return removeEventListener("scroll",yangila);mq.textContent=pastda()?"📖 Matn":"❓ Savollar"};
+  addEventListener("scroll",yangila,{passive:true});
+  mq.onclick=()=>{if(pastda()){ySav=scrollY;yMat?scrollTo(0,yMat):$("#mh").scrollIntoView()}else{yMat=scrollY;ySav?scrollTo(0,ySav):$("#sh").scrollIntoView()}};
+  const C=$$("[data-x]");
+  C.forEach((c,m)=>$$(".o",c).forEach((o,z)=>o.onclick=()=>{J[m]=z;$$(".o",c).forEach((x,y)=>{x.classList.toggle("on",y===z);x.setAttribute("aria-pressed",y===z)});ogoh=0;$("#h").textContent="";$("#tk").textContent="Javoblarni tekshirish"}));
+  $("#tk").onclick=()=>{const bo=J.filter(x=>x<0).length;if(bo&&!ogoh){ogoh=1;$("#h").textContent=`${bo} ta savolga javob berilmagan. Bilmasangiz, tugmani yana bir marta bosing.`;$("#tk").textContent="Baribir tekshirish";return}
+    const ok=J.filter((x,m)=>x===T[m]).length;natija(k,ok,m0);$("#tk").remove();$("#h").textContent="";mq.remove();
+    C.forEach((c,m)=>$$(".o",c).forEach((o,z)=>{o.disabled=true;o.classList.remove("on");if(z===T[m])o.classList.add("ok");else if(z===J[m])o.classList.add("no")}));
+    $("#nt").innerHTML=`<div class="c"><p class="ntj">${ok/m0>=.8?"🏆":ok/m0>=.5?"👍":"💪"} ${ok} / ${m0}</p><button class="btn alt" id="qa">Qayta ishlash</button></div><h2>3. Tahlil</h2>${d.q.map(([s],m)=>{const g=J[m]===T[m],[dl,iz]=d.e[m],a=d.p.findIndex(p=>p.includes(dl)),ng=m>3&&T[m]===2;return`<div class="c"><b lang="en" style="font-size:18px">${g?"✅":"❌"} ${m+21}. ${esc(s)}</b><p lang="en" style="margin-top:6px;color:var(--ok);font-weight:750">${esc(nom(m,T[m]))}</p>${g?"":`<p class="s">Sizning javobingiz: ${J[m]<0?"tanlanmagan":esc(nom(m,J[m]))}</p>`}<p class="s" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">${ng?"Matnda faqat shu bor":"Matndagi dalil"} (${a+1}-abzas):</p><p lang="en" style="font-weight:600">“${esc(dl)}”</p><p style="margin-top:8px">💡 ${esc(iz)}</p></div>`}).join("")}<h2>Matn tarjimasi</h2>${d.p.map((p,a)=>`<details class="c"><summary>${a+1}-abzas: <span lang="en">${esc(p.split(" ").slice(0,5).join(" "))}…</span></summary><p lang="en" style="font-size:18px;line-height:1.65;margin-top:8px">${esc(p)}</p><p class="s" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">${esc(d.z[a])}</p></details>`).join("")}`;
+    $("#qa").onclick=()=>toDars(b,i);$("#nt").scrollIntoView()};
+  flesh($("#fl"),W);
+  const soz6=()=>{const Z={},A=aral(W).slice(0,8),Y=aral(W.filter(c=>c[0].length<22&&!A.slice(0,3).includes(c))).slice(0,5),ja=A.length+Y.length;$("#n2").innerHTML="";
+    const tam=(m,s)=>{Z[m]=s;if(Object.keys(Z).length<2)return;const u=Z.j+Z.y;if(!N[kw]||u>=N[kw][0])N[kw]=[u,ja];yoz();$("#n2").innerHTML=`<div class="c"><p class="ntj">${u/ja>=.9?"🏆":u/ja>=.6?"👍":"💪"} ${u} / ${ja}</p><button class="btn alt" id="qb">Boshqa so'zlar bilan yana</button></div>`;$("#qb").onclick=()=>{soz6();$("#jf").scrollIntoView()}};
+    juft($("#jf"),A,s=>tam("j",s));yozdir($("#yz"),Y,s=>tam("y",s))};soz6()}
 
 /* ---------- YouTube podkastlar: kanal -> daraja -> video, lug'at, so'z mashqi, savol. Natija shu telefonda saqlanadi ---------- */
 const aral=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},bajar=V=>V.filter(v=>N["y"+v[0]]).length;
