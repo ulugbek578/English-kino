@@ -19,7 +19,10 @@ const pill=()=>{bt.innerHTML=`<i>🏆</i>Reyting${me?`<b id="nb" aria-label="Bu 
 const call=async o=>{const r=await fetch(API,{method:"POST",body:JSON.stringify({init:init(),...o})});return r.json()};
 const items=()=>{const o={},g=load("ek_less",{}),d=load("ek_done",{}),u=load("speed-reading-24",{}).u||{};
   for(const k in g)o["g"+k]=g[k];for(const k in d)if(!/^(rev|m)/.test(k))o[k]=1;
-  for(const k in u){const x=u[k]&&u[k].d||{},v=(x.t?1:0)|(x.q?2:0);if(v)o["r"+k]=v}return o};
+  for(const k in u){const x=u[k]&&u[k].d||{},v=(x.t?1:0)|(x.q?2:0);if(v)o["r"+k]=v}
+  /* Multfilm seriallar (mashqda 5 tadan 3 ta) va Vocabulary kunlik testi. Server Qahramon kodini olgach yuboriladi */
+  if(me&&me.bq){const c=load("multkino",{}),V=load("voc-1",{}).d||{};for(const k in c)if(/^[\w-]{11}$/.test(k)&&c[k]>=3)o["c"+k]=1;for(const n in V)if(V[n]&&V[n].t)o["d"+n]=1}
+  return o};
 /* ---------- UNVONLAR ---------- Jami ballga qarab beriladi, ball sarflanmaydi. [kerakli ball, belgi, o'zbekcha, inglizcha] */
 const UNV=[[0,"🌱","Boshlovchi","Beginner"],[1000,"🔎","Izlanuvchi","Explorer"],[3000,"📘","Bilimdon","Scholar"],[7000,"⭐","Zukko","Bright Star"],[15000,"🎓","Ustoz yordamchisi","Teacher's Helper"],[30000,"🏆","Chempion","Champion"],[50000,"👑","Future Leader","Future Leader"]];
 const uno=b=>UNV.reduce((a,x,i)=>b>=x[0]?i:a,0),son=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
@@ -59,7 +62,7 @@ let vid=0;document.addEventListener("click",e=>{const x=e.target.closest("button
 const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){set.call(this,k,v);
   if((k==="ek_less"||k==="ek_done")&&!vid)set.call(this,"ek_act",Math.min(10,load("ek_act",0)+1));
   if(k==="ek_less"||k==="ek_done"){clearTimeout(wait);wait=setTimeout(sync,900)}};
-const how=`<h2>Ball qanday yig'iladi?</h2><div class="card"><p>📚 Grammatika mashqi: har ⭐ uchun 5 ball</p><p>📖 O'qish: matn 15, savollari 15 ball</p><p>🎵 Qo'shiq testi: 20 ball</p><p>🎬 Kino, podkast, TED: testi 10 ball</p><p>📝 Qisqa test: 10 ball</p><p>🔁 Har bir tugatilgan mashqqa yana 3 ball, kuniga 10 martagacha</p></div>`;
+const how=`<h2>Ball qanday yig'iladi?</h2><div class="card"><p>📚 Grammatika mashqi: har ⭐ uchun 5 ball</p><p>📖 O'qish: matn 15, savollari 15 ball</p><p>🎵 Qo'shiq testi: 20 ball</p><p>🎬 Kino, podkast, TED: testi 10 ball</p><p>📝 Qisqa test: 10 ball</p><p>🐻 Multfilm qismi: 10 ball (seriallarda mashqdan kamida 3 / 5)</p><p>🎧 English Stories: har hikoya 10 ball</p><p>🚀 Reading Marathon 2: to'liq kun 10 ball</p><p>🏰 Library: to'liq bob 10 ball</p><p>📒 Vocabulary: kunlik test 10 ball</p><p>🔁 Har bir tugatilgan mashqqa yana 3 ball, kuniga 10 martagacha</p><p>⛔ Bir kunda eng ko'pi 400 ball</p><p>💪 Ball teng bo'lsa, shu davrda ko'proq ishlagan o'quvchi yuqori turadi</p><p>🏅 Bir o'quvchi haftasiga bir marta kun qahramoni bo'ladi</p></div>`;
 const tel=t=>t?"+"+t.replace(/-/g," "):"";
 const cls=v=>{const[n,h]=(v||"").replace("-sinf","").split("-");return`<div class="two"><label>Sinf<select name="n" required><option value="">Tanlang</option>${[...Array(11)].map((_,i)=>`<option ${n==i+1?"selected":""}>${i+1}</option>`).join("")}<option ${n==="Boshqa"?"selected":""}>Boshqa</option></select></label><label>Harfi<select name="h"><option value="">Yo'q</option>${[..."ABCDEFGH"].map(x=>`<option ${h===x?"selected":""}>${x}</option>`).join("")}</select></label></div>`};
 const sinf=f=>f.n.value==="Boshqa"||!f.h.value?f.n.value:f.n.value+"-"+f.h.value;
@@ -123,7 +126,7 @@ async function board(){
   const L=$("#rl");await sync();
   try{const r=await call({act:"top",p:mine});if(!L.isConnected)return;if(!r.list)throw 0;
     if(!!r.v!==!!v2){v2=r.v?1:0;save("ek_v2",v2);if(!v2&&"koj".includes(per))per="w";return board()}
-    const J=await jamlar();if(!L.isConnected)return;const rows=l=>l.map(([n,a,c,b,m])=>{const jb=m?me.jami:mine==="j"&&l===r.list?b:J[a+"|"+c],u=jb>=0?UNV[uno(jb)]:null;return`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}${u?` · <span class="u-n">${u[1]} ${esc(u[2])}</span>`:""}</small></span><i>${b}</i></div>`}).join("");
+    const J=await jamlar();if(!L.isConnected)return;const rows=l=>l.map(([n,a,c,b,m,h],i)=>{const teng=h&&[l[i-1],l[i+1]].some(x=>x&&x[3]===b);const jb=m?me.jami:mine==="j"&&l===r.list?b:J[a+"|"+c],u=jb>=0?UNV[uno(jb)]:null;return`<div class="rt ${m?"me":""}"><b>${["🥇","🥈","🥉"][n-1]||n}</b><span><strong>${esc(a)}</strong><small>${esc(c)}${u?` · <span class="u-n">${u[1]} ${esc(u[2])}</span>`:""}${teng?` · 💪 ${h} ballik ish`:""}</small></span><i>${b}</i></div>`}).join("");
     /* Yangi kun yoki hafta boshida ro'yxat bo'sh: ballar o'chmaganini aytib, oldingi natijani ko'rsatamiz */
     const yan=mine==="w"||mine==="d",al=v2?(mine==="d"?"k":"o"):"m";let eski=null;
     if(yan&&r.list.length<3)try{eski=await call({act:"top",p:al})}catch(e){}if(!L.isConnected)return;
@@ -131,6 +134,7 @@ async function board(){
       +(eski&&eski.list&&eski.list.length?`<h2>${{k:"Kechagi natija",o:"O'tgan hafta natijasi",m:"Shu oy natijasi"}[al]}</h2><p class="meta">Ballaringiz o'chmagan, hammasi saqlanadi.</p>${rows(eski.list)}`:"")}
   catch(e){if(L.isConnected)L.innerHTML=`<p class="sub">Reyting ochilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>`}}
 /* Arena klub (arena.js) va sertifikat serverga shu orqali murojaat qiladi */
+addEventListener("pageshow",e=>{if(e.persisted)sync()});
 window.FL={call};for(const f of['arena','sertifikat']){const s=document.createElement('script');s.src=f+'.js?v=2';document.head.append(s)}
 ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */

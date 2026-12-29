@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Qahramon kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>🏅 Qahramon kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>"Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Qahramon</b>. U ro'yxatning <b>eng pastida</b> tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. <b>Boshqa fayllarga tegmang.</b></li><li>💾 ni bosing.</li><li><b>qahramonniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing. Telegramga xabar keladi.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li></ol>
+<p>6-qadamda "Новое развертывание" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* QAHRAMON. Bu fayl Himoya4 dan KEYIN, ro'yxatning ENG PASTIDA turadi. Boshqa fayllarni o'zgartirmaydi: o'chirilsa, eski holat qaytadi.
+   1) 400 ball chegarasi qoladi, lekin har kimning AMALDA qilgan ishi ham sanaladi (400 dan oshgani ham)
+   2) ball teng bo'lsa, ko'proq ishlagani yuqori turadi; u ham teng bo'lsa, oldinroq tugatgani
+   3) kun, hafta va oy qahramoni bitta kishi  4) bir o'quvchi bir haftada bir marta kun qahramoni bo'ladi
+   Qahramonlar "Qahramonlar" varag'iga yoziladi. U yerdagi qatorni o'zgartirsangiz, ilovada ham o'zgaradi (1 soat ichida). */
+var HAFTADA_BIR = true; // false qilinsa, bir bola har kuni kun qahramoni bo'lishi mumkin
+/* "Ish" varag'i: ID, Ism, keyin kun / hafta / oy uchun: kalit, ish, vaqt, oldingi kalit, oldingi ish, oldingi vaqt; oxirida hali ball berilmagan mashqlar */
+var IQ = { d: 2, w: 8, m: 14 }, IN = 21;
+function ishV_() {
+  var h = ['ID', 'Ism'];
+  ['Kun', 'Hafta', 'Oy'].forEach(function (n) { h.push(n, n + ': ish', n + ': vaqt', 'Oldingi ' + n, 'Oldingi ' + n + ': ish', 'Oldingi ' + n + ': vaqt'); });
+  return varaq_('Ish', h.concat(['Navbatdagi']));
+}
+function qahV_() { return varaq_('Qahramonlar', ['Davr', 'ID', 'Ism', 'Sinf', 'Ball', 'Ish', 'Izoh']); }
+/* Birinchi marta: ish = hozirgacha olingan ball */
+function ishYangi_(r, K) {
+  var t = new Date(r[13]).getTime() || Date.now(), x = [r[0], r[1] + ' ' + r[2]];
+  ['d', 'w', 'm'].forEach(function (p) { x.push(K[p], pt_(r, p, K), t, '', 0, 0); });
+  x.push('{}'); return x;
+}
+function ishHisob_(st, it) {
+  var o = {}; Object.keys(it).slice(0, 300).forEach(function (k) { var b = points_(k, it[k]); if (b > points_(k, st[k])) o[k] = b; }); return o;
+}
+/* 11-15-grammatika darslarining yulduzlariga ham ball (Himoya faqat 10 ta darsni bilar edi) */
+var q5Points_ = points_;
+points_ = function (k, v) {
+  if (/^g1[0-4]\.[0-5]$/.test(k)) { v = Math.floor(Number(v)) || 0; return v < 1 ? 0 : Math.min(3, v) * 5; }
+  var m = /^c([\w-]{11})$/.exec(k); if (m) return Number(v) >= 1 && bor_('multfilmlar.html', '["' + m[1] + '"') ? 10 : 0; // Multfilm seriallar: qism mashqi
+  m = /^d(\d{1,2})$/.exec(k); if (m) return Number(v) >= 1 && son_(m[1], 30) ? 10 : 0; // Vocabulary: kunlik test
+  return q5Points_(k, v);
+};
+/* Ilovaga belgi: server yangi ballarni biladi (busiz ilova ularni yubormaydi, ball yo'qolmaydi) */
+var q5Me_ = me_;
+me_ = function (r, K) { var o = q5Me_(r, K); o.bq = 1; return o; };
+var q5Add_ = add_;
+add_ = function (s, row, r, q, K) {
+  var st0 = {}, it = q.it && typeof q.it === 'object' ? q.it : {}, jami0 = Number(r[4]) || 0, eski = null;
+  try { st0 = JSON.parse(r[14] || '{}'); eski = ishYangi_(r, K); } catch (e) {}
+  var o = q5Add_(s, row, r, q, K);
+  try {
+    if (!eski || adm_(r)) return o;
+    var yangi = ishHisob_(st0, it), berildi = (Number(r[4]) || 0) - jami0;
+    if (!berildi && !Object.keys(yangi).length) return o;
+    var v = ishV_(), n = find_(v, Number(r[0])), x = n ? v.getRange(n, 1, 1, IN).getValues()[0] : eski, nav = {}, st1 = JSON.parse(r[14] || '{}'), ish = 0, ballik = 0;
+    try { nav = JSON.parse(x[IN - 1] || '{}'); } catch (e) {}
+    Object.keys(yangi).forEach(function (k) {
+      var a = points_(k, st0[k]), b = points_(k, st1[k]); ballik += Math.max(0, b - a);
+      ish += Math.max(0, yangi[k] - Math.max(a, Number(nav[k]) || 0));
+      nav[k] = yangi[k];
+    });
+    Object.keys(nav).forEach(function (k) { if (points_(k, st1[k]) >= nav[k]) delete nav[k]; });
+    ish = n ? ish + Math.max(0, berildi - ballik) : berildi; // ikkinchi qism: har mashqqa +3
+    var t = Date.now();
+    ['d', 'w', 'm'].forEach(function (p) {
+      var i = IQ[p];
+      if (x[i] !== K[p]) { x[i + 3] = x[i]; x[i + 4] = x[i + 1]; x[i + 5] = x[i + 2]; x[i] = K[p]; x[i + 1] = 0; x[i + 2] = t; }
+      if (ish > 0) { x[i + 1] = (Number(x[i + 1]) || 0) + ish; x[i + 2] = t; }
+    });
+    x[1] = r[1] + ' ' + r[2]; x[IN - 1] = JSON.stringify(nav);
+    if (n) v.getRange(n, 1, 1, IN).setValues([x]); else v.appendRow(x);
+  } catch (e) { Logger.log('Ish: ' + e); }
+  return o;
+};
+/* Davr kaliti (D..., W..., M...) bo'yicha hamma: [qator, ball, ish, vaqt], eng yaxshisi birinchi */
+function ishRoyxat_(p, kalit, id) {
+  var s = sheet_(), R = all_(s), X = R.length && s.getMaxColumns() >= HU + 3 ? s.getRange(2, HU, R.length, 4).getValues() : [];
+  var v = ishV_(), n = v.getLastRow(), I = {};
+  if (n > 1) v.getRange(2, 1, n - 1, IN).getValues().forEach(function (x) { I[x[0]] = x; });
+  return R.map(function (r, i) {
+    var a = AT[p], x = X[i] || [], b = r[a] === kalit ? r[a + 1] : p === 'd' ? (r[20] === kalit ? r[21] : 0) : p === 'w' ? (x[0] === kalit ? x[1] : 0) : p === 'm' ? (x[2] === kalit ? x[3] : 0) : 0;
+    var y = I[r[0]], j = IQ[p], u = y && j ? (y[j] === kalit ? j + 1 : y[j + 3] === kalit ? j + 4 : 0) : 0;
+    return [r, Number(b) || 0, u ? Number(y[u]) || 0 : 0, u ? Number(y[u + 1]) || Infinity : Infinity];
+  }).filter(function (z) {
+    var r = z[0]; return z[1] > 0 && Number(r[0]) && !adm_(r) && !yes_(r[18]) && (!holat_(r) || holat_(r) === 'ha' || Number(r[0]) === id);
+  }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2] || (a[3] === b[3] ? 0 : a[3] - b[3]); });
+}
+var q5Top_ = top_;
+top_ = function (id, p, K) {
+  var now = Date.now(), D = { d: ['d', K.d], w: ['w', K.w], m: ['m', K.m], k: ['d', keys_(new Date(now - 86400000)).d], o: ['w', keys_(new Date(now - 7 * 86400000)).w] }[p];
+  if (!D) return q5Top_(id, p, K); // yil va jami: avvalgidek
+  var a = ishRoyxat_(D[0], D[1], id), mine = null, list = [], place = 0;
+  a.forEach(function (z, i) {
+    var r = z[0], o = a[i - 1], me = Number(r[0]) === id; place = o && o[1] === z[1] && o[2] === z[2] && o[3] === z[3] ? place : i + 1; if (me) mine = place;
+    if (i < 50) list.push([place, r[1] + ' ' + String(r[2]).charAt(0) + '.', r[3], z[1], me ? 1 : 0, z[2]]);
+  });
+  return { p: p, list: list, mine: mine, n: a.length, v: 2 };
+};
+/* ---------- Qahramon: davr tugagach bir marta tanlanadi va varaqqa yoziladi ---------- */
+var q5Qah_ = qahramon_;
+function qahDavr_() {
+  var now = new Date(), o = new Date(Utilities.formatDate(now, ZONE, 'yyyy-MM') + '-01T00:00:00+05:00'), k = new Date(now.getTime() - 86400000);
+  return { d: keys_(k).d, w: keys_(new Date(now.getTime() - 7 * 86400000)).w, m: keys_(new Date(o.getTime() - 86400000)).m };
+}
+function qahSana_(d) { return new Date(d.slice(1, 5) + '-' + d.slice(5, 7) + '-' + d.slice(7, 9) + 'T12:00:00+05:00'); }
+qahramon_ = function () {
+  var ck = 'qah5' + keys_(new Date()).d, z = arO_(ck); if (z) return z;
+  var lock = LockService.getScriptLock(), q = lock.tryLock(15000);
+  try {
+    var v = qahV_(), n = v.getLastRow(), Q = n < 2 ? [] : v.getRange(2, 1, n - 1, 7).getValues(), D = qahDavr_(), out = {};
+    ['d', 'w', 'm'].forEach(function (p) {
+      var bor = Q.filter(function (x) { return x[0] === D[p]; });
+      if (!bor.length) {
+        var a = ishRoyxat_(p, D[p], 0), top = a[0], izoh = '';
+        if (p === 'd' && HAFTADA_BIR && top) {
+          var h = keys_(qahSana_(D.d)).w, oldin = {};
+          Q.forEach(function (x) { if (/^D\d{8}$/.test(x[0]) && x[6] !== 'eski' && keys_(qahSana_(x[0])).w === h) oldin[x[1]] = 1; });
+          var y = a.filter(function (w) { return !oldin[w[0][0]]; })[0];
+          if (y && y !== top) { izoh = 'navbat: birinchi o\'rindagi shu hafta qahramon bo\'lgan'; top = y; }
+        }
+        if (top) {
+          bor = [[D[p], Number(top[0][0]), top[0][1] + ' ' + String(top[0][2]).charAt(0) + '.', top[0][3], top[1], top[2], izoh]];
+          if (q) v.appendRow(bor[0]);
+        }
+      }
+      out[p] = { k: D[p], b: bor.length ? Number(bor[0][4]) : 0, i: bor.length ? Number(bor[0][5]) || 0 : 0, L: bor.map(function (x) { return [Number(x[1]), x[2], x[3]]; }) };
+    });
+    if (q) { SpreadsheetApp.flush(); arY_(ck, out, 3600); }
+    return out;
+  } finally { if (q) lock.releaseLock(); }
+};
+/* Har kuni soat 8 atrofida. Oy qahramonida ustozga sovg'a uchun birinchi uchlik ham boradi */
+function qahramonElon() {
+  var now = new Date(), K = keys_(now), p = props_(); if (p.getProperty('QAH') === K.d) return; p.setProperty('QAH', K.d);
+  var q = qahramon_(), D = ['d'], hisob = []; if (Utilities.formatDate(now, ZONE, 'u') === '1') D.push('w'); if (Utilities.formatDate(now, ZONE, 'dd') === '01') D.push('m');
+  var nom = { d: 'Kun qahramoni', w: 'Hafta qahramoni', m: 'Oy qahramoni' };
+  D.forEach(function (x) { q[x].L.forEach(function (z) {
+    hisob.push('🏅 ' + nom[x] + ': ' + z[1] + ' (' + z[2] + '), ' + q[x].b + ' ball' + (q[x].i ? ', ' + q[x].i + ' ballik ish' : ''));
+    try { tg_('sendMessage', msg_(z[0], '🏅 Tabriklaymiz! Siz ' + nom[x].toUpperCase() + ' bo\'ldingiz!\n\nBalingiz: ' + q[x].b + '. Ilovani oching, sertifikatingiz sizni kutyapti. 🎓')); } catch (e) {}
+  }); });
+  if (D.indexOf('m') > 0) {
+    var a = ishRoyxat_('m', q.m.k, 0).slice(0, 3);
+    if (a.length) hisob.push('\n🎁 O\'tgan oyning birinchi uchligi (sovg\'a uchun):\n' + a.map(function (z, i) { var r = z[0]; return (i + 1) + '. ' + r[1] + ' ' + r[2] + ' (' + r[3] + '): ' + z[1] + ' ball, ' + z[2] + ' ballik ish'; }).join('\n'));
+  }
+  if (hisob.length) ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: hisob.join('\n') }); });
+}
+/* BIR MARTA ISHGA TUSHIRILADI */
+function qahramonniYoqish() {
+  if (!/qah5/.test(String(qahramon_)) || !/ishRoyxat_/.test(String(top_)) || !/q5Add_/.test(String(add_))) throw new Error('Bu fayl ro\'yxatning ENG PASTIDA turishi kerak. Uni pastga suring va qayta ishga tushiring.');
+  var K = keys_(new Date()), lock = LockService.getScriptLock(), son = 0; lock.waitLock(20000);
+  try {
+    var v = ishV_(), bor = {}, n = v.getLastRow(); if (n > 1) v.getRange(2, 1, n - 1, 1).getValues().forEach(function (x) { bor[x[0]] = 1; });
+    var Y = all_(sheet_()).filter(function (r) { return Number(r[0]) && !adm_(r) && !bor[r[0]]; }).map(function (r) { return ishYangi_(r, K); });
+    if (Y.length) {
+      var kerak = n + Y.length - v.getMaxRows(); if (kerak > 0) v.insertRowsAfter(v.getMaxRows(), kerak);
+      v.getRange(n + 1, 1, Y.length, IN).setValues(Y);
+    }
+    son = Y.length;
+    // Avval e'lon qilingan qahramonlar o'zgarmaydi
+    var w = qahV_(), m = w.getLastRow(), Q = {}, e = q5Qah_(); if (m > 1) w.getRange(2, 1, m - 1, 1).getValues().forEach(function (x) { Q[x[0]] = 1; });
+    ['d', 'w', 'm'].forEach(function (p) { if (!Q[e[p].k]) e[p].L.forEach(function (z) { w.appendRow([e[p].k, z[0], z[1], z[2], e[p].b, '', 'eski']); }); });
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  var L = top_(0, 'd', K).list.slice(0, 5), t = '🏅 Qahramon kodi yoqildi!\n\n✅ Kunlik chegara o\'zgarmadi\n✅ Ball teng bo\'lsa, ko\'proq ishlagan yuqori turadi\n✅ Kun, hafta va oy qahramoni bitta kishi' + (HAFTADA_BIR ? '\n✅ Bir o\'quvchi haftasiga bir marta kun qahramoni bo\'ladi' : '') +
+    (L.length ? '\n\nBugungi reyting:\n' + L.map(function (x) { return x[0] + '. ' + x[1] + ' (' + x[2] + '): ' + x[3] + ' ball'; }).join('\n') : '') + '\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.';
+  ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: t }); });
+  Logger.log('TAYYOR. ' + son + ' ta o\'quvchi. Endi: Новая версия.');
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
