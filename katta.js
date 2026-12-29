@@ -9,5 +9,5 @@ let n=0;const kut=setInterval(()=>{const w=window.Telegram&&Telegram.WebApp;if(+
   b.onclick=()=>{if(w.isFullscreen){yoz("0");w.exitFullscreen()}else{yoz("1");w.requestFullscreen()}};
   document.body.append(b);w.onEvent("fullscreenChanged",chiz);chiz();if(!w.isFullscreen&&oqi()!=="0")try{w.requestFullscreen()}catch(e){}},250)})();
 
-/* CEFR kursi sahifasida Writing 1.1 va 1.2 bo'limlarini ulaydi */
-if(/cefr\.html$/.test(location.pathname)){const s=document.createElement("script");s.src="writing12.js?v=2";document.head.append(s)}
+/* CEFR kursi sahifasida Writing 1.1, 1.2 va 2 bo'limlarini ulaydi */
+if(/cefr\.html$/.test(location.pathname)){const s=document.createElement("script");s.src="writing12.js?v=3";document.head.append(s)}
