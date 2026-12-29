@@ -8,3 +8,6 @@ let n=0;const kut=setInterval(()=>{const w=window.Telegram&&Telegram.WebApp;if(+
   const b=document.createElement("button");b.id="fsb";const chiz=()=>{document.documentElement.classList.toggle("katta",!!w.isFullscreen);b.textContent=w.isFullscreen?"✕":"⛶";b.title=w.isFullscreen?"Kichik oynaga qaytish":"To'liq ekran";b.setAttribute("aria-label",b.title)};
   b.onclick=()=>{if(w.isFullscreen){yoz("0");w.exitFullscreen()}else{yoz("1");w.requestFullscreen()}};
   document.body.append(b);w.onEvent("fullscreenChanged",chiz);chiz();if(!w.isFullscreen&&oqi()!=="0")try{w.requestFullscreen()}catch(e){}},250)})();
+
+/* CEFR kursi sahifasida Writing 1.2 bo'limini ulaydi */
+if(/cefr\.html$/.test(location.pathname)){const s=document.createElement("script");s.src="writing12.js?v=1";document.head.append(s)}
