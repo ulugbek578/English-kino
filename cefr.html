@@ -61,29 +61,34 @@ const el=$("#a");let D=null,KAL=null,S={},yo=()=>uy(),tg=null;
 const N=(()=>{try{return JSON.parse(localStorage.getItem("cefr_n"))||{}}catch(e){return{}}})(),yoz=()=>{try{localStorage.setItem("cefr_n",JSON.stringify(N))}catch(e){}};
 function tgOch(){tg=window.Telegram&&Telegram.WebApp;if(!tg||!tg.initData){tg=null;return}tg.ready();tg.expand();if(tg.isVersionAtLeast("6.1")){tg.setHeaderColor("#0d1420");tg.setBackgroundColor("#0d1420");tg.BackButton.onClick(()=>yo());tg.BackButton.show()}}
 const chiq=()=>{location.href="./"};
-const xona=(h,orqa)=>{OV.toxta();clearInterval(taym);yo=orqa||chiq;el.innerHTML=`<button class="back" id="bk">← ${orqa?"Orqaga":"Bosh sahifa"}</button>`+h;$("#bk").onclick=()=>yo();scrollTo(0,0)};
+const xona=(h,orqa)=>{joyda=-1;OV.toxta();clearInterval(taym);yo=orqa||chiq;el.innerHTML=`<button class="back" id="bk">← ${orqa?"Orqaga":"Bosh sahifa"}</button>`+h;$("#bk").onclick=()=>yo();scrollTo(0,0)};
 let taym=0;
 
+/* ---------- Jadval: topshiriqda och:"2026-12-30" bo'lsa, u shu kuni Toshkent vaqti bilan 00:00 da ochiladi.
+   Ungacha o'quvchiga umuman ko'rinmaydi, faqat ustozga ko'rinadi. Ustozligini server tasdiqlaydi ---------- */
+let USTOZ=false,FARQ=0,joyda=-1;
+const kutar=t=>!!t.och&&Date.parse(t.och+"T00:00:00+05:00")>Date.now()+FARQ,korin=t=>USTOZ||!kutar(t),sana=s=>s.split("-").reverse().join(".");
+const ustozmi=async()=>{if(S.t!==0||!S.api)return;try{const r=await(await fetch(S.api,{method:"POST",body:JSON.stringify({init:S.init,act:"a_cefrlist"})})).json();if(r&&r.list){USTOZ=true;if(joyda>=0)bolim(joyda)}}catch(e){}};
 /* ---------- Shifrni ochish ---------- */
 const och=async b=>crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KAL,b.slice(12));
 async function bosh(){
   try{S=JSON.parse(sessionStorage.getItem("cefr"))||{}}catch(e){}
   if(!S.k)return location.replace("./");
   try{KAL=await crypto.subtle.importKey("raw",Uint8Array.from(atob(S.k),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
-    const r=await fetch("cefr.bin?v=5");if(!r.ok)throw 0;D=JSON.parse(new TextDecoder().decode(await och(await r.arrayBuffer())));
+    const r=await fetch("cefr.bin?v=6",{cache:"no-cache"});if(!r.ok)throw 0;const sd=Date.parse(r.headers.get("date"));if(sd)FARQ=sd-Date.now();D=JSON.parse(new TextDecoder().decode(await och(await r.arrayBuffer())));
     /* Mock 1 Listening alohida faylda: mock1_listening.json (savollar) va mock1_listening.bin (ovoz) */
     try{const M=(D.b.find(b=>b.M)||{}).M;if(M&&M[0]&&!M[0].l){const q=await fetch("mock1_listening.json?v=1");if(q.ok)M[0].l=await q.json()}}catch(z){}
     /* 100 ta speaking dars: speaking100.json (matn) va speaking100_audio.bin (ovoz) */
     try{const s=D.b.find(b=>b.id==="s");if(s){const q=await fetch("speaking100.json?v=1");if(q.ok)s.H=await q.json();
       const q2=await fetch("speaking12.json?v=1");if(q2.ok)s.R=await q2.json()}}catch(z){}
-    uy()}
+    ustozmi();uy()}
   catch(e){try{sessionStorage.removeItem("cefr")}catch(z){}xona(`<h1>Kurs ochilmadi</h1><p class="s">Internetni tekshiring, keyin bosh sahifaga qaytib, CEFR kursini qayta oching.</p>`)}}
 
 /* ---------- Ovoz ---------- */
 const OV=(()=>{const bl={},au=new Audio();let nav=0,tug=null;const JIM="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
-  const ol=k=>bl[k]||(bl[k]=(async()=>{const[a,n]=D.A[k],r=await fetch("cefr_audio.bin?v=1",{headers:{Range:`bytes=${a}-${a+n-1}`}});if(!r.ok)throw 0;let b=await r.arrayBuffer();if(r.status===200)b=b.slice(a,a+n);return URL.createObjectURL(new Blob([await och(b)],{type:"audio/mpeg"}))})().catch(e=>{delete bl[k];throw e}));
+  const ol=k=>bl[k]||(bl[k]=(async()=>{const[a,n]=D.A[k],r=await fetch("cefr_audio.bin?v=2",{headers:{Range:`bytes=${a}-${a+n-1}`}});if(!r.ok)throw 0;let b=await r.arrayBuffer();if(r.status===200)b=b.slice(a,a+n);return URL.createObjectURL(new Blob([await och(b)],{type:"audio/mpeg"}))})().catch(e=>{delete bl[k];throw e}));
   const toxta=()=>{nav++;au.onended=au.onerror=null;au.pause();const f=tug;tug=null;if(f)f()};
-  const chal=async(K,q,t)=>{toxta();const me=nav;tug=t||null;au.src=JIM;au.play().catch(()=>{});
+  const chal=async(K,q,t,tez)=>{toxta();au.defaultPlaybackRate=au.playbackRate=tez||1;const me=nav;tug=t||null;au.src=JIM;au.play().catch(()=>{});
     for(let i=0;i<K.length;i++){if(q)q(i);try{const u=await ol(K[i]);if(me!==nav)return;await new Promise((h,x)=>{au.onended=h;au.onerror=x;au.src=u;au.play().catch(x)})}catch(e){if(me!==nav)return;await new Promise(h=>setTimeout(h,600))}
       if(me!==nav)return;await new Promise(h=>setTimeout(h,300));if(me!==nav)return}toxta()};
   return{chal,toxta,ol:k=>{ol(k).catch(()=>{})}}})();
@@ -96,11 +101,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)
 
 /* ---------- Bosh sahifa va bo'limlar ---------- */
 function uy(){const M=S.t?`Muddati: ${new Date(S.t).toLocaleDateString("ru-RU")} gacha`:"";
-  xona(`<h1>💎 CEFR kursi</h1><p class="s">Raxmatov Ulug'bek. ${M}</p>`+D.b.map((b,i)=>{if(b.M)return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}</span></span></span></button>`;if(b.K){const V=b.K.flatMap(k=>k.L.flatMap(l=>l.V));return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${V.filter(v=>N["y"+v[0]]).length} / ${V.length} bajarildi</span></span></span></button>`}const n=b.T.filter((_,j)=>N[b.id+(j+1)]).length;return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${n} / ${b.T.length} bajarildi</span></span></span></button>`}).join(""));
+  xona(`<h1>💎 CEFR kursi</h1><p class="s">Raxmatov Ulug'bek. ${M}</p>`+D.b.map((b,i)=>{if(b.M)return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}</span></span></span></button>`;if(b.K){const V=b.K.flatMap(k=>k.L.flatMap(l=>l.V));return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${V.filter(v=>N["y"+v[0]]).length} / ${V.length} bajarildi</span></span></span></button>`}const n=b.T.filter((t,j)=>korin(t)&&N[b.id+(j+1)]).length;return`<button class="c" data-b="${i}"><span class="row"><i>${b.e}</i><span><span class="nm">${esc(b.n)}</span><span class="s">${esc(b.i)}<br>${n} / ${b.T.filter(korin).length} bajarildi</span></span></span></button>`}).join(""));
   $$("[data-b]").forEach(x=>x.onclick=()=>bolim(+x.dataset.b))}
-function bolim(i){const b=D.b[i];if(b.K)return ytUy(b);if(b.M)return mockUy(b);xona(`<h1>${b.e} ${esc(b.n)}</h1><p class="s">${esc(b.i)}</p>`+(b.H?qismlar(b)+(b.T.length?"<h2>Aralash mashqlar</h2>":""):"")+b.T.map((t,j)=>{const z=N[b.id+(j+1)];return`<button class="c" data-t="${j}"><span class="row"><i>${z?"✅":j+1}</i><span><span class="nm" lang="en">${esc(t.n)}</span><span class="s">${esc(t.d)}${z&&z[1]?`<br>Eng yaxshi natija: ${z[0]} / ${z[1]}`:""}</span></span></span></button>`}).join("")+`<p class="s">Yangi topshiriqlar shu yerga qo'shilib boradi.</p>`,uy);
+function bolim(i){const b=D.b[i];if(b.K)return ytUy(b);if(b.M)return mockUy(b);xona(`<h1>${b.e} ${esc(b.n)}</h1><p class="s">${esc(b.i)}</p>`+(b.H?qismlar(b)+(b.T.length?"<h2>Aralash mashqlar</h2>":""):"")+b.T.map((t,j)=>{if(!korin(t))return"";const z=N[b.id+(j+1)],q=kutar(t);return`<button class="c" data-t="${j}"><span class="row"><i>${q?"🔒":z?"✅":j+1}</i><span><span class="nm" lang="en">${esc(t.n)}</span><span class="s">${esc(t.d)}${q?`<br>${sana(t.och)} da ochiladi. Hozir faqat sizga ko'rinadi`:""}${z&&z[1]?`<br>Eng yaxshi natija: ${z[0]} / ${z[1]}`:""}</span></span></span></button>`}).join("")+`<p class="s">Yangi topshiriqlar shu yerga qo'shilib boradi.</p>`,uy);
   if(b.H)$("#h1").onclick=()=>yuz(b);if(b.R)$("#h2").onclick=()=>ras(b);
-  $$("[data-t]").forEach(x=>x.onclick=()=>({s:gapir,d:dikt}[b.id]||mashq)(b,+x.dataset.t,()=>bolim(i)))}
+  $$("[data-t]").forEach(x=>x.onclick=()=>({s:gapir,d:dikt}[b.id]||mashq)(b,+x.dataset.t,()=>bolim(i)));joyda=i}
 
 /* Natija: eng yaxshisi saqlanadi, har urinish ustozga boradi */
 function natija(k,ok,n){const z=N[k];if(!z||ok>=z[0])N[k]=[ok,n];yoz();
@@ -302,13 +307,13 @@ function mock(b,j,z){const t=b.M[j][z],k=mkod(j,z),sk="mk_"+k,P=t.P,orqa=()=>moc
 
 /* ---------- Diktant ---------- */
 function dikt(b,j,orqa){const t=b.T[j],k=b.id+(j+1);let i=0,ok=0,jami=0;
-  const savol=()=>{const[v,s]=t.dk[i];xona(`<p class="s">${i+1} / ${t.dk.length}</p><div class="g"><i style="width:${i/t.dk.length*100}%"></i></div><h1>Eshiting va yozing</h1><button class="btn" id="e">🔊 Tinglash</button><input id="v" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" aria-label="Eshitgan gapingiz" placeholder="Gapni yozing"><button class="btn alt" id="tk">Tekshirish</button><div id="o" role="status"></div>`,orqa);
-    OV.ol(v+"|"+s);$("#e").onclick=()=>OV.chal([v+"|"+s]);const tk=()=>{const x=$("#v").value.trim();if(!x)return;$("#v").disabled=true;$("#tk").remove();const W=s.split(" "),A=W.map(norm),B=norm(x).split(" "),n=A.length,m=B.length,E=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  const savol=()=>{const[v,s]=t.dk[i];xona(`<p class="s">${i+1} / ${t.dk.length}</p><div class="g"><i style="width:${i/t.dk.length*100}%"></i></div><h1>Eshiting va yozing</h1><div class="ch"><button id="e" style="background:var(--main);color:var(--on)">🔊 Tinglash</button><button id="e2">🐢 Sekin</button></div><input id="v" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" aria-label="Eshitgan gapingiz" placeholder="Gapni yozing"><button class="btn alt" id="tk">Tekshirish</button><div id="o" role="status"></div>`,orqa);
+    OV.ol(v+"|"+s);$("#e").onclick=()=>OV.chal([v+"|"+s]);$("#e2").onclick=()=>OV.chal([v+"|"+s],0,0,.75);const tk=()=>{const x=$("#v").value.trim();if(!x)return;$("#v").disabled=true;$("#tk").remove();const W=s.split(" "),A=W.map(norm),B=norm(x).split(" "),n=A.length,m=B.length,E=[...Array(n+1)].map(()=>Array(m+1).fill(0));
       for(let a=n-1;a>=0;a--)for(let c=m-1;c>=0;c--)E[a][c]=A[a]===B[c]?1+E[a+1][c+1]:Math.max(E[a+1][c],E[a][c+1]);
       const R=[];let g=0;for(let a=0,c=0;a<n||c<m;)if(a<n&&c<m&&A[a]===B[c]){R.push(`<span class="dg">${esc(W[a])}</span>`);g++;a++;c++}else if(c<m&&(a>=n||E[a][c+1]>=E[a+1][c])){R.push(`<span class="dx">${esc(B[c])}</span>`);c++}else{R.push(`<span class="dm">${esc(W[a])}</span>`);a++}
       ok+=g;jami+=n;$("#o").innerHTML=`<div class="c"><p class="f" style="margin:0 0 8px">${g===n&&m===n?"✅ Xatosiz!":`${n} so'zdan ${g} tasi to'g'ri`}</p><p lang="en" style="font-size:20px">${R.join(" ")}</p>${g===n&&m===n?"":`<p class="s" style="margin-top:8px">Yashil: to'g'ri. Chizilgan: ortiqcha yoki xato. Sariq: tushib qolgan so'z.</p>`}</div><button class="btn" id="n">${i<t.dk.length-1?"Keyingi gap →":"Natijani ko'rish"}</button>`;
       $("#n").onclick=()=>{i++;i<t.dk.length?savol():tam()};$("#n").focus({preventScroll:true})};
-    $("#tk").onclick=tk;$("#v").onkeydown=e=>{if(e.key==="Enter")tk()}};
+    $("#tk").onclick=tk;$("#v").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();tk()}}};
   const tam=()=>{natija(k,ok,jami);xona(`<div class="c"><p class="ntj">${ok/jami>=.9?"🏆":ok/jami>=.6?"👍":"💪"} ${ok} / ${jami}</p><p style="text-align:center">so'z to'g'ri yozildi</p><button class="btn" id="n">Qayta yozish</button></div><h2>Hamma gaplar</h2><div id="mt"></div>`,orqa);pleyer(t.dk,1,$("#mt"));$("#n").onclick=()=>dikt(b,j,orqa)};
   savol()}
 bosh();
