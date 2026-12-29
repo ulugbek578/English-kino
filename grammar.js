@@ -617,10 +617,25 @@ const st=document.createElement("style");st.textContent=`#nb{white-space:nowrap;
 const qk=(i,t)=>`<button class="q-k" data-qo="${i}">📖 ${t||"Qoidani ko'rish"}</button>`;
 document.addEventListener("click",e=>{const x=e.target.closest("[data-qo]");if(x)QOIDA.och(+x.dataset.qo,LES[x.dataset.qo].t)});
 const top=(p,t)=>`${back}<div class="g-bar"><i style="width:${p}%"></i></div><p class="meta">${t}</p>${step!==null&&QOIDA.bormi(cur)&&ST[step][0]!=="fast"?qk(cur):""}`;
-const old=learn;learn=()=>{cur=step=null;
+/* ---------- PAPKALAR ----------
+   Yangi papka qo'shish: PAPKA ga bitta qator. dan, gacha - darslarning LES dagi o'rni (0 dan). Darslarning tartib raqami va ballari o'zgarmaydi.
+   Darsdan orqaga: papka ichiga. Papkadan orqaga: papkalar ro'yxatiga */
+const PAPKA=[{e:"🌱",t:"Elementary",d:"Ingliz tili 0 dan boshlab",dan:0,gacha:1e3}];
+const GP=window.GP={royxat:false,toliq:0};let joy=0;
+const ichi=p=>LES.map((_,i)=>i).filter(i=>i>=p.dan&&i<=p.gacha);
+const dars=i=>{const l=LES[i],s=ST.reduce((a,_,j)=>a+(G[i+"."+j]||0),0),k=!ochiq(i);
+    return`<button class="card ${tugadi(i)?"done":""} ${k?"g-l":""}" data-gl="${i}"><span class="row"><span style="font-size:38px">${k?"🔒":l.e}</span><span><span class="meta">${i+1}-dars</span><span class="name" style="font-size:20px">${l.t}</span><span class="meta">${k?`${i}-dars tugagach ochiladi`:l.rev?(D.best>=0?`⭐ ${D.best} / ${REV.length}`:D.ans.length?`${D.ans.length} / ${REV.length} savol ishlandi`:l.d):s?`⭐ ${s} / 18`:l.d}</span></span></span></button>`};
+const papka=p=>{const I=ichi(p),n=I.filter(tugadi).length,nx=I.find(i=>!tugadi(i));
+  return`<button class="card g-p ${n===I.length?"done":""}" data-gp="${PAPKA.indexOf(p)}"><span class="row"><span style="font-size:46px">${p.e}</span><span style="flex:1;min-width:0"><span class="name" lang="en" style="font-size:24px">${p.t}</span><span class="meta">${p.d}. ${I.length} ta dars</span></span><span aria-hidden="true" style="font-size:26px;color:var(--soft)">›</span></span><span class="g-bar" style="display:block;margin:14px 0 6px"><i style="width:${n/I.length*100}%"></i></span><span class="meta">${n===I.length?"🏆 Hammasi tugadi!":`${n} / ${I.length} dars tugadi. Navbatda: ${nx+1}-dars`}</span></button>`};
+const royxat=p=>{GP.royxat=true;show(`${back}<h1 lang="en">${p.e} ${p.t}</h1><p class="sub">${p.d}. ${ichi(p).length} ta dars</p>`+ichi(p).map(dars).join(""),true)};
+document.addEventListener("click",e=>{const x=e.target.closest("[data-gp],[data-gl]");if(!x)return;
+  if(x.dataset.gp){cur=step=null;royxat(PAPKA[+x.dataset.gp])}else if(ochiq(+x.dataset.gl)||ustoz()){if(GP.royxat)joy=scrollY;GP.royxat=false}},true);
+const old=learn;learn=()=>{const c=cur;cur=step=null;GP.royxat=false;
   if(mode!=="lessons"){const m=mode;if(m==="tests")mode="lessons";old();mode=m;$(".chips").outerHTML=chips();return}
-  show(`<h1>Grammar topshiriq</h1>${chips()}`+LES.map((l,i)=>{const s=ST.reduce((a,_,j)=>a+(G[i+"."+j]||0),0),k=!ochiq(i);
-    return`<button class="card ${tugadi(i)?"done":""} ${k?"g-l":""}" data-gl="${i}"><span class="row"><span style="font-size:38px">${k?"🔒":l.e}</span><span><span class="meta">${i+1}-dars</span><span class="name" style="font-size:20px">${l.t}</span><span class="meta">${k?`${i}-dars tugagach ochiladi`:l.rev?(D.best>=0?`⭐ ${D.best} / ${REV.length}`:D.ans.length?`${D.ans.length} / ${REV.length} savol ishlandi`:l.d):s?`⭐ ${s} / 18`:l.d}</span></span></span></button>`}).join(""),false)};
+  if(GP.toliq){show(LES.map((_,i)=>dars(i)).join(""),false);return} // bugun.js darslar ro'yxatini shu yerdan oladi
+  const p=c===null?null:PAPKA.find(p=>c>=p.dan&&c<=p.gacha);
+  if(p){royxat(p);setTimeout(()=>{if(GP.royxat)scrollTo(0,joy)});return}
+  show(`<h1>Grammar topshiriq</h1>${chips()}`+PAPKA.map(papka).join(""),false)};
 /* ---------- 5-dars: 50 savollik takrorlash ---------- */
 const togri=d=>REV.filter((q,i)=>(!d||q.d===d)&&D.ans[i]===q.a).length,saqla=()=>save("ek_rev5",D);
 function rev(){step=null;const l=LES[cur],n=D.ans.length;if(n>=REV.length)return revEnd();

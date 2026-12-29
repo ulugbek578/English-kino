@@ -18,7 +18,7 @@ const kunOk=(id,d)=>{const p=KURS[id],X=load(p.x,{});
   const n=matn(p,d),o=p.u?((X.u||{})[n]||{}).d:(X.done||{})[n];
   return!!o&&(id==="savollar"&&d===p.kun?["r","q"]:p.q).every(k=>o[k])};
 /* Grammatika darslari ro'yxatini grammar.js ning o'zidan olamiz: yangi dars qo'shilsa, bu yerni o'zgartirish shart emas */
-function darslar(){const s=show,m=mode;let h="";try{show=x=>{h=x};mode="lessons";learn()}catch(e){}finally{show=s;mode=m}
+function darslar(){const s=show,m=mode;let h="";const p=window.GP||{};try{show=x=>{h=x};mode="lessons";p.toliq=1;learn()}catch(e){}finally{show=s;mode=m;p.toliq=0}
   const t=document.createElement("template");t.innerHTML=h;
   return[...t.content.querySelectorAll("[data-gl]")].map(x=>({i:+x.dataset.gl,ok:x.classList.contains("done"),yop:x.classList.contains("g-l"),t:(x.querySelector(".name")||{}).textContent||""}))}
 const bajar=t=>{
@@ -249,7 +249,7 @@ window.bugun=()=>{
   lugat()+`<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`,false)};
 dBg();
 /* Bugundan ochilgan dars tugagach yoki orqaga bosilganda yana Bugunga qaytamiz */
-let qayt=0;const oh=home;home=()=>{oh();if(qayt&&!inner&&tab!=="bugun"){qayt=0;tab="bugun";oh()}};
+let qayt=0;const oh=home;home=()=>{oh();if(qayt&&(!inner||window.GP&&GP.royxat)&&tab!=="bugun"){qayt=0;tab="bugun";oh()}};
 const ket=u=>{try{sessionStorage.setItem("ek_qayt","bugun")}catch(e){}location.href=u};
 document.addEventListener("click",e=>{const x=e.target.closest("button");if(x&&x.dataset.tab)qayt=0},true);
 document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;if("voc" in x.dataset)return ket("vocabulary.html");
