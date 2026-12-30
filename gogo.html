@@ -1,5 +1,24 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><title>Gogo Loves English</title>
+<html lang="uz"><head><meta charset="utf-8"><script>/* AKKAUNT: bitta telefonda bir nechta Telegram akkaunt bo'lsa, har birining natijasi alohida saqlanadi. Boshqa hamma koddan OLDIN turadi */
+(()=>{try{const L=localStorage,Z=sessionStorage,P=Storage.prototype,G=P.getItem,Q=P.setItem,R=P.removeItem,U="ek_uid",E="ek_eski",
+qol=k=>k===U||k===E||k==="katta"||k.startsWith("ak:"),
+ol=()=>{const o={};for(let i=0;i<L.length;i++){const k=L.key(i);if(!qol(k))o[k]=G.call(L,k)}return o},
+qoy=o=>{for(const k in o)try{Q.call(L,k,o[k])}catch(e){}},
+joy=(nom,yangi)=>{const o=ol();for(const k in o)R.call(L,k);if(Object.keys(o).length)try{Q.call(L,nom,JSON.stringify(o))}catch(e){qoy(o);return 0}qoy(yangi||{});return 1},
+kim=()=>{const f=s=>{try{return String(JSON.parse(new URLSearchParams(s).get("user")).id||"")}catch(e){return""}};let a=f(new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"");if(!a)a=Z.getItem("ek_u")||"";if(!a)try{a=f(JSON.parse(Z.getItem("__telegram__initParams")).tgWebAppData)}catch(e){}if(a)Z.setItem("ek_u",a);return a},
+u=kim();if(!u)return;
+const ot=()=>{const b=G.call(L,U);if(b===u)return 0;if(!b){Q.call(L,U,u);if(Object.keys(ol()).length)Q.call(L,"ek_tek","1");return 0}
+let y={};try{y=JSON.parse(G.call(L,"ak:"+u))||{}}catch(e){}if(!joy("ak:"+b,y))return 0;R.call(L,"ak:"+u);Q.call(L,U,u);return 1};ot();
+/* Boshqa akkaunt ochilgan bo'lsa, eski oyna uning xotirasiga yozolmaydi */
+P.setItem=function(k,v){if(this===L&&G.call(L,U)!==u)return;Q.call(this,k,v)};
+const qara=()=>{if(!document.hidden&&G.call(L,U)!==u){if(ot())location.reload()}};document.addEventListener("visibilitychange",qara);addEventListener("pageshow",qara);addEventListener("focus",qara);
+/* Yangilanishdan oldingi umumiy natija kimniki: server javobi (m) bilan solishtiramiz. 1 qaytsa, sahifa qayta ochiladi */
+const oz=(m,e)=>{const r=s=>String(s||"").replace(/\D/g,"").slice(-9),n=x=>(x.ism+" "+x.fam).toLowerCase();return!!m&&(!e||!e.ism||r(m.tel)&&r(m.tel)===r(e.tel)||n(m)===n(e))},J=(o,k)=>{try{return JSON.parse(o[k])}catch(e){return null}};
+window.AKK={tek:()=>!!G.call(L,"ek_tek"),hal:m=>{
+if(G.call(L,"ek_tek")){if(oz(m,J(ol(),"ek_me"))){R.call(L,"ek_tek");return 0}R.call(L,"ek_tek");if(joy(E)){location.reload();return 1}return 0}
+let e=null;try{e=JSON.parse(G.call(L,E))}catch(x){}if(e&&m&&J(e,"ek_me")&&oz(m,J(e,"ek_me"))&&!Object.keys(J(ol(),"ek_done")||{}).length&&!Object.keys(J(ol(),"ek_less")||{}).length){R.call(L,E);const o=ol();for(const k in o)R.call(L,k);qoy(e);location.reload();return 1}return 0}}
+}catch(e){}})();</script>
+<title>Gogo Loves English</title>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -142,7 +161,8 @@ function home(){clearInterval(clock);cur=null;$('#les').hidden=true;$('#home').h
   document.querySelectorAll('.e').forEach(b=>{const l=b.getAttribute('aria-disabled');b.onclick=()=>l?say(`Qulflangan! Avval ${P.done+1}-qismning hamma vazifasini bajaring.`):open(+b.dataset.n);if(l){b.querySelector('.n').style.cssText='background:var(--line);color:var(--mut)';b.querySelector('b').style.color='var(--mut)'}});scrollTo(0,0)}
 $('#cont').onclick=()=>open(P.done);
 function open(k){if(k>P.done||k>=D.length)return home();cur=k;$('#home').hidden=true;$('#les').hidden=false;$('#lt').textContent=`${D[k].n}. ${D[k].title}`;run(k<P.done?0:P.step)}
-$('#bk').onclick=home;const ilova=()=>location.href='index.html';$('#ilova').onclick=ilova;
+$('#bk').onclick=home;/* 1-sinf papkasidan (abc.html) ochilgan bo'lsa, orqaga o'sha yerga qaytadi */
+const BIRS=location.search.includes('1sinf'),ilova=()=>location.href=BIRS?'abc.html#gogo':'index.html';$('#ilova').onclick=ilova;if(BIRS){$('#ilova').textContent='← 1-sinf';addEventListener('load',()=>{const q=location.hash.match(/^#e(\d+)$/);if(q)open(q[1]-1)})}
 if(tg?.initData&&tg.isVersionAtLeast?.('6.1')){tg.setHeaderColor('#0d1420');tg.setBackgroundColor('#0d1420');tg.BackButton.onClick(()=>cur===null?ilova():home());tg.BackButton.show()}
 function run(s){clearInterval(clock);const rev=cur<P.done;$('#st').innerHTML=NM.map((x,i)=>`<span class="${i===s?'on':rev||i<s?'ok':''}">${i+1}. ${x}</span>`).join('');[video,pairs,spell,test][s](D[cur]);scrollTo(0,0)}
 function next(s){if(cur===P.done&&P.step===s){P.step=s+1;P.at=0;save()}run(s+1)}

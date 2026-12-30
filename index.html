@@ -4,7 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Future Leaders</title><script>FL_API="https://script.google.com/macros/s/AKfycbyH6vTeaCe_7PlMkEYWib0ujByLJ_CuChZuXGkYLmH8UGZeszSav5LHon4V7PNKfK2i/exec"</script><script src="songs.js" defer></script><script src="katta.js?v=1" defer></script><script src="tabs.js?v=5" defer></script><script src="grammar2.js?v=1" defer></script><script src="grammar.js?v=4" defer></script><script src="rating.js?v=9" defer></script><script src="sodda.js?v=5" defer></script>
+<script>/* AKKAUNT: bitta telefonda bir nechta Telegram akkaunt bo'lsa, har birining natijasi alohida saqlanadi. Boshqa hamma koddan OLDIN turadi */
+(()=>{try{const L=localStorage,Z=sessionStorage,P=Storage.prototype,G=P.getItem,Q=P.setItem,R=P.removeItem,U="ek_uid",E="ek_eski",
+qol=k=>k===U||k===E||k==="katta"||k.startsWith("ak:"),
+ol=()=>{const o={};for(let i=0;i<L.length;i++){const k=L.key(i);if(!qol(k))o[k]=G.call(L,k)}return o},
+qoy=o=>{for(const k in o)try{Q.call(L,k,o[k])}catch(e){}},
+joy=(nom,yangi)=>{const o=ol();for(const k in o)R.call(L,k);if(Object.keys(o).length)try{Q.call(L,nom,JSON.stringify(o))}catch(e){qoy(o);return 0}qoy(yangi||{});return 1},
+kim=()=>{const f=s=>{try{return String(JSON.parse(new URLSearchParams(s).get("user")).id||"")}catch(e){return""}};let a=f(new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"");if(!a)a=Z.getItem("ek_u")||"";if(!a)try{a=f(JSON.parse(Z.getItem("__telegram__initParams")).tgWebAppData)}catch(e){}if(a)Z.setItem("ek_u",a);return a},
+u=kim();if(!u)return;
+const ot=()=>{const b=G.call(L,U);if(b===u)return 0;if(!b){Q.call(L,U,u);if(Object.keys(ol()).length)Q.call(L,"ek_tek","1");return 0}
+let y={};try{y=JSON.parse(G.call(L,"ak:"+u))||{}}catch(e){}if(!joy("ak:"+b,y))return 0;R.call(L,"ak:"+u);Q.call(L,U,u);return 1};ot();
+/* Boshqa akkaunt ochilgan bo'lsa, eski oyna uning xotirasiga yozolmaydi */
+P.setItem=function(k,v){if(this===L&&G.call(L,U)!==u)return;Q.call(this,k,v)};
+const qara=()=>{if(!document.hidden&&G.call(L,U)!==u){if(ot())location.reload()}};document.addEventListener("visibilitychange",qara);addEventListener("pageshow",qara);addEventListener("focus",qara);
+/* Yangilanishdan oldingi umumiy natija kimniki: server javobi (m) bilan solishtiramiz. 1 qaytsa, sahifa qayta ochiladi */
+const oz=(m,e)=>{const r=s=>String(s||"").replace(/\D/g,"").slice(-9),n=x=>(x.ism+" "+x.fam).toLowerCase();return!!m&&(!e||!e.ism||r(m.tel)&&r(m.tel)===r(e.tel)||n(m)===n(e))},J=(o,k)=>{try{return JSON.parse(o[k])}catch(e){return null}};
+window.AKK={tek:()=>!!G.call(L,"ek_tek"),hal:m=>{
+if(G.call(L,"ek_tek")){if(oz(m,J(ol(),"ek_me"))){R.call(L,"ek_tek");return 0}R.call(L,"ek_tek");if(joy(E)){location.reload();return 1}return 0}
+let e=null;try{e=JSON.parse(G.call(L,E))}catch(x){}if(e&&m&&J(e,"ek_me")&&oz(m,J(e,"ek_me"))&&!Object.keys(J(ol(),"ek_done")||{}).length&&!Object.keys(J(ol(),"ek_less")||{}).length){R.call(L,E);const o=ol();for(const k in o)R.call(L,k);qoy(e);location.reload();return 1}return 0}}
+}catch(e){}})();</script>
+<title>Future Leaders</title><script>FL_API="https://script.google.com/macros/s/AKfycbyH6vTeaCe_7PlMkEYWib0ujByLJ_CuChZuXGkYLmH8UGZeszSav5LHon4V7PNKfK2i/exec"</script><script src="songs.js" defer></script><script src="katta.js?v=1" defer></script><script src="tabs.js?v=5" defer></script><script src="grammar2.js?v=1" defer></script><script src="grammar.js?v=4" defer></script><script src="rating.js?v=10" defer></script><script src="sodda.js?v=6" defer></script>
 <script src="https://telegram.org/js/telegram-web-app.js" async onload="initTelegram()"></script>
 <style>
 :root{color-scheme:dark;--bg:#0d1420;--card:#182233;--up:#223047;--ink:#f3f6fb;--soft:#a8b6ca;--line:#2b3a52;--main:#ffb938;--on:#241700;--ok:#7ce0a3;--okbg:#143a29;--no:#ffa197;--nobg:#4a2022}

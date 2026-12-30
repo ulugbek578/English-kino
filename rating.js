@@ -40,7 +40,7 @@ let JAM=null,jv=0;async function jamlar(){if(!v2)return{};if(JAM&&Date.now()-jv<
 const ust=document.createElement("style");ust.textContent=`.u-k{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#3b2a5e,#1d3a5c);border-radius:18px;padding:13px 16px;margin:10px 0 14px}.u-k>i{font-style:normal;font-size:38px;line-height:1}.u-k>div{flex:1;min-width:0}.u-k b{font-size:19px}.u-k span{color:#cfd9ea;font-size:15px}.u-k small{color:#cfd9ea;font-size:14px}.u-p{height:9px;border-radius:9px;background:#0005;overflow:hidden;margin:7px 0 5px}.u-p em{display:block;height:100%;background:var(--main);border-radius:9px}.rt .u-n{color:var(--main);font-weight:700}
 .u-t{position:fixed;inset:0;z-index:20;background:#060b14d9;display:grid;place-items:center;padding:20px}.u-t>div{position:relative;overflow:hidden;background:linear-gradient(160deg,#4a3376,#1d3a5c);border:2px solid var(--main);border-radius:26px;padding:30px 24px;text-align:center;max-width:380px;width:100%}.u-t i{font-style:normal;font-size:84px;line-height:1.1;display:block}.u-t small{color:var(--main);font-weight:800;font-size:18px}.u-t h2{font-size:32px;margin:4px 0 0;line-height:1.15}.u-t p{margin:6px 0 0;color:#dbe4f2}.u-t .btn{margin-top:20px}.u-t>div>:not(s){position:relative}.u-t s{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:0}
 @media(prefers-reduced-motion:no-preference){.u-t i{animation:ui .8s cubic-bezier(.3,1.6,.5,1)}.u-t s{animation:us 2.6s linear infinite}}@keyframes ui{0%{transform:scale(.2) rotate(-25deg)}}@keyframes us{0%{opacity:1}to{transform:translateY(520px) rotate(420deg);opacity:.2}}`;document.head.append(ust);
-async function sync(){if(!me||!init()||busy)return;
+async function sync(){if(!me||!init()||busy||window.AKK&&AKK.tek())return;
   const all=items(),it={},n=load("ek_act",0);for(const k in all)if((sent[k]||0)<all[k]||(k[0]==="r"&&(sent[k]||0)!==all[k]))it[k]=all[k];
   if(!n&&!Object.keys(it).length)return;busy=1;
   try{const r=await call({act:"add",it,n});if(r.me){Object.assign(sent,it);save("ek_sent",sent);save("ek_act",Math.max(0,load("ek_act",0)-n));put(r.me);if(r.got)toast("+"+r.got+" ball ⭐")}
@@ -54,7 +54,7 @@ function kanal(){ka=1;own=1;show(`<div class="wl"><h1>📢 Avval kanalga qo'shil
 async function tekshir(ayt){const x=$("#kx"),b=$("#kt");if(!x||b.disabled)return;b.disabled=true;if(ayt)x.textContent="Tekshirilmoqda…";let r=null;try{r=await call({act:"me"})}catch(e){}b.disabled=false;
   if(!r||r.err==="band"){if(ayt)x.textContent="Tekshirib bo'lmadi. Birozdan keyin qayta bosing.";return}
   if(r.err==="kanal"){if(ayt)x.textContent="Siz hali a'zo emassiz. Avval kanalga qo'shiling.";return}
-  ka=0;if(r.me){put(r.me);home();sync()}else{if(r.err==="reg")me=null;home()}}
+  ka=0;if(window.AKK&&(r.me||r.err==="reg")&&AKK.hal(r.me))return;if(r.me){put(r.me);home();sync()}else{if(r.err==="reg")me=null;home()}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ka)tekshir(0)});
 function toast(t){const p=$("#tt");if(p)p.remove();const e=document.createElement("div");e.id="tt";e.textContent=t;e.setAttribute("role","status");e.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--main);color:var(--on);font-weight:800;font-size:18px;padding:10px 22px;border-radius:18px;max-width:92vw;width:max-content;z-index:9";document.body.append(e);setTimeout(()=>e.remove(),2200)}
 /* Mashq tugaganini sezish: natija saqlanganda +1 (video tugmasi hisoblanmaydi) */
@@ -72,7 +72,7 @@ function form(first){first=first===true;const m=me||{};own=first?1:2;
   show(`${first?`<div class="wl"><h1>Assalomu alaykum! 👋</h1><p>Future Leaders botiga xush kelibsiz! Siz bu botda ingliz tilini grammatika, kino, qo'shiq va podkastlar orqali o'rganasiz.</p><p class="ic" aria-hidden="true">📚🎬🎵🎧🏆</p></div><h2>Keling, tanishamiz</h2>`:back+"<h1>Ma'lumotlarim</h1>"}<p class="sub">${first?"Boshlash uchun o'zingizni tanishtiring.":"Xato yozgan bo'lsangiz, to'g'rilang."}</p><form class="rf"><label>Ismingiz<input name="ism" maxlength="20" required autocomplete="given-name" value="${esc(m.ism||"")}"></label><label>Familiyangiz<input name="fam" maxlength="24" required autocomplete="family-name" value="${esc(m.fam||"")}"></label>${cls(m.sinf)}<label>Telefon raqamingiz (yoki ota-onangizniki)<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="90 123 45 67" required autocomplete="tel" value="${esc(tel(m.tel))}"></label><p class="meta" style="margin-bottom:12px">Telefon va to'liq familiyangizni faqat ustoz ko'radi. Reytingda "Aziza K." shaklida chiqadi.</p><button class="btn">${first?"🚀 Boshlash":"Saqlash"}</button><p id="fe" role="status"></p></form>`,!first);own=0;
   $(".rf").onsubmit=async e=>{e.preventDefault();const f=e.target,o=$("#fe"),b=f.querySelector(".btn");b.disabled=true;o.textContent="Saqlanmoqda…";
     try{const r=await call({act:"reg",ism:f.ism.value,fam:f.fam.value,sinf:sinf(f),tel:f.tel.value});
-      if(r.err==="kanal")return kanal();if(r.me){put(r.me);if(first){sync();home()}else board();return}o.textContent=err(r);if(first&&!["ism","tel"].includes(r.err))skip(o)}
+      if(r.err==="kanal")return kanal();if(r.me){if(first&&window.AKK&&AKK.tek()&&AKK.hal(null))return;put(r.me);if(first){sync();home()}else board();return}o.textContent=err(r);if(first&&!["ism","tel"].includes(r.err))skip(o)}
     catch(x){o.textContent="Ulanib bo'lmadi. Internetni tekshiring.";if(first)skip(o)}b.disabled=false}}
 /* Telegramda kirgan har kim avval ro'yxatdan o'tadi */
 const need=()=>init()&&!me&&!free;let free=0,own=0;
@@ -140,6 +140,8 @@ ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
 let tr=0;(async function go(){if(!init()){if(tr++<20)setTimeout(go,300);return}
   if(need())form(true);let r=null;try{r=await call({act:"me"})}catch(e){}
+  /* Telefondagi natija shu akkauntnikimi? Yangi akkaunt noldan boshlaydi */
+  if(window.AKK&&r&&(r.me||r.err==="reg")&&AKK.hal(r.me))return;
   if(r&&r.err==="kanal")return kanal();
   if(r&&r.me){put(r.me);if(document.body.classList.contains("gate"))home();sync()}
   else if(r&&r.err==="reg"){me=null;sent={};save("ek_sent",sent);localStorage.removeItem("ek_me");pill();if(need()&&!document.body.classList.contains("gate"))form(true)}})();
