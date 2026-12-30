@@ -310,7 +310,7 @@ const dBg=()=>{const w=window.bugun;window.bugun=()=>{w();dMount();dBogRasm()}};
 window.bugun=()=>{
   let P=load("ek_bugun",null);olov(P);const d=daraja();
   if(!P||P.k!==sana()||P.d!==d||!P.L.length||birS()&&!P.L.some(t=>t.y==="abc")&&!abcOk(30)){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
-  const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};const YL=!!(window.YOL&&YOL.on());dYangila(YL?((load("yol-1",{})||{}).kun||{}).k===sana():n);
+  const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};const YL=!!(window.YOL&&YOL.on());dYangila(YL?YOL.ish():n);
   show(`<div class="b-t"><h1>${me.ism?YL?"🌳 Bog'im":`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+(window.UNVON?UNVON.karta():"")+daraxt()+(YL?takKarta():
   (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, «O'rganish» bo'limidan tanlang.":"«O'rganish» bo'limidan istaganingizni takrorlang."}</p></div>`
     :`<p class="sub" style="margin-bottom:4px">Bugungi ${N} ta vazifa. Bajarildi: ${n} / ${N}</p><div class="b-p"><i style="width:${n/N*100}%"></i></div>`)+
