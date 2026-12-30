@@ -26,6 +26,26 @@ function ishYangi_(r, K) {
 function ishHisob_(st, it) {
   var o = {}; Object.keys(it).slice(0, 300).forEach(function (k) { var b = points_(k, it[k]); if (b > points_(k, st[k])) o[k] = b; }); return o;
 }
+/* AVTOMATIK TASDIQLASH: yangi o'quvchi o'zi qabul qilinadi, ustozga faqat xabar boradi. Begona bo'lsa, xabardagi tugma bilan chiqariladi.
+   Qo'lda tasdiqlashga qaytish uchun: true qiling */
+TASDIQ_KERAK = false;
+var q5Handle_ = handle_;
+handle_ = function (id, q) {
+  var yangi = false;
+  if (q && q.act === 'reg' && !TASDIQ_KERAK) try { yangi = !find_(sheet_(), id); } catch (e) {}
+  var o = q5Handle_(id, q);
+  if (yangi && o && o.me) try {
+    var s = sheet_(), n = find_(s, id), U = ustozlar_(s), r = n ? s.getRange(n, 1, 1, USTUN).getValues()[0] : null;
+    if (r && U.indexOf(id) < 0) U.forEach(function (u) { tg_('sendMessage', { chat_id: u, text: '🆕 Yangi o\'quvchi qo\'shildi\n\n👤 ' + r[1] + ' ' + r[2] + '\n🏫 Sinf: ' + r[3] + '\n📞 +' + String(r[19]).replace(/-/g, ' ') + '\n\n✅ Avtomatik qabul qilindi. Begona bo\'lsa, tugmani bosing.', reply_markup: { inline_keyboard: [[{ text: '❌ Chiqarib yuborish', callback_data: 'yoq:' + id }]] } }); });
+  } catch (e) { Logger.log('Yangi: ' + e); }
+  return o;
+};
+/* Kutib turganlarning hammasini qabul qiladi, rad etilganlarga tegmaydi */
+function kutganlar_() {
+  var s = sheet_(), k = 0; ustun_(s);
+  all_(s).forEach(function (r) { if (holat_(r) !== 'kutmoqda') return; var n = find_(s, Number(r[0])); if (n) { s.getRange(n, USTUN, 1, 1).setValues([['']]); k++; } });
+  return k;
+}
 /* 11-15-grammatika darslarining yulduzlariga ham ball (Himoya faqat 10 ta darsni bilar edi) */
 var q5Points_ = points_;
 points_ = function (k, v) {
@@ -141,8 +161,9 @@ function qahramonElon() {
 /* BIR MARTA ISHGA TUSHIRILADI */
 function qahramonniYoqish() {
   if (!/qah5/.test(String(qahramon_)) || !/ishRoyxat_/.test(String(top_)) || !/q5Add_/.test(String(add_))) throw new Error('Bu fayl ro\'yxatning ENG PASTIDA turishi kerak. Uni pastga suring va qayta ishga tushiring.');
-  var K = keys_(new Date()), lock = LockService.getScriptLock(), son = 0; lock.waitLock(20000);
+  var K = keys_(new Date()), lock = LockService.getScriptLock(), son = 0, qabul = 0; lock.waitLock(20000);
   try {
+    if (!TASDIQ_KERAK) qabul = kutganlar_();
     var v = ishV_(), bor = {}, n = v.getLastRow(); if (n > 1) v.getRange(2, 1, n - 1, 1).getValues().forEach(function (x) { bor[x[0]] = 1; });
     var Y = all_(sheet_()).filter(function (r) { return Number(r[0]) && !adm_(r) && !bor[r[0]]; }).map(function (r) { return ishYangi_(r, K); });
     if (Y.length) {
@@ -156,6 +177,7 @@ function qahramonniYoqish() {
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   var L = top_(0, 'd', K).list.slice(0, 5), t = '🏅 Qahramon kodi yoqildi!\n\n✅ Kunlik chegara o\'zgarmadi\n✅ Ball teng bo\'lsa, ko\'proq ishlagan yuqori turadi\n✅ Kun, hafta va oy qahramoni bitta kishi' + (HAFTADA_BIR ? '\n✅ Bir o\'quvchi haftasiga bir marta kun qahramoni bo\'ladi' : '') +
+    (TASDIQ_KERAK ? '' : '\n✅ Yangi o\'quvchilar avtomatik qabul qilinadi' + (qabul ? '. Kutib turgan ' + qabul + ' ta o\'quvchi qabul qilindi' : '')) +
     (L.length ? '\n\nBugungi reyting:\n' + L.map(function (x) { return x[0] + '. ' + x[1] + ' (' + x[2] + '): ' + x[3] + ' ball'; }).join('\n') : '') + '\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.';
   ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: t }); });
   Logger.log('TAYYOR. ' + son + ' ta o\'quvchi. Endi: Новая версия.');
