@@ -7,7 +7,8 @@ const BOLAK=[5,0,10,0,15,0,20,0],SOVGA=[[5,45],[0,35],[50,17],[100,3]],NARX=[0,5
 const RANG=["#2fa8ff","#ff7ac0","#2fd08a","#ffd23f","#ff8a3c","#7fe0ff","#ff4f64","#b58bff"],QUTI=[["#fff3c9","#ff3d57"],["#ff4f64","#fff"],["#2fbf7f","#ffe27a"],["#5a6cff","#ffd23f"]];
 const kun=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const H=()=>load("ek_baraban",{}),adm=()=>!!(load("ek_me",{})||{}).adm;
-const ishladi=()=>load("ek_daraxt",{}).e===kun()||!!(window.YOL&&YOL.ish&&YOL.ish());
+/* Ustozga vazifa sharti yo'q, qolgan hammasi o'quvchilarnikidek */
+const ishladi=()=>adm()||load("ek_daraxt",{}).e===kun()||!!(window.YOL&&YOL.ish&&YOL.ish());
 const soni=()=>{const h=H();return h.k===kun()?h.b||0:0},narx=()=>NARX[soni()],pul=()=>load("ek_daraxt",{}).t||0,tayyor=()=>soni()===0&&ishladi();
 const tas=n=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n}catch(e){return Math.random()*n}};
 const ochSovga=()=>{let x=tas(SOVGA.reduce((a,s)=>a+s[1],0));for(const[t,w]of SOVGA){if(x<w)return t;x-=w}return SOVGA[0][0]};
@@ -34,7 +35,6 @@ const kam=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,kut=ms=>new 
 let burch=0,ish=0;
 const holat=o=>{const b=o.querySelector(".br-b"),m=o.querySelector("#br-m"),n=narx();b.disabled=false;
   if(tayyor()){b.textContent="🎡 AYLANTIRISH";m.textContent="Omadingni sinab ko'r!"}
-  else if(adm()){b.textContent="🔧 Sinab ko'rish (tangasiz)";m.textContent="Ustoz sinovi"}
   else if(soni()===0){b.textContent="📚 Vazifaga o'tish";m.textContent="Bitta vazifa bajar, baraban ochiladi."}
   else if(n==null){b.disabled=true;b.textContent="Ertaga kelasiz! 👋";m.textContent="Bugungi 3 ta aylantirish tugadi."}
   else if(pul()<n){b.disabled=true;b.textContent=`Yana aylantirish: ${n} 🪙`;m.textContent=`Yana ${n-pul()} tanga kerak. Yoki ertaga bepul!`}
@@ -47,19 +47,19 @@ function och(){if(document.getElementById("br"))return;const o=document.createEl
   <button class="br-b"></button><details class="br-i"><summary>Qanday ishlaydi?</summary><p>Har kuni bitta vazifa bajar va bir marta bepul aylantir. 2-aylantirish 50, 3-aylantirish 100 tanga. Keyin ertagacha kutasan.</p><p>Sovg'a ichida 5, 50 yoki 100 tanga bo'ladi, ba'zisi esa bo'sh chiqadi. 100 tanga juda kam tushadi. Pullik aylantirishda ko'pincha sarflaganingdan kam chiqadi.</p><p>Tangaga Bog'im do'konidan bezak olasan.</p></details></div>`;
   document.body.append(o);holat(o);o.querySelector("[data-x]").focus({preventScroll:true});
   o.onclick=e=>{const b=e.target.closest("button");if(!b)return;if("x" in b.dataset){if(!ish)yop();return}if("ha" in b.dataset){b.closest("#br-n").remove();ayla(o);return}if("ok" in b.dataset){o.querySelector("#br-n").remove();holat(o);return}
-    if(b.classList.contains("br-b")){if(!tayyor()&&!adm()&&soni()>0){sora(o);return}if(!tayyor()&&!adm()){yop();const y=document.querySelector('nav [data-tab="yol"]');if(y)y.click();return}ayla(o)}}}
+    if(b.classList.contains("br-b")){if(!tayyor()&&soni()>0){sora(o);return}if(!tayyor()){yop();const y=document.querySelector('nav [data-tab="yol"]');if(y)y.click();return}ayla(o)}}}
 function yop(){const o=document.getElementById("br");if(!o)return;o.remove();if(!inner&&(tab==="bugun"||tab==="yol")){const y=scrollY;home();scrollTo(0,y)}}
-async function ayla(o){if(ish)return;const qiymat=narx(),sinov=!tayyor()&&adm();if(!sinov&&(qiymat==null||soni()===0&&!tayyor()||pul()<qiymat)){holat(o);return}ish=1;const b=o.querySelector(".br-b"),d=o.querySelector("#br-a"),s=o.querySelector("#br-o");b.disabled=true;b.textContent="Aylanyapti…";o.querySelector("[data-x]").style.visibility="hidden";
+async function ayla(o){if(ish)return;const qiymat=narx();if(qiymat==null||soni()===0&&!tayyor()||pul()<qiymat){holat(o);return}ish=1;const b=o.querySelector(".br-b"),d=o.querySelector("#br-a"),s=o.querySelector("#br-o");b.disabled=true;b.textContent="Aylanyapti…";o.querySelector("[data-x]").style.visibility="hidden";
   /* Natija aylanishdan oldin aniqlanadi va yoziladi: yo'lda ilova yopilsa ham yutuq yo'qolmaydi */
-  const i=Math.floor(tas(N)),sov=!BOLAK[i],yut=sov?ochSovga():BOLAK[i],eski=pul()-(sinov?0:qiymat);
-  if(!sinov){const h=H(),k=kun();save("ek_baraban",{k,b:soni()+1,n:(h.n||0)+1,j:(h.j||0)+yut});if(yut!==qiymat&&window.BOG)BOG.qosh(yut-qiymat);o.querySelector("#br-s").textContent=eski}
+  const i=Math.floor(tas(N)),sov=!BOLAK[i],yut=sov?ochSovga():BOLAK[i],eski=pul()-qiymat;
+  {const h=H(),k=kun();save("ek_baraban",{k,b:soni()+1,n:(h.n||0)+1,j:(h.j||0)+yut});if(yut!==qiymat&&window.BOG)BOG.qosh(yut-qiymat);o.querySelector("#br-s").textContent=eski}
   const a=burch,z=a+360*(kam()?0:6)+((360-i*B-a%360)%360+360)%360+(tas(1)-.5)*B*.7,ms=kam()?300:5200,t0=performance.now();let ox=0;
   await new Promise(r=>{const f=t=>{const p=Math.min(1,(t-t0)/ms),q=a+(z-a)*(1-Math.pow(1-p,3.4)),c=Math.floor((q+B/2)/B);d.style.transform=`rotate(${q}deg)`;if(c!==ox){ox=c;bip(900,.03,.05);tit();if(!kam())s.animate([{transform:"rotate(-16deg)"},{transform:"none"}],{duration:110})}p<1&&o.isConnected?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
-  burch=z%360;if(!o.isConnected){ish=0;return}await kut(350);await natija(o,sov?BOLAK.slice(0,i).filter(x=>!x).length:-1,yut,sinov);
-  if(yut&&!sinov){const e=o.querySelector("#br-s"),y=load("ek_daraxt",{}).t||0;for(let k=1;k<=12;k++){e.textContent=Math.round(eski+(y-eski)*k/12);await kut(kam()?0:45)}}
+  burch=z%360;if(!o.isConnected){ish=0;return}await kut(350);await natija(o,sov?BOLAK.slice(0,i).filter(x=>!x).length:-1,yut);
+  if(yut){const e=o.querySelector("#br-s"),y=load("ek_daraxt",{}).t||0;for(let k=1;k<=12;k++){e.textContent=Math.round(eski+(y-eski)*k/12);await kut(kam()?0:45)}}
   o.querySelector("[data-x]").style.visibility="";ish=0}
-async function natija(o,q,yut,sinov){const n=document.createElement("div");n.id="br-n";n.setAttribute("role","status");const tan=`<g class="br-yut"><circle cy="-52" r="34" fill="#ffd45e" stroke="#c98a12" stroke-width="6"/><text y="-41" text-anchor="middle" font-size="${yut>99?27:32}" font-weight="900" fill="#7a4e00">${yut}</text></g>`;
-  const yoz=()=>`<h2>${yut?`+${yut} tanga! ${yut>=50?"🎉":""}`:"Bu safar bo'sh ekan"}</h2><p>${sinov?"Ustoz sinovi: tanga qo'shilmadi.":yut===100?"Eng katta yutuq seniki!":yut?"Tanga Bog'ingga qo'shildi.":"Hechqisi yo'q, keyingi safar omad kulib boqadi!"}</p><button class="br-b" data-ok style="margin-bottom:4px">${yut?"Zo'r!":"Mayli"}</button>`;
+async function natija(o,q,yut){const n=document.createElement("div");n.id="br-n";n.setAttribute("role","status");const tan=`<g class="br-yut"><circle cy="-52" r="34" fill="#ffd45e" stroke="#c98a12" stroke-width="6"/><text y="-41" text-anchor="middle" font-size="${yut>99?27:32}" font-weight="900" fill="#7a4e00">${yut}</text></g>`;
+  const yoz=()=>`<h2>${yut?`+${yut} tanga! ${yut>=50?"🎉":""}`:"Bu safar bo'sh ekan"}</h2><p>${yut===100?"Eng katta yutuq seniki!":yut?"Tanga Bog'ingga qo'shildi.":"Hechqisi yo'q, keyingi safar omad kulib boqadi!"}</p><button class="br-b" data-ok style="margin-bottom:4px">${yut?"Zo'r!":"Mayli"}</button>`;
   if(q<0){n.innerHTML=`<div><svg viewBox="-95 -120 190 150">${tan.replace('cy="-52"','cy="-45" ').replace('y="-41"','y="-34"')}</svg>${yoz()}</div>`;o.append(n)}
   else{n.innerHTML=`<div><svg viewBox="-62 -72 124 102"><g id="br-x"><g class="br-qim" style="transform-origin:0 22px">${quti(...QUTI[q%4],1)}</g></g></svg><div id="br-y"><h2>Sovg'a!</h2><p>Ichida nima bor ekan?</p></div></div>`;o.append(n);bip(300,.12,.08);await kut(kam()?200:1250);
     n.querySelector("#br-x").classList.add("br-och");bip(700,.15,.08,"sine");if(yut)n.querySelector("#br-x").insertAdjacentHTML("beforeend",`<g transform="translate(0 12) scale(.8)">${tan}</g>`);await kut(kam()?0:450);n.querySelector("#br-y").innerHTML=yoz()}
