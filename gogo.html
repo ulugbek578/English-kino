@@ -160,7 +160,8 @@ function home(){clearInterval(clock);cur=null;$('#les').hidden=true;$('#home').h
     return `<button class="e ${k===P.done?'now':''}" data-n="${k}" ${l?'aria-disabled="true"':''}><span class="n">${l?LOCK:k===P.done?PLAY:e.n}</span><span><b>${l?`${e.n}-qism`:esc(e.n+'. '+e.title)}</b><small>${l?'Yopiq':esc(e.uz)}</small></span><span class="sc">${k<P.done?(P.sc[e.n]??0)+' / 5':k===P.done?P.step+' / 4 vazifa':''}</span></button>`}).join('')).join('');
   document.querySelectorAll('.e').forEach(b=>{const l=b.getAttribute('aria-disabled');b.onclick=()=>l?say(`Qulflangan! Avval ${P.done+1}-qismning hamma vazifasini bajaring.`):open(+b.dataset.n);if(l){b.querySelector('.n').style.cssText='background:var(--line);color:var(--mut)';b.querySelector('b').style.color='var(--mut)'}});scrollTo(0,0)}
 $('#cont').onclick=()=>open(P.done);
-function open(k){if(k>P.done||k>=D.length)return home();cur=k;$('#home').hidden=true;$('#les').hidden=false;$('#lt').textContent=`${D[k].n}. ${D[k].title}`;run(k<P.done?0:P.step)}
+let ADM=false;try{ADM=!!JSON.parse(localStorage.getItem('ek_me')||'{}').adm}catch(e){}/* ustoz istalgan qismni ochib ko'ra oladi, natijasi yozilmaydi */
+function open(k){if(k>P.done&&!ADM||k>=D.length)return home();cur=k;$('#home').hidden=true;$('#les').hidden=false;$('#lt').textContent=`${D[k].n}. ${D[k].title}`;run(k<P.done?0:P.step)}
 const YOLB=location.search.includes('yol');$('#bk').onclick=()=>YOLB?ilova():home();/* 1-sinf papkasidan (abc.html) ochilgan bo'lsa, orqaga o'sha yerga qaytadi */
 const BIRS=location.search.includes('1sinf'),ilova=()=>location.href=BIRS&&!location.search.includes('yol')?'abc.html#gogo':'index.html';$('#ilova').onclick=ilova;if(BIRS){$('#ilova').textContent=YOLB?'← Xarita':'← 1-sinf';addEventListener('load',()=>{const q=location.hash.match(/^#e(\d+)$/);if(q)open(q[1]-1)})}
 if(tg?.initData&&tg.isVersionAtLeast?.('6.1')){tg.setHeaderColor('#0d1420');tg.setBackgroundColor('#0d1420');tg.BackButton.onClick(()=>cur===null||YOLB?ilova():home());tg.BackButton.show()}
@@ -168,7 +169,7 @@ function run(s){clearInterval(clock);const rev=cur<P.done;$('#st').innerHTML=NM.
 function next(s){if(cur===P.done&&P.step===s){P.step=s+1;P.at=0;save()}run(s+1)}
 let yt=null,playing=0;
 function api(){return window.YT&&YT.Player?Promise.resolve():window.ytp||(window.ytp=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const x=document.createElement('script');x.src='https://www.youtube.com/iframe_api';x.onerror=()=>{window.ytp=null;no()};document.head.append(x)}))}
-function video(e){const id=LINKS[e.n],u='https://www.youtube.com/watch?v='+id,rev=cur<P.done;let left=rev?0:Math.max(0,VIDEO_WAIT-(P.at||0)),out=0;playing=0;
+function video(e){const id=LINKS[e.n],u='https://www.youtube.com/watch?v='+id,rev=cur<P.done||ADM&&cur>P.done;let left=rev?0:Math.max(0,VIDEO_WAIT-(P.at||0)),out=0;playing=0;
   $('#t').innerHTML=`<h2>Multfilmni ko‘ring</h2><p class="tip">${esc(e.about)}</p><div class="yt"><iframe id="yt" src="https://www.youtube.com/embed/${id}?playsinline=1&rel=0&enablejsapi=1" title="${esc(e.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div><button class="lk" id="v">Video ochilmasa, YouTube’da ko‘ring</button><div class="wd">${e.words.map(w=>`<p><b>${esc(w.en)}</b><span>${esc(w.uz)}</span></p>`).join('')}</div><p class="tip">Bu so‘zlarni eslab qoling. Keyingi vazifalarda kerak bo‘ladi.</p><button class="go" id="ok" disabled></button>`;
   const b=$('#ok'),fr=$('#yt');
   // Vaqt faqat video o‘ynab turganda sanaladi. YouTube ilovasida ko‘rsa, bosilgan paytdan sanaladi.
