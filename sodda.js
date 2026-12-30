@@ -44,10 +44,12 @@ const hisob={learn(){const L=[...oqi("learn").querySelectorAll("[data-gl]")];ret
 /* English Books: library.html dagi kitoblar (Jane Eyre 10 bob, Jasur 1 bob) */
 const kitob=()=>{const J=(load("library-1",{}).jane||{}).done||{},Y=(load("jasur-1",{}).jasur||{}).done||{},n=[...Object.values(J),...Object.values(Y)].filter(x=>x&&["o","s","t","v","g"].every(k=>x[k])).length;
   return`<button class="s-w s-k" data-kitob style="--r:#f0a6b4"><span class="row"><i>📕</i><span><b lang="en">English Books</b><br><small>${n?`${n} ta bob o'qildi`:"Inglizcha kitoblar, rasmli va ovozli: Jane Eyre, Jasur Hogwartsda"}</small></span></span></button>`};
-document.addEventListener("click",e=>{if(e.target.closest("[data-kitob]"))location.href="library.html"});
+document.addEventListener("click",e=>{if(e.target.closest("[data-kitob]"))location.href="library.html";if(e.target.closest("[data-abc]"))location.href="abc.html"});
+/* ABC sayohati (abc.html): faqat 1-sinf o'quvchisi va ustozga ko'rinadi */
+const abc=()=>{const m=load("ek_me",{})||{};if(!/^1(-|$)/.test(String(m.sinf||""))&&!m.adm)return"";const D=load("abc-1",{}).d||{},n=Object.keys(D).filter(k=>Object.keys(D[k]).length>=(+k===30?8:+k%7===0&&+k<28?7:9)).length;return`<button class="s-w s-k" data-abc style="--r:#ffd166;background:linear-gradient(120deg,#e2622c,#c93a68)"><span class="row"><i>🦉</i><span><b>1-sinf uchun</b><br><small>${n?`ABC sayohati: ${n} / 30 kun tugadi`:"ABC sayohati: 30 kunda alifbo, so'zlar, hikoya va o'yinlar"}</small></span></span></button>`};
 const B=[["learn","📚","Grammatika","Qoida, mashq, o'yin","#ffb938"],["read","📖","O'qish","Matn va maqolalar","#8fd19e"],["serial","🎬","Video","Multfilm, serial, kino","#ff9f7a"],["songs","🎵","Qo'shiqlar","Tinglang va tarjima qiling","#f0a6b4"],["podkast","🎧","Tinglash","Podkast, hikoya, TED","#a5abff"],["voc","📒","Lug'at","Har kuni 10 ta so'z","#7cc8ff"]];
 function okean(){
-  show(`<h1>O'rganish</h1><p class="sub">Bittasini tanlang.</p><div class="s-g">`+kitob()+B.map(([t,i,n,z,r])=>{let q=null;try{q=hisob[t]&&hisob[t]()}catch(e){}
+  show(`<h1>O'rganish</h1><p class="sub">Bittasini tanlang.</p><div class="s-g">`+abc()+kitob()+B.map(([t,i,n,z,r])=>{let q=null;try{q=hisob[t]&&hisob[t]()}catch(e){}
     return`<button ${t==="voc"?"data-voc":`data-tab="${t}"`} style="--r:${r}"><i>${i}</i><b>${n}</b><small>${q&&q[0]?`${q[0]} / ${q[1]} ${q[2]} tugadi`:z}</small>${q&&q[1]?`<u><em style="width:${q[0]?Math.max(4,q[0]/q[1]*100):0}%"></em></u>`:""}</button>`}).join("")+
     `<button class="s-w" data-tab="cefr" style="--r:#7ce0e0"><span class="row"><i>💎</i><span><b>CEFR kursi</b><br><small>Alohida kurs, ustoz ochib beradi</small></span></span></button></div>`,false)}
 const oh=home;home=()=>tab==="okean"?okean():oh();

@@ -21,12 +21,16 @@ const kunOk=(id,d)=>{const p=KURS[id],X=load(p.x,{});
 function darslar(){const s=show,m=mode;let h="";const p=window.GP||{};try{show=x=>{h=x};mode="lessons";p.toliq=1;learn()}catch(e){}finally{show=s;mode=m;p.toliq=0}
   const t=document.createElement("template");t.innerHTML=h;
   return[...t.content.querySelectorAll("[data-gl]")].map(x=>({i:+x.dataset.gl,ok:x.classList.contains("done"),yop:x.classList.contains("g-l"),t:(x.querySelector(".name")||{}).textContent||""}))}
+/* ABC sayohati (abc.html): 1-sinf o'quvchisining kunlik darsi */
+const birS=()=>/^1(-|$)/.test(String((load("ek_me",{})||{}).sinf||"")),abcOk=d=>Object.keys((load("abc-1",{}).d||{})[d]||{}).length>=(d===30?8:d%7===0&&d<28?7:9);
 const bajar=t=>{
+  if(t.y==="abc")return abcOk(t.d);
   if(t.y==="g"){if(t.rev){const D=load("ek_rev5",{ans:[],best:-1});return D.best>=0||D.ans.length>=t.rev}const G=load("ek_less",{});return t.k.every(k=>G[k])}
   if(t.y==="o")return kunOk(t.id,t.d);
   if(t.y==="m")return(load(MULT[t.id][1],{}).done||0)>=t.d;
   return!!load("ek_done",{})["v"+t.id]};
-function reja(d){const L=[],D=DAR[d],g=darslar().find(x=>!x.ok&&!x.yop);
+function reja(d){if(birS()){let n=1;while(n<=30&&abcOk(n))n++;if(n<=30){const m=MULT.gogo,k=load(m[1],{}).done||0,A=[{y:"abc",d:n,b:"🦉",n:"ABC sayohati",s:`${n}-kun: harf, so'zlar, hikoya va o'yinlar`}];if(k<m[2])A.push({y:"m",id:"gogo",d:k+1,b:m[3],n:m[4],s:`Video: ${k+1}-qism`});return A}}
+  const L=[],D=DAR[d],g=darslar().find(x=>!x.ok&&!x.yop);
   if(g){const G=load("ek_less",{}),k=[0,1,2,3,4,5].map(j=>g.i+"."+j).filter(x=>!G[x]).slice(0,g.i<4?2:1);
     if(/^Takrorlash/.test(g.t)){const a=load("ek_rev5",{ans:[]}).ans.length;L.push({y:"g",i:g.i,rev:a+10,b:"📚",n:`${g.i+1}-dars: ${g.t}`,s:"Grammatika: 10 ta savolga javob bering"})}
     else L.push({y:"g",i:g.i,k,b:"📚",n:`${g.i+1}-dars: ${g.t}`,s:`Grammatika: navbatdagi ${k.length} ta mashq`})}
@@ -59,7 +63,7 @@ const ishlar=()=>{const O=x=>Object.values(x||{}),bor=x=>O(x).filter(Boolean).le
   for(const k of["gogo39","mult50","peppa1"])n+=bor(L(k).sc&&Object.fromEntries(Object.keys(L(k).sc).map(x=>[x,1])));
   for(const k of["speed-reading-24","reading-articles-book1","reading-marafon-2"])for(const x of O(L(k).u))n+=bor(x&&x.d);
   for(const k of["erc-uz-1","big-questions-1"])for(const x of O(L(k).done))n+=bor(x);
-  for(const x of O(L("voc-1").d))n+=bor(x);
+  for(const x of O(L("voc-1").d))n+=bor(x);for(const x of O(L("abc-1").d))n+=bor(x);
   for(const b of[...O(L("library-1")),...O(L("jasur-1"))])for(const x of O(b&&b.done))n+=bor(x);
   n+=Object.keys(L("cefr_n")).filter(k=>!/^d_/.test(k)).length;
   n+=O(L("english-stories").v).filter(x=>x&&x.ok).length;
@@ -305,7 +309,7 @@ const dst=document.createElement("style");dst.textContent=`.d-sv{display:flex;fl
 const dBg=()=>{const w=window.bugun;window.bugun=()=>{w();dMount();dBogRasm()}};
 window.bugun=()=>{
   let P=load("ek_bugun",null);olov(P);const d=daraja();
-  if(!P||P.k!==sana()||P.d!==d||!P.L.length){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
+  if(!P||P.k!==sana()||P.d!==d||!P.L.length||birS()&&!P.L.some(t=>t.y==="abc")&&!abcOk(30)){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
   const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};dYangila(n);
   show(`<div class="b-t"><h1>${me.ism?`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+(window.UNVON?UNVON.karta():"")+daraxt()+
   (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, «O'rganish» bo'limidan tanlang.":"«O'rganish» bo'limidan istaganingizni takrorlang."}</p></div>`
@@ -342,6 +346,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   if(x.dataset.dar){save("ek_daraja",x.dataset.dar);home();return}
   if(!x.dataset.bv)return;const t=load("ek_bugun",{L:[]}).L[+x.dataset.bv];if(!t)return;
   if(t.y==="o"){const p=KURS[t.id];if(p.rev&&t.d%5===0){mark("rev"+t.d);ket("speed2.html#arcade")}else ket(p.f+matn(p,t.d))}
+  else if(t.y==="abc")ket("abc.html#k"+t.d);
   else if(t.y==="m")ket(MULT[t.id][0]);
   else if(t.y==="v"){tab=t.tab;qayt=1;const i=MEDIA[tab].items.findIndex(m=>m.id===t.id);i<0?home():open_(i)}
   else{tab="learn";mode="lessons";qayt=1;const b=document.createElement("button");b.dataset.gl=t.i;b.hidden=true;document.body.append(b);b.click();b.remove()}});
