@@ -226,7 +226,7 @@ document.addEventListener("click",e=>{const v=e.target.closest("[data-dv]");
   if(a==="ol"){const j=+x.dataset.j,z=DOKON[j];DT.j=DT.j||[];if(DT.j.includes(j))dGap=`${z[0]} bog'ingizda turibdi. Inglizchasi: ${z[1]}`;else if(DT.t<z[2])dGap=`${z[0]} uchun yana ${z[2]-DT.t} tanga kerak.`;else{DT.t-=z[2];DT.j.push(j);dA.yangiB=j;dGap=`${z[0]} endi sizniki! Inglizchasi: ${z[1]} 🎉`;dYoz()}}
   if(a==="bog"&&s.meva){if(!DT.tr)dTer();DT.b++;(DT.bm=DT.bm||[]).push(DT.m||0);dA.g=null;Object.assign(DT,{m:null,tr:0,r:1+Math.random()*9973|0,g:0,k:"",f:"",w:0,wk:"",q:""});dGap="Daraxt bog'ingizga o'tdi. Endi yangi urug' tanlang 🌱";dYoz()}
   if(a==="meva"){DT.m=+x.dataset.m;dGap=`${MEVA[DT.m][0]} urug'i ekildi! Inglizchasi: ${MEVA[DT.m][1]} 🌱`;dYoz()}
-  if(a==="suv"){if(s.suv)dGap="Bugun sug'orilgan. Ertaga yana suv kerak bo'ladi.";else if(DT.e!==b)dGap="Suv yo'q. Avval pastdagi vazifalardan bittasini bajaring 👇";
+  if(a==="suv"){if(s.suv)dGap="Bugun sug'orilgan. Ertaga yana suv kerak bo'ladi.";else if(DT.e!==b)dGap="Suv hali yig'ilmadi. Avval tepadagi bugungi vazifalardan bittasini oxirigacha bajaring 👆";
     else{dSug(b);dA.suv=1;dGap=DT.q?"Sug'orildi, lekin o'tlar suvni ichib qo'ydi. Daraxt o'sishi uchun o'tlarni yuling 🌿":"Daraxtingiz 1 qadam o'sdi! 🌳";dYoz()}}
   if(a==="ogit"){if(DT.f===b)dGap="Bugun o'g'it berilgan. Ertaga yana berasiz.";else if(!s.suv)dGap="Avval sug'oring, keyin o'g'it bering 💧";
     else if(DT.w>=OT_YOMON)dGap="Avval o'tlarni yuling, bo'lmasa o'g'itni o'tlar yeb qo'yadi 🌿";
@@ -243,7 +243,7 @@ window.bugun=()=>{
   if(!P||P.k!==sana()||P.d!==d||!P.L.length){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
   const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};dYangila(n);
   show(`<div class="b-t"><h1>${me.ism?`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+(window.UNVON?UNVON.karta():"")+daraxt()+
-  (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, pastdagi bo'limlardan tanlang.":"Pastdagi bo'limlardan istaganingizni takrorlang."}</p></div>`
+  (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, «O'rganish» bo'limidan tanlang.":"«O'rganish» bo'limidan istaganingizni takrorlang."}</p></div>`
     :`<p class="sub" style="margin-bottom:4px">Bugungi ${N} ta vazifa. Bajarildi: ${n} / ${N}</p><div class="b-p"><i style="width:${n/N*100}%"></i></div>`)+
   P.L.map((t,i)=>`<button class="b-c ${ok[i]?"done":i===nx?"nav":""}" data-bv="${i}"><span class="row"><span class="e">${ok[i]?"✓":t.b}</span><span><span class="name">${esc(t.n)}</span><span class="meta">${ok[i]?"Bajarildi":esc(t.s)}</span></span></span>${i===nx?`<span class="btn">▶ Boshlash</span>`:""}</button>`).join("")+
   lugat()+`<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`,false)};
