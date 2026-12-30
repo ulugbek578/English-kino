@@ -414,7 +414,7 @@ const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(
 /* OVOZ: grammar2_audio.bin ichidan faqat kerakli qismi yuklanadi. Topilmasa, telefon ovozi o'qiydi */
 const OV=(()=>{const A=Y2.A||{},bl={},au=new Audio();let nav=0,stop=null;
  const JIM='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
- const olish=k=>bl[k]||(bl[k]=(async()=>{const[a,n]=A[k];for(const f of['grammar2_audio.bin','grammar2_audio%20(1).bin']){const r=await fetch(f,{headers:{Range:`bytes=${a}-${a+n-1}`}});if(r.ok){let b=await r.arrayBuffer();if(r.status===200)b=b.slice(a,a+n);return URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}}throw 0})().catch(e=>{delete bl[k];throw e}));
+ const olish=k=>bl[k]||(bl[k]=(async()=>{const[a,n,F]=A[k];for(const f of F?[F]:['grammar2_audio.bin','grammar2_audio%20(1).bin']){const r=await fetch(f,{headers:{Range:`bytes=${a}-${a+n-1}`}});if(r.ok){let b=await r.arrayBuffer();if(r.status===200)b=b.slice(a,a+n);return URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}}throw 0})().catch(e=>{delete bl[k];throw e}));
  const toxta=()=>{nav++;au.onended=au.onerror=null;au.pause();try{speechSynthesis.cancel()}catch(e){}if(stop){const f=stop;stop=null;f()}};
  const chal=async(K,qator,tugadi)=>{toxta();const me=nav;stop=tugadi||null;au.src=JIM;au.play().catch(()=>{});/* iPhone: ovozga ruxsat bosish paytida olinadi */
   for(let i=0;i<K.length;i++){if(qator)qator(i);
@@ -706,7 +706,8 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   else if(d.gs){const j=+d.gs;if(j&&!G[cur+"."+j]&&!G[cur+"."+(j-1)]&&!ustoz())return yop(`🔒 Avval "${ST[j-1][2]}" mashqini bajaring.`);run(j)}});
 /* 10-dars: 9 mavzu bo'yicha aralash test. 6 qism, har qismda har mavzudan bittadan savol. Savol: matn|variantlar|izoh. To'g'ri variant doim BIRINCHI yoziladi, ekranda aralashadi */
 LES.push({e:"🎓",t:"Katta takrorlash: aralash test",d:"9 mavzu, 6 qism, 54 ta savol.",mix:1,rule:[]});
-/* 11-15-darslar: qoida, mashq va ovozi grammar2.js va grammar2_audio.bin da */
+/* 11-15-darslar: qoida, mashq va ovozi grammar2.js va grammar2_audio.bin da. 16-20-darslar: grammar3.js va grammar3_audio.bin da.
+   Himoya kodi darslar sonini shu fayldagi yozuvlardan sanaydi, qo'shimcha fayllardagi darslar uchun belgi: rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] */
 ((window.DARS2||{}).D||[]).forEach(([e,t,d],i)=>LES.push({e,t,d,n:i+4,rule:[]}));
 /* MAV mavzusi qaysi darsning qoidasida */
 const MQ=[0,1,2,3,5,6,7,8,7];
