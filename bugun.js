@@ -23,13 +23,16 @@ function darslar(){const s=show,m=mode;let h="";const p=window.GP||{};try{show=x
   return[...t.content.querySelectorAll("[data-gl]")].map(x=>({i:+x.dataset.gl,ok:x.classList.contains("done"),yop:x.classList.contains("g-l"),t:(x.querySelector(".name")||{}).textContent||""}))}
 /* ABC sayohati (abc.html): 1-sinf o'quvchisining kunlik darsi */
 const birS=()=>/^1(-|$)/.test(String((load("ek_me",{})||{}).sinf||"")),abcOk=d=>Object.keys((load("abc-1",{}).d||{})[d]||{}).length>=(d===30?8:d%7===0&&d<28?7:9);
+/* Ertak kitobchalar (ertak.html): EK dagi kun boshlanganda navbatdagi kitob vazifaga qo'shiladi. yol.js da ham shu ro'yxat bor */
+const EK=[3,5,9,11,13,15,17,19,23,25,27,29],ertB=t=>!!(load("ertak-1",{}).d||{})[t];
 const bajar=t=>{
+  if(t.y==="e")return ertB(t.d);
   if(t.y==="abc")return abcOk(t.d);
   if(t.y==="g"){if(t.rev){const D=load("ek_rev5",{ans:[],best:-1});return D.best>=0||D.ans.length>=t.rev}const G=load("ek_less",{});return t.k.every(k=>G[k])}
   if(t.y==="o")return kunOk(t.id,t.d);
   if(t.y==="m")return(load(MULT[t.id][1],{}).done||0)>=t.d;
   return!!load("ek_done",{})["v"+t.id]};
-function reja(d){if(birS()){let n=1;while(n<=30&&abcOk(n))n++;if(n<=30){const m=MULT.gogo,k=load(m[1],{}).done||0,A=[{y:"abc",d:n,b:"🦉",n:"ABC sayohati",s:`${n}-kun: harf, so'zlar, hikoya va o'yinlar`}];if(k<m[2])A.push({y:"m",id:"gogo",d:k+1,b:m[3],n:m[4],s:`Video: ${k+1}-qism`});return A}}
+function reja(d){if(birS()){let n=1;while(n<=30&&abcOk(n))n++;if(n<=30){const m=MULT.gogo,k=load(m[1],{}).done||0,A=[{y:"abc",d:n,b:"🦉",n:"ABC sayohati",s:`${n}-kun: harf, so'zlar, hikoya va o'yinlar`}];if(k<m[2])A.push({y:"m",id:"gogo",d:k+1,b:m[3],n:m[4],s:`Video: ${k+1}-qism`});let e=1;while(e<=EK.length&&ertB(e))e++;if(e<=EK.length&&n>=EK[e-1])A.push({y:"e",d:e,b:"📖",n:"Ertak kitobcha",s:`${e}-kitob: o'qing, tinglang va mashqini bajaring`});return A}}
   const L=[],D=DAR[d],g=darslar().find(x=>!x.ok&&!x.yop);
   if(g){const G=load("ek_less",{}),k=[0,1,2,3,4,5].map(j=>g.i+"."+j).filter(x=>!G[x]).slice(0,g.i<4?2:1);
     if(/^Takrorlash/.test(g.t)){const a=load("ek_rev5",{ans:[]}).ans.length;L.push({y:"g",i:g.i,rev:a+10,b:"📚",n:`${g.i+1}-dars: ${g.t}`,s:"Grammatika: 10 ta savolga javob bering"})}
@@ -63,7 +66,7 @@ const ishlar=()=>{const O=x=>Object.values(x||{}),bor=x=>O(x).filter(Boolean).le
   for(const k of["gogo39","mult50","peppa1"])n+=bor(L(k).sc&&Object.fromEntries(Object.keys(L(k).sc).map(x=>[x,1])));
   for(const k of["speed-reading-24","reading-articles-book1","reading-marafon-2"])for(const x of O(L(k).u))n+=bor(x&&x.d);
   for(const k of["erc-uz-1","big-questions-1"])for(const x of O(L(k).done))n+=bor(x);
-  for(const x of O(L("voc-1").d))n+=bor(x);for(const x of O(L("abc-1").d))n+=bor(x);
+  for(const x of O(L("voc-1").d))n+=bor(x);for(const x of O(L("abc-1").d))n+=bor(x);n+=bor(L("ertak-1").d);
   for(const b of[...O(L("library-1")),...O(L("jasur-1")),...O(L("drakula-1")),...O(L("piter-1")),...O(L("oz-1")),...O(L("alisa-1"))])for(const x of O(b&&b.done))n+=bor(x);
   n+=Object.keys(L("yol-1").d||{}).length;n+=Object.keys(L("cefr_n")).filter(k=>!/^d_/.test(k)).length;
   n+=O(L("english-stories").v).filter(x=>x&&x.ok).length;
@@ -350,6 +353,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   if(!x.dataset.bv)return;const t=load("ek_bugun",{L:[]}).L[+x.dataset.bv];if(!t)return;
   if(t.y==="o"){const p=KURS[t.id];if(p.rev&&t.d%5===0){mark("rev"+t.d);ket("speed2.html#arcade")}else ket(p.f+matn(p,t.d))}
   else if(t.y==="abc")ket("abc.html#k"+t.d);
+  else if(t.y==="e")ket("ertak.html#k"+t.d);
   else if(t.y==="m")ket(MULT[t.id][0]);
   else if(t.y==="v"){tab=t.tab;qayt=1;const i=MEDIA[tab].items.findIndex(m=>m.id===t.id);i<0?home():open_(i)}
   else{tab="learn";mode="lessons";qayt=1;const b=document.createElement("button");b.dataset.gl=t.i;b.hidden=true;document.body.append(b);b.click();b.remove()}});
