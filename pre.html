@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* AKKAUNT: bitta telefonda bir nechta Telegram akkaunt bo'lsa, har birining natijasi alohida saqlanadi. Boshqa hamma koddan OLDIN turadi */
+(()=>{try{const L=localStorage,Z=sessionStorage,P=Storage.prototype,G=P.getItem,Q=P.setItem,R=P.removeItem,U="ek_uid",E="ek_eski",
+qol=k=>k===U||k===E||k==="katta"||k.startsWith("ak:"),
+ol=()=>{const o={};for(let i=0;i<L.length;i++){const k=L.key(i);if(!qol(k))o[k]=G.call(L,k)}return o},
+qoy=o=>{for(const k in o)try{Q.call(L,k,o[k])}catch(e){}},
+joy=(nom,yangi)=>{const o=ol();for(const k in o)R.call(L,k);if(Object.keys(o).length)try{Q.call(L,nom,JSON.stringify(o))}catch(e){qoy(o);return 0}qoy(yangi||{});return 1},
+kim=()=>{const f=s=>{try{return String(JSON.parse(new URLSearchParams(s).get("user")).id||"")}catch(e){return""}};let a=f(new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"");if(!a)a=Z.getItem("ek_u")||"";if(!a)try{a=f(JSON.parse(Z.getItem("__telegram__initParams")).tgWebAppData)}catch(e){}if(a)Z.setItem("ek_u",a);return a},
+u=kim();if(!u)return;
+const ot=()=>{const b=G.call(L,U);if(b===u)return 0;if(!b){Q.call(L,U,u);if(Object.keys(ol()).length)Q.call(L,"ek_tek","1");return 0}
+let y={};try{y=JSON.parse(G.call(L,"ak:"+u))||{}}catch(e){}if(!joy("ak:"+b,y))return 0;R.call(L,"ak:"+u);Q.call(L,U,u);return 1};ot();
+/* Boshqa akkaunt ochilgan bo'lsa, eski oyna uning xotirasiga yozolmaydi */
+P.setItem=function(k,v){if(this===L&&G.call(L,U)!==u)return;Q.call(this,k,v)};
+const qara=()=>{if(!document.hidden&&G.call(L,U)!==u){if(ot())location.reload()}};document.addEventListener("visibilitychange",qara);addEventListener("pageshow",qara);addEventListener("focus",qara);
+/* Yangilanishdan oldingi umumiy natija kimniki: server javobi (m) bilan solishtiramiz. 1 qaytsa, sahifa qayta ochiladi */
+const oz=(m,e)=>{const r=s=>String(s||"").replace(/\D/g,"").slice(-9),n=x=>(x.ism+" "+x.fam).toLowerCase();return!!m&&(!e||!e.ism||r(m.tel)&&r(m.tel)===r(e.tel)||n(m)===n(e))},J=(o,k)=>{try{return JSON.parse(o[k])}catch(e){return null}};
+window.AKK={tek:()=>!!G.call(L,"ek_tek"),hal:m=>{
+if(G.call(L,"ek_tek")){if(oz(m,J(ol(),"ek_me"))){R.call(L,"ek_tek");return 0}R.call(L,"ek_tek");if(joy(E)){location.reload();return 1}return 0}
+let e=null;try{e=JSON.parse(G.call(L,E))}catch(x){}if(e&&m&&J(e,"ek_me")&&oz(m,J(e,"ek_me"))&&!Object.keys(J(ol(),"ek_done")||{}).length&&!Object.keys(J(ol(),"ek_less")||{}).length){R.call(L,E);const o=ol();for(const k in o)R.call(L,k);qoy(e);location.reload();return 1}return 0}}
+}catch(e){}})();</script>
+<title>Pre-Intermediate grammatika</title>
+<style>
+:root{--bg:#0f1a30;--card:#182642;--up:#213357;--line:#33486f;--tx:#f3f6fb;--soft:#a8b6ca;--main:#6bb8ff;--c:#ff9a5c;--ok:#7ce0a3;--okbg:#173d33;--no:#ff8f8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:auto;padding:18px 16px 60px}h1{font-size:28px;line-height:1.2;margin:8px 0}h2{font-size:22px;line-height:1.3;margin:0 0 8px}p{margin:8px 0}
+.soft{color:var(--soft);font-size:16px}.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line);background:var(--up);border-radius:14px;min-height:52px;padding:10px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.step{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:10px 0;background:var(--card)}.step b{display:block}.step i{font-style:normal;font-size:28px;width:36px;text-align:center}.step.l{opacity:.5}.step.d{border-color:var(--ok)}
+.main{display:block;width:100%;background:var(--main);border-color:var(--main);color:#0b1a30;font-weight:800;margin-top:14px}
+.back{background:none;border:0;padding:8px 0;color:var(--main);min-height:44px}
+.opts{display:grid;gap:10px;margin-top:14px}.opts button{text-align:left;font-weight:600}.ok{border-color:var(--ok)!important;color:var(--ok)}.no{border-color:var(--no)!important;color:var(--no)}
+.q{font-size:22px;font-weight:700;line-height:1.4;white-space:pre-line}.bar{height:10px;border-radius:9px;background:var(--up);overflow:hidden}.bar i{display:block;height:100%;background:var(--main)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:17px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.s{color:var(--main);font-weight:700}.k{color:var(--c);font-weight:700}.fb{border-radius:14px;padding:14px;margin-top:14px;background:var(--okbg)}.fb.x{background:var(--card);border:2px solid var(--no)}
+input{font:inherit;width:100%;min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--up);color:var(--tx);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;margin:12px 0}.chips.a{border-bottom:2px solid var(--line);padding-bottom:10px}.chips button{min-height:46px;padding:6px 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{display:grid;gap:10px;align-content:start}.pair button{font-size:16px;padding:8px;min-height:84px}.on{border-color:var(--main)}.pair .ok{opacity:.5}
+.au{min-height:44px;padding:4px 12px;margin-right:8px}.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok)}svg{width:100%;height:auto;display:block;margin:8px 0}
+.tag{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:9px;padding:2px 10px;font-size:15px;font-weight:700}</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head><body><main id="app"></main>
+<script src="pre-darslar.js?v=1"></script>
+<script>
+try{const w=Telegram.WebApp;w.ready();w.expand()}catch(e){}
+const $=s=>document.querySelector(s),app=$("#app"),KEY="pre-gram-1";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const L=PRE.L,A=PRE.A;let ALLS={};try{ALLS=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let cur=0,S={},EX=[],RULES=[],N=0;const oq=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},adm=()=>!!oq("ek_me").adm;
+const tugadi=i=>{const s=ALLS[i+1]||{};return[...Array(L[i].ex.length+1).keys()].every(k=>s[k]!=null)},ochiqD=i=>!i||tugadi(i-1)||adm();
+/* Ball: to'liq tugagan har bir dars 10 ball. Bosh sahifa ek_done dagi belgini serverga yuboradi */
+const ballBor=i=>!!oq("ek_done")["vpre-gram-"+String(i+1).padStart(2,"0")];
+function ball(){L.forEach((_,i)=>{if(tugadi(i)&&!ballBor(i)){const d=oq("ek_done");d["vpre-gram-"+String(i+1).padStart(2,"0")]=1;try{localStorage.setItem("ek_done",JSON.stringify(d))}catch(e){}}})}
+const save=()=>{ALLS[cur+1]=S;try{localStorage.setItem(KEY,JSON.stringify(ALLS))}catch(e){}ball()};
+const kir=i=>{cur=i;S=ALLS[i+1]||{};EX=L[i].ex;RULES=L[i].rules;N=EX.length+1;home()};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’‘`ʻʼ]/g,"'").replace(/\bcan't\b/g,"can not").replace(/n't\b/g," not").replace(/'ve\b/g," have").replace(/'re\b/g," are").replace(/\bi'm\b/g,"i am").replace(/'d\b/g," had").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+const tur=s=>{const n=norm(s);return[n,...[" has"," is"].map(x=>n.replace(/(^|\b(?:he|she|it|who|what|where|someone))'s\b/g,"$1"+x).trim())]},teng=(a,b)=>{const x=tur(a);return tur(b).some(z=>x.includes(z))};
+const tts="speechSynthesis"in window,clip=new Audio(),UR={};let nav=0;
+const tele=t=>{if(!tts)return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)};
+const jim=()=>{nav++;clip.pause();if(tts)speechSynthesis.cancel()};
+async function bol(t){const r=A[t];if(!r)throw 0;if(UR[t])return UR[t];const h=await fetch("pre_audio.bin?v=1",{headers:{Range:`bytes=${r[0]}-${r[0]+r[1]-1}`}});if(!h.ok)throw 0;let b=await h.arrayBuffer();if(h.status===200)b=b.slice(r[0],r[0]+r[1]);return UR[t]=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}))}
+async function say(t){jim();const n=nav;for(const p of t.split("\n")){try{const u=await bol(p);if(n!==nav)return;clip.src=u;await clip.play();await new Promise(r=>{clip.onended=clip.onpause=r});if(n!==nav)return}catch(e){if(n===nav)tele(p)}}}
+const au=t=>`<button class="au" data-au="${esc(t)}" aria-label="Tinglash">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-au]");if(b)say(b.dataset.au)});
+const done=i=>S[i]!=null,open_=i=>!i||done(i-1),show=h=>{jim();app.innerHTML=h;scrollTo(0,0)};
+const bk=()=>`<button class="back" id="bk">‹ Darsga qaytish</button>`,bkOn=()=>$("#bk").onclick=home;
+
+function royxat(){const n=L.filter((_,i)=>tugadi(i)).length;
+ show(`<button class="back" id="ch">‹ Grammatikaga qaytish</button><h1 lang="en">🌿 Pre-Intermediate</h1><p class="soft">Elementary'dan keyingi bosqich. ${L.length} ta dars, har birida qoida va 9 xil mashq.</p><div class="bar"><i style="width:${n/L.length*100}%"></i></div>`+L.map((l,i)=>{const s=ALLS[i+1]||{},k=l.ex.length+1,b=[...Array(k).keys()].filter(j=>s[j]!=null).length,o=ochiqD(i);return`<button class="step ${tugadi(i)?"d":""} ${o?"":"l"}" data-l="${i}" ${o?"":"disabled"}><i>${o?l.e:"🔒"}</i><span><span class="soft">${i+1}-dars</span><b>${l.t}</b><span class="soft">${o?(tugadi(i)?`<span class="tag">✓ 10 ball</span>`:b?`${b} / ${k} bosqich bajarildi`:l.d):`${i}-dars tugagach ochiladi`}</span></span></button>`}).join("")+`<p class="soft" style="margin-top:24px">Muallif: Ulug'bek Rahmatov</p>`);
+ $("#ch").onclick=()=>location.href="index.html?tab=learn";app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>kir(+b.dataset.l))}
+function home(){const n=[...Array(N).keys()].filter(done).length;
+ show(`<button class="back" id="rx">‹ Darslar ro'yxati</button><p class="soft">Pre-Intermediate · ${cur+1}-dars</p><h1>${L[cur].e} ${L[cur].t}</h1><p class="soft">${L[cur].d}</p><div class="bar"><i style="width:${n/N*100}%"></i></div>`+
+ [["📚","Qoida"],...EX.map(x=>[x.e,x.t])].map(([e,t],i)=>`<button class="step ${done(i)?"d":""} ${open_(i)?"":"l"}" data-i="${i}" ${open_(i)?"":"disabled"}><i>${open_(i)?e:"🔒"}</i><span><b>${t}</b><span class="soft">${i?(done(i)?`Eng yaxshi natija: ${S[i]} / ${EX[i-1].q.length}`:EX[i-1].q.length+" ta savol"):(done(0)?"O'qildi":RULES.length+" ta qisqa bo'lim")}</span></span></button>`).join("")+
+ `${tugadi(cur)&&cur<L.length-1?`<button class="main" id="kd">Keyingi dars: ${L[cur+1].t}</button>`:""}`);$("#rx").onclick=royxat;if($("#kd"))$("#kd").onclick=()=>kir(cur+1);
+ app.querySelectorAll(".step").forEach(b=>b.onclick=()=>+b.dataset.i?run(+b.dataset.i):rule(0))}
+
+function rule(i){SV="";const r=RULES[i];
+ show(`${bk()}<div class="bar"><i style="width:${(i+1)/RULES.length*100}%"></i></div><div class="card"><p class="soft">${i+1} / ${RULES.length}</p><h2>${r.t}</h2>${r.h}${(r.ex||[]).map(x=>`<p>${au(x[0])}<b lang="en">${x[0]}</b><br><span class="soft">${x[1]}</span></p>`).join("")}${(r.bad||[]).map(x=>`<p><span class="bad" lang="en">${x[0]}</span><br><b class="good" lang="en">${x[1]}</b><br><span class="soft">${x[2]}</span></p>`).join("")}</div><div class="card"><p class="soft">Tekshirib ko'ring</p><p class="q">${esc(r.q[0])}</p><div class="opts">${r.q[1].map(o=>`<button>${esc(o)}</button>`).join("")}</div><div id="f" role="status"></div></div>`);
+ bkOn();pick(r.q[2],r.q[3],i<RULES.length-1?"Keyingi qoida":"Mashqlarga o'tish",()=>{if(i<RULES.length-1)rule(i+1);else{S[0]=1;save();home()}})}
+
+function pick(a,x,label,next,cb){const B=[...app.querySelectorAll(".opts button")];B.forEach((b,k)=>b.onclick=()=>{B.forEach(z=>z.disabled=true);const ix=b.dataset.k!=null?+b.dataset.k:k,g=ix===a;B.find((z,j)=>(z.dataset.k!=null?+z.dataset.k:j)===a).classList.add("ok");if(!g)b.classList.add("no");cb&&cb(g);fb(g,x,label,next)})}
+let SV="";function fb(g,x,label,next){$("#f").innerHTML=`<div class="fb ${g?"":"x"}"><b>${g?"To'g'ri! 🎉":"Unday emas"}</b>${x?`<p>${x}</p>`:""}${SV&&A[SV]?`<p>${au(SV)}<span lang="en">${esc(SV)}</span></p>`:""}</div><button class="main" id="n">${label}</button>`;$("#n").onclick=next;$("#n").scrollIntoView({block:"nearest"})}
+
+function run(n){const E=EX[n-1];if(E.k==="m")return match(n);let i=0,ok=0;const wrong=[],T=E.q.length;
+ const go=()=>{if(i>=T)return end(n,ok,wrong);const q=E.q[i],lab=i<T-1?"Davom etish":"Natija",nx=()=>{i++;go()};SV=FULL(E,q);
+  const mark=(g,right)=>{if(g)ok++;else wrong.push([E.dk?"🎧":q[0],right])};
+  let h=`${bk()}<div class="bar"><i style="width:${i/T*100}%"></i></div><p class="soft">${E.t} · ${i+1} / ${T}</p>${E.p?`<p class="soft">${E.p}</p>`:""}`;
+  if(E.text)h+=`<div class="card" lang="en">${au(E.text.join("\n"))}${E.text.map(p=>`<p>${p}</p>`).join("")}</div>`;
+  if(E.k==="c"){const O=mix(q[1].map((o,k)=>[o,k]));
+   show(h+`<p class="q" lang="en">${esc(q[0])}</p><div class="opts">${O.map(o=>`<button data-k="${o[1]}">${esc(o[0])}</button>`).join("")}</div><div id="f" role="status"></div>`);bkOn();
+   if(E.text&&i)$(".q").scrollIntoView({block:"center"});pick(q[2],q[3],lab,nx,g=>mark(g,q[1][q[2]]))}
+  if(E.k==="w"){
+   show(h+(E.dk?`<button class="main" data-au="${esc(q[0])}">🔊 Tinglash</button>`:`<p class="q" lang="en">${esc(q[0])}</p>`)+`<form id="w"><input id="t" aria-label="Javobingiz" placeholder="Javobingiz" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="main">Tekshirish</button></form><div id="f" role="status"></div>`);bkOn();
+   $("#w").onsubmit=e=>{e.preventDefault();const v=$("#t").value;if(!norm(v)||$("#t").disabled)return;$("#t").disabled=true;$("#w button").remove();const A=q[1].split("|"),g=A.some(a=>teng(a,v));mark(g,A[0]);fb(g,`<b class="good" lang="en">${A.map(esc).join("<br>yoki: ")}</b>${q[2]?"<br>"+q[2]:""}`,lab,nx)}}
+  if(E.k==="o"){const W=q[1].split("|")[0].replace(/[.?]$/,"").split(" ");let P=mix(W.map((w,k)=>k)),R=[];
+   show(h+`<p class="q">${esc(q[0])}</p><div class="chips a" id="r"></div><div class="chips" id="p"></div><div id="f" role="status"></div>`);bkOn();
+   const dr=()=>{const b=k=>`<button data-w="${k}" lang="en">${esc(k||/^I$/.test(W[k])?W[k]:W[k].toLowerCase())}</button>`;$("#r").innerHTML=R.map(b).join("");$("#p").innerHTML=P.map(b).join("");
+    if(!P.length){const Z=R.map(k=>W[k]).join(" "),g=q[1].split("|").some(a=>norm(a)===norm(Z));app.querySelectorAll("[data-w]").forEach(z=>z.disabled=true);const T1=q[1].split("|")[0];mark(g,T1);return fb(g,`<b class="good" lang="en">${esc(T1)}</b>`,lab,nx)}
+    app.querySelectorAll("[data-w]").forEach(z=>z.onclick=()=>{const k=+z.dataset.w;if(P.includes(k)){P=P.filter(y=>y!==k);R.push(k)}else{R=R.filter(y=>y!==k);P.push(k)}dr()})};dr()}
+ };go()}
+
+function match(n){const E=EX[n-1],T=E.q.length,miss=new Set();let a=null,left=T;
+ show(`${bk()}<p class="soft">${E.t}. Chapdan boshini, o'ngdan davomini bosing.</p><div class="pair" lang="en"><div>${mix(E.q.map((q,i)=>i)).map(i=>`<button data-l="${i}">${E.q[i][0]}</button>`).join("")}</div><div>${mix(E.q.map((q,i)=>i)).map(i=>`<button data-r="${i}">${E.q[i][1]}</button>`).join("")}</div></div>`);bkOn();
+ app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{app.querySelectorAll(".on").forEach(z=>z.classList.remove("on"));b.classList.add("on");a=b});
+ app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(!a)return;if(a.dataset.l===b.dataset.r){[a,b].forEach(z=>{z.classList.remove("on");z.classList.add("ok");z.disabled=true});a=null;if(!--left)setTimeout(()=>end(n,T-miss.size,[...miss].map(i=>E.q[i])),500)}else{miss.add(+a.dataset.l);b.classList.add("no");setTimeout(()=>b.classList.remove("no"),500)}})}
+
+function end(n,ok,wrong){const T=EX[n-1].q.length,E=EX[n-1],pass=ok>=Math.ceil(T*.6);if(pass){S[n]=Math.max(S[n]||0,ok);save()}
+ show(`<p style="font-size:60px;text-align:center;margin:20px 0 0">${ok===T?"🏆":pass?"🎉":"💪"}</p><h1 style="text-align:center">${ok} / ${T}</h1><p class="soft" style="text-align:center">${!pass?`Keyingisi ochilishi uchun kamida ${Math.ceil(T*.6)} ta to'g'ri javob kerak.`:E.test?"Darsni tugatdingiz! +10 ball ⭐":"Keyingi mashq ochildi."}</p>${wrong.length?`<div class="card"><h2>Xatolarim</h2>${wrong.map(w=>`<p lang="en">${esc(w[0])}<br><b class="good">${esc(w[1])}</b></p>`).join("")}</div>`:""}${pass&&n<EX.length?`<button class="main" id="k">Keyingisi: ${EX[n].t}</button>`:""}${pass&&n===EX.length&&cur<L.length-1?`<button class="main" id="kd">Keyingi dars: ${L[cur+1].t}</button>`:""}<button class="${pass&&n<EX.length?"":"main"}" style="width:100%;margin-top:12px" id="y">Qayta ishlash</button><button class="back" id="bk">‹ Darsga qaytish</button>`);
+ bkOn();$("#y").onclick=()=>run(n);if($("#kd"))$("#kd").onclick=()=>kir(cur+1);if($("#k"))$("#k").onclick=()=>run(n+1)}
+ball();royxat();
+</script></body></html>

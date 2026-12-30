@@ -630,12 +630,16 @@ const papka=p=>{const I=ichi(p),n=I.filter(tugadi).length,nx=I.find(i=>!tugadi(i
 const royxat=p=>{GP.royxat=true;show(`${back}<h1 lang="en">${p.e} ${p.t}</h1><p class="sub">${p.d}. ${ichi(p).length} ta dars</p>`+ichi(p).map(dars).join(""),true)};
 document.addEventListener("click",e=>{const x=e.target.closest("[data-gp],[data-gl]");if(!x)return;
   if(x.dataset.gp){cur=step=null;royxat(PAPKA[+x.dataset.gp])}else if(ochiq(+x.dataset.gl)||ustoz()){if(GP.royxat)joy=scrollY;GP.royxat=false}},true);
+/* Pre-Intermediate papkasi: darslari pre.html da, natijasi pre-gram-1 da */
+const PRE_N=6,preK=()=>{const X=load("pre-gram-1",{}),n=[...Array(PRE_N).keys()].filter(i=>{const s=X[i+1]||{};return[0,1,2,3,4,5,6,7,8,9].every(k=>s[k]!=null)}).length;
+  return`<button class="card g-p ${n===PRE_N?"done":""}" data-pre><span class="row"><span style="font-size:46px">🌿</span><span style="flex:1;min-width:0"><span class="name" lang="en" style="font-size:24px">Pre-Intermediate</span><span class="meta">Elementary'dan keyingi bosqich. ${PRE_N} ta dars</span></span><span aria-hidden="true" style="font-size:26px;color:var(--soft)">›</span></span><span class="g-bar" style="display:block;margin:14px 0 6px"><i style="width:${n/PRE_N*100}%"></i></span><span class="meta">${n} / ${PRE_N} dars tugadi</span></button>`};
+document.addEventListener("click",e=>{if(e.target.closest("[data-pre]"))location.href="pre.html"});
 const old=learn;learn=()=>{const c=cur;cur=step=null;GP.royxat=false;
   if(mode!=="lessons"){const m=mode;if(m==="tests")mode="lessons";old();mode=m;$(".chips").outerHTML=chips();return}
   if(GP.toliq){show(LES.map((_,i)=>dars(i)).join(""),false);return} // bugun.js darslar ro'yxatini shu yerdan oladi
   const p=c===null?null:PAPKA.find(p=>c>=p.dan&&c<=p.gacha);
   if(p){royxat(p);setTimeout(()=>{if(GP.royxat)scrollTo(0,joy)});return}
-  show(`<h1>Grammar topshiriq</h1>${chips()}`+PAPKA.map(papka).join(""),false)};
+  show(`<h1>Grammar topshiriq</h1>${chips()}`+PAPKA.map(papka).join("")+preK(),false)};
 /* ---------- 5-dars: 50 savollik takrorlash ---------- */
 const togri=d=>REV.filter((q,i)=>(!d||q.d===d)&&D.ans[i]===q.a).length,saqla=()=>save("ek_rev5",D);
 function rev(){step=null;const l=LES[cur],n=D.ans.length;if(n>=REV.length)return revEnd();
