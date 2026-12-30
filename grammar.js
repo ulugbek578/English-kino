@@ -298,12 +298,12 @@ const st=document.createElement("style");st.textContent=`.q-s{background:var(--c
 .q-b{margin-top:14px}.q-b h4{margin:0 0 4px;font-size:16px;color:var(--no)}.q-b div{padding:8px 0;border-top:1px solid var(--line)}.q-b s{color:var(--no)}.q-b strong{color:var(--ok)}.q-b small{display:block;color:var(--soft);font-size:15px}
 .q-i{background:#3a2f12;border:1px solid var(--main);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:17px}.q-q{border:2px solid var(--main);border-radius:16px;padding:14px;margin-top:16px}.q-q .t{color:var(--main);font-size:15px;font-weight:800;margin:0 0 4px}.q-q .s{font-size:18px;font-weight:700}
 .q-q button{display:block;width:100%;min-height:50px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--up);font-size:17px;font-weight:700}.q-q .ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.q-q .no{border-color:var(--no);color:var(--no)}.q-q .z{margin:10px 0 0}
-.q-r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:8px 0;font-weight:700}.q-r small{display:block;font-weight:400;color:var(--soft)}.q-r i{display:block;height:14px;border-radius:7px;background:#7ce0a3;min-width:3px}.q-s svg{width:100%;height:auto;display:block;margin:6px 0 12px}
+.q-fr{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:8px 0;font-weight:700}.q-fr small{display:block;font-weight:400;color:var(--soft)}.q-fr i{display:block;height:14px;border-radius:7px;background:#7ce0a3;min-width:3px}.q-s svg{width:100%;height:auto;display:block;margin:6px 0 12px}
 .q-k{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:0 0 14px;border-radius:22px;background:var(--up);color:var(--main);font-weight:700}
 #qo{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:0 16px 40px;overscroll-behavior:contain}#qo>div{max-width:828px;margin:auto}#qo header{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;background:var(--bg);padding:12px 0}#qo header b{flex:1;font-size:20px;line-height:1.25}#qo header button{min-height:46px;padding:8px 18px;border-radius:23px;background:var(--main);color:var(--on);font-weight:750}`;document.head.append(st);
 const ich=(s,test,i)=>(s.p||[]).map(x=>`<p>${r(x)}</p>`).join("")+(s.svg?(s.svg.length?s.svg:D69.TL):"")
 +(s.fm||[]).map(f=>`<div class="q-f">${f.map(([t,c])=>`<span class="${c}">${esc(t)}</span>`).join("")}</div>`).join("")
-+(s.fr||[]).map(([w,z,v])=>`<div class="q-r"><span lang="en">${w}<small>${esc(z)}</small></span><i style="width:${v}%"></i></div>`).join("")
++(s.fr||[]).map(([w,z,v])=>`<div class="q-fr"><span lang="en">${w}<small>${esc(z)}</small></span><i style="width:${v}%"></i></div>`).join("")
 +(s.tb?`<div class="q-t">${s.tb.map(([a,b])=>`<div><small>${r(a)}</small><span>${r(b)}</span></div>`).join("")}</div>`:"")
 +(s.ex||[]).map(([a,b])=>`<div class="q-e"><span lang="en">${r(a)}<small lang="uz">${esc(b)}</small></span>${canSay?`<button class="say" data-say="${esc(oz(a))}" aria-label="${esc(oz(a))}: tinglash">🔊</button>`:""}</div>`).join("")
 +(s.tip?`<div class="q-i">💡 ${r(s.tip)}</div>`:"")
@@ -706,7 +706,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   else if(d.gs){const j=+d.gs;if(j&&!G[cur+"."+j]&&!G[cur+"."+(j-1)]&&!ustoz())return yop(`🔒 Avval "${ST[j-1][2]}" mashqini bajaring.`);run(j)}});
 /* 10-dars: 9 mavzu bo'yicha aralash test. 6 qism, har qismda har mavzudan bittadan savol. Savol: matn|variantlar|izoh. To'g'ri variant doim BIRINCHI yoziladi, ekranda aralashadi */
 LES.push({e:"🎓",t:"Katta takrorlash: aralash test",d:"9 mavzu, 6 qism, 54 ta savol.",mix:1,rule:[]});
-/* 11-15-darslar: qoida, mashq va ovozi grammar2.js va grammar2_audio.bin da. 16-20-darslar: grammar3.js va grammar3_audio.bin da.
+/* 11-15-darslar: qoida, mashq va ovozi grammar2.js va grammar2_audio.bin da. 16-60-darslar: grammar3.js - grammar7.js va ularning _audio.bin fayllarida.
    Himoya kodi darslar sonini shu fayldagi yozuvlardan sanaydi, qo'shimcha fayllardagi darslar uchun belgi: rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] rule:[] */
 ((window.DARS2||{}).D||[]).forEach(([e,t,d],i)=>LES.push({e,t,d,n:i+4,rule:[]}));
 /* MAV mavzusi qaysi darsning qoidasida */
