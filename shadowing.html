@@ -149,6 +149,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(
 /* sahifalar */
 let tur="";
 const chiq=()=>yol?"index.html":"index.html?tab=okean";
+/* Yo'ldan (xaritadan) kirilganda: tepada doim "Xaritaga qaytish" turadi, bir bosishda xaritaga chiqadi. replace: telefonning orqaga tugmasi shadowingga qayta olib kirmaydi */
+const xarita=()=>{toxta();location.replace("index.html")},bor_=h=>yol?(location.replace("#"+h)):(location.hash=h);
+if(yol){const b=document.createElement("button");b.id="xr";b.className="btn";b.textContent="🗺️ Xaritaga qaytish";b.style.cssText="position:sticky;top:8px;z-index:9;margin:8px auto;width:calc(100% - 32px);max-width:560px;box-shadow:0 6px 16px #0008";app.before(b);b.onclick=xarita;document.addEventListener("click",e=>{if(e.target.closest('a[href="index.html"]')){e.preventDefault();xarita()}})}
 function bosh(){
   const kart=(p,i,n,z)=>{const b=bor(p).length,t=tug(p);return`<button class="pap" data-go="${p?"short":"long"}"><i>${i}</i><span><b lang="en">${n}</b><small>${z}</small><small>${t} / ${b} dars tugadi</small><span class="bar"><em style="width:${t/b*100}%"></em></span></span></button>`};
   app.innerHTML=`<a class="back" href="${chiq()}">← Botga qaytish</a><h1>Shadowing</h1><p class="sub">Eshiting va xuddi soya kabi darhol takrorlang. Talaffuz va ravon gapirish uchun eng foydali mashqlardan biri.</p>
@@ -215,8 +218,8 @@ function ovozim(x,E){const d=x.d,h=H(x.id);E.innerHTML=`<h2>Ovozingizni yozing</
       r.onstop=()=>{clearTimeout(me.t);s.getTracks().forEach(t=>t.stop());rec=null;b.textContent="🎙 Qayta yozish";const a=b.nextElementSibling;a.src=URL.createObjectURL(new Blob(C,{type:r.mimeType}));a.hidden=false;a.play().catch(()=>{});h.o=1;yoz();$$(".st button")[3].classList.add("dn")};r.start();b.textContent="⏹ To'xtatish";me.t=setTimeout(()=>{if(rec===me)r.stop()},20000)}catch(e){rec=null;m.className="msg no";m.textContent="Mikrofon ochilmadi. Ruxsat bering yoki gapni shunchaki ovoz chiqarib ayting."}})}
 /* yo'nalish */
 addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.style.visibility="hidden"},true);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-tur]");if(!b)return;if(b.dataset.tur!=null){tur=b.dataset.tur;const s=$(".chips").scrollLeft;royxat(location.hash==="#short"?1:0);$(".chips").scrollLeft=s;return}location.hash=b.dataset.go});
-let joy={};function yur(ev){if(ev&&ev.oldURL)joy[(ev.oldURL.split("#")[1]||"")]=yOld;toxta();cur=null;const h=location.hash.slice(1),x=h.startsWith("v-")&&V.find(y=>y.id===h.slice(2));if(x)dars(x);else if(h==="long"||h==="short"){royxat(h==="short"?1:0);scrollTo(0,joy[h]||0)}else{bosh();scrollTo(0,0)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-tur]");if(!b)return;if(b.dataset.tur!=null){tur=b.dataset.tur;const s=$(".chips").scrollLeft;royxat(location.hash==="#short"?1:0);$(".chips").scrollLeft=s;return}bor_(b.dataset.go)});
+let joy={};function yur(ev){if(ev&&ev.oldURL)joy[(ev.oldURL.split("#")[1]||"")]=yOld;toxta();cur=null;const h=location.hash.slice(1),x=h.startsWith("v-")&&V.find(y=>y.id===h.slice(2));if(x){if(yol&&!H(x.id).y){H(x.id).y=1;yoz()}dars(x)}else if(h==="long"||h==="short"){royxat(h==="short"?1:0);scrollTo(0,joy[h]||0)}else{bosh();scrollTo(0,0)}}
 let yOld=0;addEventListener("scroll",()=>{if(!cur)yOld=scrollY},{passive:true});
 addEventListener("hashchange",yur);yur();
 </script></body></html>
