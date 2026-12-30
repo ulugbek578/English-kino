@@ -67,6 +67,7 @@ const ishlar=()=>{const O=x=>Object.values(x||{}),bor=x=>O(x).filter(Boolean).le
   for(const b of[...O(L("library-1")),...O(L("jasur-1")),...O(L("drakula-1")),...O(L("piter-1")),...O(L("oz-1")),...O(L("alisa-1"))])for(const x of O(b&&b.done))n+=bor(x);
   n+=Object.keys(L("yol-1").d||{}).length;n+=Object.keys(L("cefr_n")).filter(k=>!/^d_/.test(k)).length;
   n+=O(L("english-stories").v).filter(x=>x&&x.ok).length;
+  for(const x of O(L("shadowing-1").v))if(x)n+=["l","g","ok"].filter(k=>x[k]).length;
   return n};
 const kunFarq=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
 let DT=null,dGap="",dSav=null,dDok=false;
