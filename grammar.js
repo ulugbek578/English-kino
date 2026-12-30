@@ -631,7 +631,8 @@ const royxat=p=>{GP.royxat=true;show(`${back}<h1 lang="en">${p.e} ${p.t}</h1><p 
 document.addEventListener("click",e=>{const x=e.target.closest("[data-gp],[data-gl]");if(!x)return;
   if(x.dataset.gp){cur=step=null;royxat(PAPKA[+x.dataset.gp])}else if(ochiq(+x.dataset.gl)||ustoz()){if(GP.royxat)joy=scrollY;GP.royxat=false}},true);
 /* Pre-Intermediate papkasi: darslari pre.html da, natijasi pre-gram-1 da */
-const PRE_N=6,preK=()=>{const X=load("pre-gram-1",{}),n=[...Array(PRE_N).keys()].filter(i=>{const s=X[i+1]||{};return[0,1,2,3,4,5,6,7,8,9].every(k=>s[k]!=null)}).length;
+/* darslar tartibi (n raqamlari) */
+const PRE_L=[1,3,4,7,21,14,8,15,16,22,17,9,10,11,23,12,13,2,18,24],PRE_N=PRE_L.length,preK=()=>{const X=load("pre-gram-1",{}),n=PRE_L.filter(i=>{const s=X[i]||{};return s.ok||i<20&&[0,1,2,3,4,5,6,7,8,9].every(k=>s[k]!=null)}).length;
   return`<button class="card g-p ${n===PRE_N?"done":""}" data-pre><span class="row"><span style="font-size:46px">🌿</span><span style="flex:1;min-width:0"><span class="name" lang="en" style="font-size:24px">Pre-Intermediate</span><span class="meta">Elementary'dan keyingi bosqich. ${PRE_N} ta dars</span></span><span aria-hidden="true" style="font-size:26px;color:var(--soft)">›</span></span><span class="g-bar" style="display:block;margin:14px 0 6px"><i style="width:${n/PRE_N*100}%"></i></span><span class="meta">${n} / ${PRE_N} dars tugadi</span></button>`};
 document.addEventListener("click",e=>{if(e.target.closest("[data-pre]"))location.href="pre.html"});
 const old=learn;learn=()=>{const c=cur;cur=step=null;GP.royxat=false;

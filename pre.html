@@ -38,29 +38,29 @@ input{font:inherit;width:100%;min-height:54px;padding:10px 14px;border-radius:14
 .chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;margin:12px 0}.chips.a{border-bottom:2px solid var(--line);padding-bottom:10px}.chips button{min-height:46px;padding:6px 14px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{display:grid;gap:10px;align-content:start}.pair button{font-size:16px;padding:8px;min-height:84px}.on{border-color:var(--main)}.pair .ok{opacity:.5}
 .au{min-height:44px;padding:4px 12px;margin-right:8px}.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok)}svg{width:100%;height:auto;display:block;margin:8px 0}
-.tag{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:9px;padding:2px 10px;font-size:15px;font-weight:700}</style>
+.step.rv{background:#2b2450;border-color:#6a55b8}.tag{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:9px;padding:2px 10px;font-size:15px;font-weight:700}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head><body><main id="app"></main>
-<script src="pre-darslar.js?v=1"></script>
+<script src="pre-darslar.js?v=2"></script>
 <script>
 try{const w=Telegram.WebApp;w.ready();w.expand()}catch(e){}
 const $=s=>document.querySelector(s),app=$("#app"),KEY="pre-gram-1";
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const L=PRE.L,A=PRE.A;let ALLS={};try{ALLS=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 let cur=0,S={},EX=[],RULES=[],N=0;const oq=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},adm=()=>!!oq("ek_me").adm;
-const tugadi=i=>{const s=ALLS[i+1]||{};return[...Array(L[i].ex.length+1).keys()].every(k=>s[k]!=null)},ochiqD=i=>!i||tugadi(i-1)||adm();
+const hol=i=>ALLS[L[i].n]||{},tugadi=i=>{const s=hol(i);return!!s.ok||[...Array(L[i].ex.length+1).keys()].every(k=>s[k]!=null)},ochiqD=i=>!i||tugadi(i-1)||adm();
 /* Ball: to'liq tugagan har bir dars 10 ball. Bosh sahifa ek_done dagi belgini serverga yuboradi */
-const ballBor=i=>!!oq("ek_done")["vpre-gram-"+String(i+1).padStart(2,"0")];
-function ball(){L.forEach((_,i)=>{if(tugadi(i)&&!ballBor(i)){const d=oq("ek_done");d["vpre-gram-"+String(i+1).padStart(2,"0")]=1;try{localStorage.setItem("ek_done",JSON.stringify(d))}catch(e){}}})}
-const save=()=>{ALLS[cur+1]=S;try{localStorage.setItem(KEY,JSON.stringify(ALLS))}catch(e){}ball()};
-const kir=i=>{cur=i;S=ALLS[i+1]||{};EX=L[i].ex;RULES=L[i].rules;N=EX.length+1;home()};
+const bk_=i=>"vpre-gram-"+String(L[i].n).padStart(2,"0"),ballBor=i=>!!oq("ek_done")[bk_(i)];
+function ball(){let z=0;L.forEach((_,i)=>{const s=ALLS[L[i].n];if(s&&!s.ok&&tugadi(i)){s.ok=1;z=1}});if(z)try{localStorage.setItem(KEY,JSON.stringify(ALLS))}catch(e){}L.forEach((_,i)=>{if(tugadi(i)&&!ballBor(i)){const d=oq("ek_done");d[bk_(i)]=1;try{localStorage.setItem("ek_done",JSON.stringify(d))}catch(e){}}})}
+const save=()=>{ALLS[L[cur].n]=S;try{localStorage.setItem(KEY,JSON.stringify(ALLS))}catch(e){}ball()};
+const kir=i=>{cur=i;S=ALLS[L[i].n]||{};EX=L[i].ex;RULES=L[i].rules;N=EX.length+1;home()};
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const norm=s=>s.toLowerCase().replace(/[’‘`ʻʼ]/g,"'").replace(/\bcan't\b/g,"can not").replace(/n't\b/g," not").replace(/'ve\b/g," have").replace(/'re\b/g," are").replace(/\bi'm\b/g,"i am").replace(/'d\b/g," had").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
-const tur=s=>{const n=norm(s);return[n,...[" has"," is"].map(x=>n.replace(/(^|\b(?:he|she|it|who|what|where|someone))'s\b/g,"$1"+x).trim())]},teng=(a,b)=>{const x=tur(a);return tur(b).some(z=>x.includes(z))};
+const norm=s=>s.toLowerCase().replace(/[’‘`ʻʼ]/g,"'").replace(/\bcan't\b/g,"can not").replace(/\bwon't\b/g,"will not").replace(/n't\b/g," not").replace(/'ve\b/g," have").replace(/'re\b/g," are").replace(/\bi'm\b/g,"i am").replace(/\bcannot\b/g,"can not").replace(/'ll\b/g," will").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+const tur=s=>{const n=norm(s);return[n," had"," would"].flatMap((d,i)=>{const t=i?n.replace(/'d\b/g,d).trim():n;return[t,...[" has"," is"].map(x=>t.replace(/(^|\b(?:he|she|it|who|what|where|someone))'s\b/g,"$1"+x).trim())]})},teng=(a,b)=>{const x=tur(a);return tur(b).some(z=>x.includes(z))};
 const tts="speechSynthesis"in window,clip=new Audio(),UR={};let nav=0;
 const tele=t=>{if(!tts)return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)};
 const jim=()=>{nav++;clip.pause();if(tts)speechSynthesis.cancel()};
-async function bol(t){const r=A[t];if(!r)throw 0;if(UR[t])return UR[t];const h=await fetch("pre_audio.bin?v=1",{headers:{Range:`bytes=${r[0]}-${r[0]+r[1]-1}`}});if(!h.ok)throw 0;let b=await h.arrayBuffer();if(h.status===200)b=b.slice(r[0],r[0]+r[1]);return UR[t]=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}))}
+async function bol(t){const r=A[t];if(!r)throw 0;if(UR[t])return UR[t];const h=await fetch("pre_audio.bin?v=2",{headers:{Range:`bytes=${r[0]}-${r[0]+r[1]-1}`}});if(!h.ok)throw 0;let b=await h.arrayBuffer();if(h.status===200)b=b.slice(r[0],r[0]+r[1]);return UR[t]=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}))}
 async function say(t){jim();const n=nav;for(const p of t.split("\n")){try{const u=await bol(p);if(n!==nav)return;clip.src=u;await clip.play();await new Promise(r=>{clip.onended=clip.onpause=r});if(n!==nav)return}catch(e){if(n===nav)tele(p)}}}
 const au=t=>`<button class="au" data-au="${esc(t)}" aria-label="Tinglash">🔊</button>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-au]");if(b)say(b.dataset.au)});
@@ -68,10 +68,10 @@ const done=i=>S[i]!=null,open_=i=>!i||done(i-1),show=h=>{jim();app.innerHTML=h;s
 const bk=()=>`<button class="back" id="bk">‹ Darsga qaytish</button>`,bkOn=()=>$("#bk").onclick=home;
 
 function royxat(){const n=L.filter((_,i)=>tugadi(i)).length;
- show(`<button class="back" id="ch">‹ Grammatikaga qaytish</button><h1 lang="en">🌿 Pre-Intermediate</h1><p class="soft">Elementary'dan keyingi bosqich. ${L.length} ta dars, har birida qoida va 9 xil mashq.</p><div class="bar"><i style="width:${n/L.length*100}%"></i></div>`+L.map((l,i)=>{const s=ALLS[i+1]||{},k=l.ex.length+1,b=[...Array(k).keys()].filter(j=>s[j]!=null).length,o=ochiqD(i);return`<button class="step ${tugadi(i)?"d":""} ${o?"":"l"}" data-l="${i}" ${o?"":"disabled"}><i>${o?l.e:"🔒"}</i><span><span class="soft">${i+1}-dars</span><b>${l.t}</b><span class="soft">${o?(tugadi(i)?`<span class="tag">✓ 10 ball</span>`:b?`${b} / ${k} bosqich bajarildi`:l.d):`${i}-dars tugagach ochiladi`}</span></span></button>`}).join("")+`<p class="soft" style="margin-top:24px">Muallif: Ulug'bek Rahmatov</p>`);
+ show(`<button class="back" id="ch">‹ Grammatikaga qaytish</button><h1 lang="en">🌿 Pre-Intermediate</h1><p class="soft">Elementary'dan keyingi bosqich. ${L.filter(l=>!l.rev).length} ta dars va har 4 darsdan keyin takrorlash.</p><div class="bar"><i style="width:${n/L.length*100}%"></i></div>`+L.map((l,i)=>{const s=hol(i),k=l.ex.length+1,b=[...Array(k).keys()].filter(j=>s[j]!=null).length,o=ochiqD(i);return`<button class="step ${l.rev?"rv":""} ${tugadi(i)?"d":""} ${o?"":"l"}" data-l="${i}" ${o?"":"disabled"}><i>${o?l.e:"🔒"}</i><span><span class="soft">${i+1}-dars${l.rev?" · takrorlash":""}</span><b>${l.t}</b><span class="soft">${o?(tugadi(i)?`<span class="tag">✓ 10 ball</span>`:b?`${b} / ${k} bosqich bajarildi`:l.d):`${i}-dars tugagach ochiladi`}</span></span></button>`}).join("")+`<p class="soft" style="margin-top:24px">Muallif: Ulug'bek Rahmatov</p>`);
  $("#ch").onclick=()=>location.href="index.html?tab=learn";app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>kir(+b.dataset.l))}
 function home(){const n=[...Array(N).keys()].filter(done).length;
- show(`<button class="back" id="rx">‹ Darslar ro'yxati</button><p class="soft">Pre-Intermediate · ${cur+1}-dars</p><h1>${L[cur].e} ${L[cur].t}</h1><p class="soft">${L[cur].d}</p><div class="bar"><i style="width:${n/N*100}%"></i></div>`+
+ show(`${/^#dars-/.test(location.hash)?`<button class="main" style="margin:0 0 8px" onclick="location.href='index.html'">🗺️ Yo'limga qaytish</button>`:""}<button class="back" id="rx">‹ Darslar ro'yxati</button><p class="soft">Pre-Intermediate · ${cur+1}-dars</p><h1>${L[cur].e} ${L[cur].t}</h1><p class="soft">${L[cur].d}</p><div class="bar"><i style="width:${n/N*100}%"></i></div>`+
  [["📚","Qoida"],...EX.map(x=>[x.e,x.t])].map(([e,t],i)=>`<button class="step ${done(i)?"d":""} ${open_(i)?"":"l"}" data-i="${i}" ${open_(i)?"":"disabled"}><i>${open_(i)?e:"🔒"}</i><span><b>${t}</b><span class="soft">${i?(done(i)?`Eng yaxshi natija: ${S[i]} / ${EX[i-1].q.length}`:EX[i-1].q.length+" ta savol"):(done(0)?"O'qildi":RULES.length+" ta qisqa bo'lim")}</span></span></button>`).join("")+
  `${tugadi(cur)&&cur<L.length-1?`<button class="main" id="kd">Keyingi dars: ${L[cur+1].t}</button>`:""}`);$("#rx").onclick=royxat;if($("#kd"))$("#kd").onclick=()=>kir(cur+1);
  app.querySelectorAll(".step").forEach(b=>b.onclick=()=>+b.dataset.i?run(+b.dataset.i):rule(0))}
@@ -109,5 +109,7 @@ function match(n){const E=EX[n-1],T=E.q.length,miss=new Set();let a=null,left=T;
 function end(n,ok,wrong){const T=EX[n-1].q.length,E=EX[n-1],pass=ok>=Math.ceil(T*.6);if(pass){S[n]=Math.max(S[n]||0,ok);save()}
  show(`<p style="font-size:60px;text-align:center;margin:20px 0 0">${ok===T?"🏆":pass?"🎉":"💪"}</p><h1 style="text-align:center">${ok} / ${T}</h1><p class="soft" style="text-align:center">${!pass?`Keyingisi ochilishi uchun kamida ${Math.ceil(T*.6)} ta to'g'ri javob kerak.`:E.test?"Darsni tugatdingiz! +10 ball ⭐":"Keyingi mashq ochildi."}</p>${wrong.length?`<div class="card"><h2>Xatolarim</h2>${wrong.map(w=>`<p lang="en">${esc(w[0])}<br><b class="good">${esc(w[1])}</b></p>`).join("")}</div>`:""}${pass&&n<EX.length?`<button class="main" id="k">Keyingisi: ${EX[n].t}</button>`:""}${pass&&n===EX.length&&cur<L.length-1?`<button class="main" id="kd">Keyingi dars: ${L[cur+1].t}</button>`:""}<button class="${pass&&n<EX.length?"":"main"}" style="width:100%;margin-top:12px" id="y">Qayta ishlash</button><button class="back" id="bk">‹ Darsga qaytish</button>`);
  bkOn();$("#y").onclick=()=>run(n);if($("#kd"))$("#kd").onclick=()=>kir(cur+1);if($("#k"))$("#k").onclick=()=>run(n+1)}
-ball();royxat();
+ball();
+/* Yo'limdan ochilganda: pre.html#dars-3 to'g'ri o'sha darsga kiradi */
+const yolD=+(location.hash.match(/^#dars-(\d+)$/)||[])[1]||0;yolD&&L[yolD-1]?kir(yolD-1):royxat();
 </script></body></html>
