@@ -596,7 +596,7 @@ let G=load("ek_less",{}),cur=null,step=null;
 let D=load("ek_rev5",{ans:[],best:-1});
 const ustoz=()=>!!(load("ek_me",{})||{}).adm;
 const tugadi=i=>LES[i].rev?D.best>=0:ST.every((_,j)=>G[i+"."+j]);
-const ochiq=i=>!i||tugadi(i-1)||(LES[i].rev?D.best>=0||D.ans.length>0:ST.some((_,j)=>G[i+"."+j]));
+const ochiq=i=>!i||tugadi(i-1)||!!(window.YOLD&&YOLD.has(i))||(LES[i].rev?D.best>=0||D.ans.length>0:ST.some((_,j)=>G[i+"."+j]));
 /* Server yangi darsni bir necha soat tanimasligi mumkin: 5-dars bali 2 kun davomida qayta yuboriladi (ikki marta qo'shilmaydi) */
 if(D.t&&Date.now()-D.t<1728e5){const s=load("ek_sent",{});for(let j=0;j<4;j++)delete s["g4."+j];save("ek_sent",s)}
 let B69=load("ek_69t",{});{const s=load("ek_sent",{});for(const i in B69)if(Date.now()-B69[i]<1728e5)for(let j=0;j<6;j++)delete s["g"+i+"."+j];save("ek_sent",s)}
