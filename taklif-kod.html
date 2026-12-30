@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Taklif kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>🎁 Taklif kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>"Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Taklif</b>. U <b>Qahramon dan pastda</b>, ro'yxatning eng oxirida tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. <b>Boshqa fayllarga tegmang.</b></li><li>💾 ni bosing.</li><li><b>taklifniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing. Telegramga xabar keladi.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li></ol>
+<p>6-qadamda "Новое развертывание" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* TAKLIF (referral). Bu fayl Qahramon dan KEYIN, ro'yxatning ENG PASTIDA turadi. Boshqa fayllarni o'zgartirmaydi: o'chirilsa, eski holat qaytadi.
+   Har o'quvchining o'z havolasi bor: t.me/BOT?start=r<ID>. Do'sti shu havoladan kirib, ro'yxatdan o'tsa, taklif qilganga 100 tanga beriladi.
+   1) bitta do'st faqat bir marta sanaladi  2) botda avval ro'yxatdan o'tganlar sanalmaydi  3) o'zini o'zi taklif qilib bo'lmaydi
+   4) ustoz chiqarib yuborgan o'quvchi sanalmaydi  5) bitta telefon raqamidan ko'pi bilan 3 ta o'quvchi (aka-uka, opa-singillar uchun)
+   Hammasi "Taklif" varag'ida ko'rinadi. Tangani ilova bog'dagi hisobga qo'shadi, reyting baliga tegmaydi. */
+var TAKLIF_TANGA = 100, TAK_RAQAM = 3, TAK_OK = 'qo\'shildi', TAK_KUT = 'kutilmoqda';
+function takV_() { return varaq_('Taklif', ['ID', 'Ism', 'Kim taklif qildi (ID)', 'Taklif qilgan', 'Sana', 'Holat']); }
+function takR_() { var v = takV_(), n = v.getLastRow(); return n < 2 ? [] : v.getRange(2, 1, n - 1, 6).getValues(); }
+function takHavola_(id) { var b = props_().getProperty('BOT'); return b ? 'https://t.me/' + b + '?start=r' + id : ''; }
+/* Nechta do'sti qo'shilgan (6 soat eslab qolinadi, o'zgarsa darhol yangilanadi) */
+function takSon_(id) {
+  var c = CacheService.getScriptCache(), k = 'tak' + id, t = c.get(k); if (t !== null) return Number(t);
+  var n = takR_().filter(function (x) { return Number(x[2]) === id && x[5] === TAK_OK; }).length;
+  c.put(k, String(n), 21600); return n;
+}
+function takUnut_(id) { CacheService.getScriptCache().remove('tak' + id); }
+/* Do'st havolani bosdi: kim taklif qilganini yozib qo'yamiz (birinchi taklif hisoblanadi) */
+function takYoz_(id, kim, ism) {
+  if (id === kim) return;
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(15000)) return;
+  try {
+    var s = sheet_(), n = find_(s, kim); if (!n || find_(s, id)) return;
+    var v = takV_(); if (find_(v, id)) return;
+    var r = s.getRange(n, 1, 1, USTUN).getValues()[0]; if (holat_(r) === 'rad') return;
+    v.appendRow([id, name_(ism).slice(0, 30), kim, r[1] + ' ' + r[2] + ' (' + r[3] + ')', new Date(), TAK_KUT]);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+}
+var q6Bot_ = bot_;
+bot_ = function (e) {
+  try {
+    if (props_().getProperty('HOOK') && e.parameter.h === props_().getProperty('HOOK')) {
+      var m = JSON.parse(e.postData.contents).message, x = m && m.chat && m.chat.type === 'private' && /^\/start r(\d{3,16})$/.exec(String(m.text || '').trim());
+      if (x) takYoz_(Number(m.from.id), Number(x[1]), m.from.first_name);
+    }
+  } catch (z) { Logger.log('Taklif: ' + z); }
+  return q6Bot_(e);
+};
+/* Do'st ro'yxatdan o'tdi: taklif qilganga +1 va xabar */
+function takQosh_(id) {
+  if (!find_(takV_(), id)) return;
+  var lock = LockService.getScriptLock(), kim = 0, ism = ''; if (!lock.tryLock(15000)) return;
+  try {
+    var v = takV_(), n = find_(v, id), x = v.getRange(n, 1, 1, 6).getValues()[0]; if (x[5] !== TAK_KUT) return;
+    var s = sheet_(), row = find_(s, id); if (!row) return;
+    var r = s.getRange(row, 1, 1, USTUN).getValues()[0], bir = all_(s).filter(function (y) { return String(y[19]) === String(r[19]); }).length;
+    x[1] = r[1] + ' ' + r[2] + ' (' + r[3] + ')'; x[4] = new Date(); x[5] = bir > TAK_RAQAM ? 'raqam takror' : TAK_OK;
+    v.getRange(n, 1, 1, 6).setValues([x]); SpreadsheetApp.flush();
+    if (x[5] === TAK_OK) { kim = Number(x[2]); ism = r[1]; takUnut_(kim); }
+  } finally { lock.releaseLock(); }
+  if (kim) tg_('sendMessage', { chat_id: kim, text: '🎉 Do\'stingiz ' + ism + ' botga qo\'shildi!\n\n🪙 Sizga +' + TAKLIF_TANGA + ' tanga berildi. Jami chaqirgan do\'stlaringiz: ' + takSon_(kim) + ' ta.\n\nTangaga bog\'ingiz uchun gul, jonivor va bezak oling 🌷', reply_markup: { inline_keyboard: [[{ text: '🌳 Bog\'imni ochish', web_app: { url: APP } }]] } });
+}
+/* Taklif sahifasi: havola, do'stlar va eng ko'p chaqirganlar */
+function takSahifa_(id) {
+  var s = sheet_(); if (!find_(s, id)) return { err: 'reg' };
+  var R = takR_(), S = {}, son = {}, qisqa = function (r) { return r[1] + ' ' + String(r[2]).charAt(0) + '.'; };
+  all_(s).forEach(function (r) { S[r[0]] = r; });
+  R.forEach(function (x) { if (x[5] === TAK_OK) son[x[2]] = (son[x[2]] || 0) + 1; });
+  var top = Object.keys(son).filter(function (k) { var r = S[k]; return r && !adm_(r) && !yes_(r[18]) && holat_(r) !== 'rad'; }).sort(function (a, b) { return son[b] - son[a]; }).slice(0, 10)
+    .map(function (k) { return [qisqa(S[k]), S[k][3], son[k], Number(k) === id ? 1 : 0]; });
+  var men = R.filter(function (x) { return Number(x[2]) === id; });
+  return { tak: { n: son[id] || 0, b: TAKLIF_TANGA, h: takHavola_(id), d: men.filter(function (x) { return x[5] === TAK_OK && S[x[0]]; }).slice(-30).reverse().map(function (x) { return [qisqa(S[x[0]]), S[x[0]][3]]; }), k: men.filter(function (x) { return x[5] === TAK_KUT; }).length, top: top } };
+}
+var q6Handle_ = handle_;
+handle_ = function (id, q) {
+  if (q && q.act === 'tak') {
+    var c = CacheService.getScriptCache(), k = 'takr' + id, n = Number(c.get(k) || 0) + 1; c.put(k, String(n), 60);
+    return n > 20 ? { err: 'band' } : yopiq_(id) ? { err: 'kanal' } : takSahifa_(id);
+  }
+  var o = q6Handle_(id, q);
+  if (q && q.act === 'reg' && o && o.me) try { takQosh_(id); } catch (e) { Logger.log('Taklif: ' + e); }
+  return o;
+};
+var q6Me_ = me_;
+me_ = function (r, K) { var o = q6Me_(r, K); try { if (props_().getProperty('BOT')) { o.tk = takSon_(Number(r[0])); o.tb = TAKLIF_TANGA; } } catch (e) {} return o; };
+/* Ustoz o'quvchini chiqarib yuborsa, u taklif hisobidan ham chiqadi; qaytarsa, qaytadi */
+var q6Tasdiq_ = tasdiq_;
+tasdiq_ = function (q) {
+  var o = q6Tasdiq_(q), d = String(q.data || '').match(/^(?:ha|yoq):(\d+)$/);
+  if (d) try {
+    var v = takV_(), n = find_(v, Number(d[1])), s = sheet_(), row = find_(s, Number(d[1]));
+    if (n && row) {
+      var x = v.getRange(n, 1, 1, 6).getValues()[0], rad = holat_(s.getRange(row, 1, 1, USTUN).getValues()[0]) === 'rad', y = rad && x[5] === TAK_OK ? 'rad' : !rad && x[5] === 'rad' ? TAK_OK : '';
+      if (y) { v.getRange(n, 6, 1, 1).setValues([[y]]); takUnut_(Number(x[2])); }
+    }
+  } catch (e) { Logger.log('Taklif: ' + e); }
+  return o;
+};
+/* BIR MARTA ISHGA TUSHIRILADI */
+function taklifniYoqish() {
+  if (typeof q5Handle_ !== 'function' || !/q6Handle_/.test(String(handle_)) || !/q6Bot_/.test(String(bot_)) || !/q5Handle_/.test(String(q6Handle_))) throw new Error('Bu fayl ro\'yxatning ENG PASTIDA, Qahramon dan keyin turishi kerak. Uni pastga suring va qayta ishga tushiring.');
+  var b = tg_('getMe', {}); if (!b.ok || !b.result.username) throw new Error('Telegram javob bermadi. Birozdan keyin qayta ishga tushiring.');
+  props_().setProperty('BOT', b.result.username); takV_();
+  ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: '🎁 Taklif tizimi yoqildi!\n\n✅ Har bir o\'quvchining o\'z havolasi bor\n✅ Do\'sti ro\'yxatdan o\'tsa, unga +' + TAKLIF_TANGA + ' tanga\n✅ Kim kimni chaqirgani jadvalning "Taklif" varag\'ida\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.' }); });
+  Logger.log('TAYYOR. Bot: @' + b.result.username + '. Endi: Новая версия.');
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
