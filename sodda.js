@@ -58,7 +58,7 @@ const och={songs:{0:1},serial:{0:1},podkast:{0:1},rank:{}};
 function yig(t){const O=och[t];if(!O)return;[...app.children].filter(x=>x.tagName==="H2").forEach((h,i)=>{
   const d=document.createElement("details"),s=document.createElement("summary");d.className="s-d";s.textContent=h.textContent;d.append(s);d.open=!!O[i];d.ontoggle=()=>{O[i]=d.open?1:0};
   let x=h.nextSibling;h.replaceWith(d);while(x&&x.tagName!=="H2"){const n=x.nextSibling;d.append(x);x=n}})}
-const os=show;show=(h,ich)=>{os(h,ich);bezak();const gate=document.body.classList.contains("gate"),bosh=tab==="bugun"&&!inner&&!gate;app.classList.toggle("s-b",bosh);if(gate)return;
+const os=show;show=(h,ich)=>{os(h,ich);bezak();const gate=document.body.classList.contains("gate"),bosh=tab==="bugun"&&!inner&&!gate;if(tab==="yol"&&!inner){nb.classList.remove("on");return}app.classList.toggle("s-b",bosh);if(gate)return;
   if(bosh)app.querySelectorAll(":scope>h2").forEach(x=>{if(x.textContent==="Bugungi lug'at")x.className="s-h"});
   const bol=!["bugun","okean","rank"].includes(tab);nb.classList.toggle("on",bol||tab==="okean");
   if(!inner){yig(tab);if(bol)app.insertAdjacentHTML("afterbegin",`<button class="back" data-tab="okean">← O'rganish</button>`)}};

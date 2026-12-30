@@ -65,7 +65,7 @@ const ishlar=()=>{const O=x=>Object.values(x||{}),bor=x=>O(x).filter(Boolean).le
   for(const k of["erc-uz-1","big-questions-1"])for(const x of O(L(k).done))n+=bor(x);
   for(const x of O(L("voc-1").d))n+=bor(x);for(const x of O(L("abc-1").d))n+=bor(x);
   for(const b of[...O(L("library-1")),...O(L("jasur-1")),...O(L("drakula-1"))])for(const x of O(b&&b.done))n+=bor(x);
-  n+=Object.keys(L("cefr_n")).filter(k=>!/^d_/.test(k)).length;
+  n+=Object.keys(L("yol-1").d||{}).length;n+=Object.keys(L("cefr_n")).filter(k=>!/^d_/.test(k)).length;
   n+=O(L("english-stories").v).filter(x=>x&&x.ok).length;
   return n};
 const kunFarq=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
@@ -310,13 +310,15 @@ const dBg=()=>{const w=window.bugun;window.bugun=()=>{w();dMount();dBogRasm()}};
 window.bugun=()=>{
   let P=load("ek_bugun",null);olov(P);const d=daraja();
   if(!P||P.k!==sana()||P.d!==d||!P.L.length||birS()&&!P.L.some(t=>t.y==="abc")&&!abcOk(30)){P={k:sana(),d,L:reja(d)};save("ek_bugun",P)}
-  const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};dYangila(n);
-  show(`<div class="b-t"><h1>${me.ism?`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+(window.UNVON?UNVON.karta():"")+daraxt()+
+  const o=olov(P),ok=P.L.map(bajar),n=ok.filter(Boolean).length,N=P.L.length,nx=ok.indexOf(false),me=load("ek_me",{})||{};const YL=!!(window.YOL&&YOL.on());dYangila(YL?((load("yol-1",{})||{}).kun||{}).k===sana():n);
+  show(`<div class="b-t"><h1>${me.ism?YL?"🌳 Bog'im":`Salom, ${esc(me.ism)}! 👋`:"Bugungi darsim"}</h1>${o?`<span class="b-o" aria-label="Ketma-ket ${o} kun">🔥 ${o} kun</span>`:""}</div>`+(window.UNVON?UNVON.karta():"")+daraxt()+(YL?takKarta():
   (n===N?`<div class="b-z"><b>${N?"🎉 Bugungi reja tugadi!":"🏆 Hamma darslar tugadi!"}</b><p>${N?"Barakalla! Yangi reja ertaga chiqadi. Yana mashq qilmoqchi bo'lsangiz, «O'rganish» bo'limidan tanlang.":"«O'rganish» bo'limidan istaganingizni takrorlang."}</p></div>`
     :`<p class="sub" style="margin-bottom:4px">Bugungi ${N} ta vazifa. Bajarildi: ${n} / ${N}</p><div class="b-p"><i style="width:${n/N*100}%"></i></div>`)+
   P.L.map((t,i)=>`<button class="b-c ${ok[i]?"done":i===nx?"nav":""}" data-bv="${i}"><span class="row"><span class="e">${ok[i]?"✓":t.b}</span><span><span class="name">${esc(t.n)}</span><span class="meta">${ok[i]?"Bajarildi":esc(t.s)}</span></span></span>${i===nx?`<span class="btn">▶ Boshlash</span>`:""}</button>`).join("")+
-  takKarta()+lugat()+`<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`,false)};
+  takKarta()+lugat()+`<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`),false)};
 dBg();
+/* Yo'lim (yol.js) dars tugaganda shu yerga xabar beradi: tanga, suv va qal'a sovg'asi */
+window.BOG={dars(){const o={};darslar().forEach(x=>{o[x.i]=x.ok});return o},qosh(z){const a=DT?DT.t:(load("ek_daraxt",{}).t||0);dYangila(1);if(z){DT.t+=z;dYoz()}return DT.t-a}};
 /* ---------- DO'STNI TAKLIF QILISH ---------- Google Jadvalda Taklif kodi yoqilgach o'zi paydo bo'ladi */
 const tst=document.createElement("style");tst.textContent=`.t-k{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(120deg,#8a3a1f,#7a2f55);border-radius:20px;padding:16px;margin:0 0 20px}#app.s-b>.t-k{order:5}.t-k i{font-style:normal;font-size:44px;line-height:1}.t-k span{flex:1;min-width:0}.t-k b{display:block;font-size:19px;line-height:1.25}.t-k small{color:#ffe3d2;font-size:15px}.t-k em{flex:none;font-style:normal;font-weight:800;background:#ffd166;color:#3a2400;border-radius:99px;padding:7px 12px;font-size:17px}
 .t-h{background:linear-gradient(160deg,#8a3a1f,#7a2f55 60%,#43306f);border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:14px}.t-h i{font-style:normal;font-size:72px;line-height:1.1;display:block}.t-h h1{font-size:28px;margin:4px 0}.t-h p{color:#ffe9dc;margin:0}.t-h p b{color:#ffd166}.t-q{display:grid;gap:10px;margin:16px 0}.t-q div{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px}.t-q b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--main);color:var(--on);display:grid;place-items:center;font-size:19px}.t-s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}.t-s div{background:var(--card);border-radius:16px;padding:14px;text-align:center}.t-s b{display:block;font-size:30px;color:var(--main);line-height:1.2}`;document.head.append(tst);
