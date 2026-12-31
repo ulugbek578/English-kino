@@ -332,7 +332,7 @@ async function takOch(){show(`${back}<div class="t-h"><i>🎁</i><h1>Do'stingizn
   if(!r||!r.tak){o.textContent=r&&r.err==="band"?"Hozir band. Birozdan keyin qayta oching.":"Ochilmadi. Internetni tekshirib, qayta kiring.";return}
   const T=r.tak,M=load("ek_me",{})||{};if(T.n!==M.tk){M.tk=T.n;save("ek_me",M)}if(DT&&dTak())dYoz();
   const q=(a,c,b)=>`<div class="rt ${c||""}">${a}<i>${b}</i></div>`;
-  o.outerHTML=`<button class="btn" id="tu">📨 Do'stimga yuborish</button><button class="btn alt" id="tn">🔗 Havolani nusxalash</button><p id="tm" role="status" style="font-weight:700;text-align:center;min-height:1.5em"></p>
+  o.outerHTML=`<button class="btn" id="tu">📨 Do'stimga yuborish</button><button class="btn alt" id="tn">🔗 Havolani nusxalash</button><p id="tm" role="status" style="font-weight:700;text-align:center;min-height:1.5em"></p>${window.LIDER?LIDER.dost(T.n):""}
   <div class="t-q"><div><b>1</b><span>Havolangizni do'stingizga yuboring</span></div><div><b>2</b><span>Do'stingiz <strong>shu havola orqali</strong> kirib, ro'yxatdan o'tadi</span></div><div><b>3</b><span>Sizga ${T.b} tanga tushadi. Bog'ingizga gul va jonivorlar oling 🌷</span></div></div>
   <div class="t-s"><div><b>${T.n}</b>do'st qo'shildi</div><div><b>${T.n*T.b}</b>tanga olindi</div></div>${T.k?`<p class="meta" style="margin-top:10px">⏳ ${T.k} ta do'stingiz havolani ochgan, lekin hali ro'yxatdan o'tmagan. Eslatib qo'ying!</p>`:""}
   ${T.d.length?`<h2>Mening do'stlarim</h2>${T.d.map(x=>q(`<b>👋</b><span><strong>${esc(x[0])}</strong><small>${esc(x[1])}</small></span>`,"",`+${T.b}`)).join("")}`:""}
