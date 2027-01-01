@@ -313,6 +313,30 @@ addEventListener("DOMContentLoaded",()=>{
 });
 </script>
 <script>
+/* NATIJA ZAXIRASI. O'quvchining hamma natijasi Telegram bulutida (CloudStorage, har kimning o'ziniki) ham turadi.
+   Yangi telefon yoki tozalangan xotira: birinchi ochilishda natija o'zi qaytadi. Ball serverda, bog' ek_daraxt da alohida saqlanadi.
+   Bulutda: zx_m (ma'lumot) va zx_a_0.. / zx_b_0.. (bo'laklar). Yangi nusxa boshqa harfga yoziladi, zx_m eng oxirida: yarmida uzilsa, eskisi butun qoladi */
+{const P=Storage.prototype,yoz=P.setItem,L=localStorage,YO=/^(ek_(uid|eski|tek|me|sent|act|v2|bugun|tab|mine|zx|daraxt|qayt|k1|erkin)$|ak:|katta$|cefr$|esback$|__|tgWeb|telegram)/;let holat=0,oxir="",band=0,m0=null;
+const bulut=()=>{const w=window.Telegram&&Telegram.WebApp;return w&&w.initData&&w.isVersionAtLeast&&w.isVersionAtLeast("6.9")?w.CloudStorage:null},
+C=(f,...a)=>new Promise((h,y)=>{const t=setTimeout(()=>y("vaqt"),12000);bulut()[f](...a,(e,v)=>{clearTimeout(t);e?y(e):h(v)})}),
+yig=()=>{const o={};for(let i=0;i<L.length;i++){const k=L.key(i),v=L.getItem(k);if(!YO.test(k)&&v.length<2e5)o[k]=v}return o},
+matn=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]])),
+oqim=async(b,S)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(S)).arrayBuffer()),
+siq=async t=>{if(!window.CompressionStream)return"p"+t;const b=await oqim(new TextEncoder().encode(t),new CompressionStream("gzip"));let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return"g"+btoa(s)},
+och=async s=>s[0]==="p"?s.slice(1):new TextDecoder().decode(await oqim(Uint8Array.from(atob(s.slice(1)),c=>c.charCodeAt(0)),new DecompressionStream("gzip")));
+async function qaytar(){const x=await C("getItem","zx_m");m0=x?JSON.parse(x):null;if(!m0||L.getItem("ek_zx"))return 0;
+  const K=Array.from({length:m0.n},(_,i)=>`zx_${m0.h}_${i}`),v=await C("getItems",K),s=K.map(k=>v[k]||"").join("");if(s.length!==m0.u)throw"uzuq";
+  let n=0;for(const[k,z]of JSON.parse(await och(s))){const e=L.getItem(k);if(YO.test(k)||e!==null&&e.length>=z.length)continue;yoz.call(L,k,z);n++}return n}
+async function saqla(){if(holat!==1||band||window.AKK&&AKK.tek())return;const o=yig(),t=matn(o);if(t===oxir||!Object.keys(o).length)return;band=1;
+  try{const s=await siq(t),n=Math.ceil(s.length/4000),h=m0&&m0.h==="a"?"b":"a";if(n>200)return;for(let i=0;i<n;i++)await C("setItem",`zx_${h}_${i}`,s.slice(i*4000,i*4000+4000));
+    const m={h,n,u:s.length,t:Date.now()};await C("setItem","zx_m",JSON.stringify(m));m0=m;oxir=t}catch(e){}finally{band=0}}
+let u=0;(async function bosh(){if(!bulut()||window.AKK&&AKK.tek()){if(u++<60)setTimeout(bosh,400);return}
+  try{const n=await qaytar();yoz.call(L,"ek_zx","1");if(n){sessionStorage.setItem("ek_qaytdi","1");location.reload();return}holat=1;
+    if(sessionStorage.getItem("ek_qaytdi")){sessionStorage.removeItem("ek_qaytdi");const e=document.createElement("div");e.textContent="✅ Natijalaringiz qaytarildi";e.setAttribute("role","status");e.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#1b8a55;color:#fff;font-weight:800;font-size:18px;padding:12px 22px;border-radius:18px;width:max-content;max-width:92vw;z-index:60";document.body.append(e);setTimeout(()=>e.remove(),4000)}
+    setTimeout(saqla,5000);setInterval(saqla,45000);document.addEventListener("visibilitychange",()=>{if(document.hidden)saqla()})}catch(e){if(u++<8)setTimeout(bosh,15000)}})();
+window.ZAXIRA={saqla}}
+</script>
+<script>
 /* TEZ OCHILISH. Grammatika darslari, Lider va sertifikat fayllari bot ochilgandan KEYIN, orqada yuklanadi.
    GRAM(f): grammatika tayyor bo'lsa f darhol ishlaydi, bo'lmasa yuklanib bo'lgach. Yangi dars fayli GF ga, grammar.js dan OLDIN qo'shiladi */
 {const GF=["grammar2.js?v=1", "grammar3.js?v=1", "grammar4.js?v=1", "grammar5.js?v=1", "grammar6.js?v=1", "grammar7.js?v=1", "grammar8.js?v=1", "grammar9.js?v=1", "grammar10.js?v=1", "grammar11.js?v=1", "grammar12.js?v=1", "grammar.js?v=14"];let ok=0,ish=null,reja=0;

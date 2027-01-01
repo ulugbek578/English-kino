@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8">
+<html lang="uz"><head><meta charset="utf-8"><script src="kirish.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gulliver: The Flying Island</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
@@ -94,7 +94,7 @@ function shelf(){location.replace("library.html")}
 function toc(){const nx=Array.from({length:N},(_,i)=>i+1).find(n=>!full(n));
   $("#m").innerHTML=back("English Books","!")+`<div class="hero" style="margin-top:0">${img(B.art[1],"")}</div><div class="ttl"><p>Gulliver's Travels, 3-kitob</p><h1 lang="en">The Flying Island</h1></div><p style="font-size:20px;font-weight:700;margin-top:8px">Uchar orol</p>${ustoz&&Date.now()<OCH?`<p class="note" style="color:var(--main)">🔒 Faqat siz (ustoz) ko'ryapsiz. O'quvchilarga ${new Date(OCH).toLocaleString("ru-RU",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})} da ochiladi.</p>`:""}<p class="soft" style="margin-top:8px">Keyingi bob oldingisining hamma bo'limi tugagach ochiladi. Faqat Yozish ixtiyoriy.</p>${nx?`<button class="btn" data-h="gul-${nx}">${nx===1&&!Object.keys(dn(1)).length?"O'qishni boshlash":nx+"-bobni davom ettirish"}</button>`:`<div class="win"><b>🎉 Kitobni to'liq o'qidingiz!</b></div>`}`+
   B.ch.map((c,i)=>{const n=i+1,k=NEED.filter(x=>dn(n)[x]).length,o=open_(n);return`<button class="ch ${full(n)?"ok":""}" data-h="gul-${n}" ${o?"":"disabled"}>${img(B.art[i],"",'loading="lazy"')}<span><b lang="en">${n}. ${esc(c.t)}</b><small>${esc(c.u)}${o?`, ${k} / 5`:""}</small></span><em aria-label="${full(n)?"tugadi":o?"ochiq":"yopiq"}">${full(n)?"✓":o?"›":"🔒"}</em></button>`}).join("")+
-  `<p class="note">Jonathan Swift romani (1726) asosida B1 darajada qayta hikoya qilgan: Ulug'bek Rahmatov, 68-maktab ingliz tili fani o'qituvchisi.<br>Rasmlar: Pyle, Hodges, Vermeer, Wright of Derby, Bierstadt, Constable, Raphael, Le Brun, Robert, Rembrandt, Hokusai, Canaletto va boshqa rassomlar asarlari.</p>`}
+  `<p class="note">Jonathan Swift romani (1726) asosida B1 darajada qayta hikoya qilgan: Ulug'bek Raxmatov, 68-maktab ingliz tili fani o'qituvchisi.<br>Rasmlar: Pyle, Hodges, Vermeer, Wright of Derby, Bierstadt, Constable, Raphael, Le Brun, Robert, Rembrandt, Hokusai, Canaletto va boshqa rassomlar asarlari.</p>`}
 let cn=0,ck="o";
 function chapter(n,k){cn=n;ck=k;const c=B.ch[n-1],d=dn(n);
   $("#m").innerHTML=back("Boblar","gul")+`<div class="steps" role="group" aria-label="Bo'limlar">${ST.map(([x,t])=>`<button data-s="${x}" class="${d[x]?"ok":""}" ${x===k?'aria-current="step"':""}>${d[x]?"✓ ":""}${t}</button>`).join("")}</div><div id="p"></div>`;
