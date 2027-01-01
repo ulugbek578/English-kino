@@ -407,8 +407,9 @@ document.head.append(css);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const rich=(t,c,x)=>{const e=el(t,c);x.split('*').forEach((p,i)=>e.append(i%2?el('b',0,p):p));return e};
 const btn=(c,t,f)=>{const b=el('button',c,t);b.type='button';b.onclick=f;return b};
-const norm=s=>s.toLowerCase().replace(/[’‘`ʼ´]/g,"'").replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/[.?!,]/g,'').replace(/\s+/g,' ').trim();
-const right=(v,r)=>r.split('|').some(z=>norm(z)==norm(v));
+/* Qisqa va to'liq shakl bir xil (I'll = I will, can't = cannot, I've = I have), apostrofning hamma turi qabul qilinadi */
+const eqN=s=>String(s).toLowerCase().replace(/[’‘`´ʻʼ]/g,"'").replace(/\bcan't\b|\bcannot\b/g,"can not").replace(/\bwon't\b/g,"will not").replace(/\bshan't\b/g,"shall not").replace(/n't\b/g," not").replace(/'ve\b/g," have").replace(/'re\b/g," are").replace(/\bi'm\b/g,"i am").replace(/'ll\b/g," will").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim(),eqV=s=>{const n=eqN(s);return[n,...[" had"," would"].map(d=>n.replace(/'d\b/g,d))].flatMap(t=>[t,...[" has"," is"].map(x=>t.replace(/(^|\b(?:he|she|it|who|what|where|that|there|someone|somebody))'s\b/g,"$1"+x).trim())])},teng=(a,b)=>{const x=eqV(a);return eqV(b).some(z=>x.includes(z))};const norm=eqN;
+const right=(v,r)=>r.split('|').some(z=>teng(z,v));
 const nice=s=>s.replace(/\|/g,' / ').replace(/'/g,'’');
 const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/’/g,"'"));u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
 /* OVOZ: grammar2_audio.bin ichidan faqat kerakli qismi yuklanadi. Topilmasa, telefon ovozi o'qiydi */

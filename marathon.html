@@ -132,7 +132,7 @@ const gi=k=>`<svg viewBox="0 0 52 52" aria-hidden="true">${GI[k]}</svg>`;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>s.toLowerCase().replace(/[’‘`´ʻʼ]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ').trim();
 const READY=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r):r());
 const KEY='reading-articles-book1';
 let S={u:{},best:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
