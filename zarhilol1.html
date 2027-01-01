@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8">
+<html lang="uz"><head><meta charset="utf-8"><script src="kirish.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zarhilol: The Blue Door</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
@@ -97,7 +97,7 @@ function shelf(){location.replace("library.html")}
 function toc(){const nx=Array.from({length:N},(_,i)=>i+1).find(n=>!full(n));
   $("#m").innerHTML=back("English Books","!")+`<div class="hero" style="margin-top:0">${img(B.art[3],"")}</div><div class="ttl"><p>Zarhilol: The Seven Doors, 1-kitob</p><h1 lang="en">The Blue Door</h1></div><p style="font-size:20px;font-weight:700;margin-top:8px">Ko'k eshik</p>${ustoz&&Date.now()<OCH?`<p class="note" style="color:var(--main)">🔒 Faqat siz (ustoz) ko'ryapsiz. O'quvchilarga ${new Date(OCH).toLocaleString("ru-RU",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})} da ochiladi.</p>`:""}<p class="soft" style="margin-top:8px">Keyingi bob oldingisining hamma bo'limi tugagach ochiladi. Faqat Yozish ixtiyoriy.</p>${nx?`<button class="btn" data-h="gul-${nx}">${nx===1&&!Object.keys(dn(1)).length?"O'qishni boshlash":nx+"-bobni davom ettirish"}</button>`:`<div class="win"><b>🎉 Kitobni to'liq o'qidingiz!</b></div>`}`+
   B.ch.map((c,i)=>{const n=i+1,k=NEED.filter(x=>dn(n)[x]).length,o=open_(n);return`<button class="ch ${full(n)?"ok":""}" data-h="gul-${n}" ${o?"":"disabled"}>${img(B.art[i],"",'loading="lazy"')}<span><b lang="en">${n}. ${esc(c.t)}</b><small>${esc(c.u)}${o?`, ${k} / 5`:""}</small></span><em aria-label="${full(n)?"tugadi":o?"ochiq":"yopiq"}">${full(n)?"✓":o?"›":"🔒"}</em></button>`}).join("")+
-  `${qulf()}<p class="note">Muallif: Ulug'bek Rahmatov, 68-maktab ingliz tili fani o'qituvchisi. B1 daraja, inglizcha va o'zbekcha.</p>`}
+  `${qulf()}<p class="note">Muallif: Ulug'bek Raxmatov, 68-maktab ingliz tili fani o'qituvchisi. B1 daraja, inglizcha va o'zbekcha.</p>`}
 /* ---------- yashirin harflar va 2-kitob qulfi ---------- */
 const xesh=t=>{let v=5381;for(const c of t)v=(Math.imul(v,33)+c.charCodeAt(0))>>>0;return v},toza=t=>String(t).toUpperCase().replace(/[^A-Z]/g,"");
 const JX=[2089278223, 231118581, 3318966235, 947304342, 2088931085, 2227185548, 2777914206, 193463075, 242126887, 3051860388, 236705718, 193461038, 193459810, 193454780, 2089006041],QX=1103807345,harf=()=>bk().harf=bk().harf||{};
