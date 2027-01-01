@@ -1,4 +1,4 @@
-/* PRE-INTERMEDIATE GRAMMATIKA. Matn, misol va mashqlar o'zimizniki. Muallif: Ulug'bek Rahmatov.
+/* PRE-INTERMEDIATE GRAMMATIKA. Matn, misol va mashqlar o'zimizniki. Muallif: Ulug'bek Raxmatov.
    L darslar (n: o'zgarmas raqam, natija shu bilan saqlanadi; rev: takrorlash), A ovozning pre_audio.bin dagi joyi. Yangi dars qo'shilsa, grammar.js dagi PRE_L ga raqami yoziladi. */
 /* To'liq gap: ovoz va izoh uchun */
 window.FULL=(E,q)=>{if(E.k==="m")return q[0]+" "+q[1];if(E.text)return"";const r=E.k==="c"?q[1][q[2]]:q[1].split("|")[0];
