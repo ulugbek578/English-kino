@@ -163,7 +163,7 @@ $('#cont').onclick=()=>open(P.done);
 let ADM=false;try{ADM=!!JSON.parse(localStorage.getItem('ek_me')||'{}').adm}catch(e){}/* ustoz istalgan qismni ochib ko'ra oladi, natijasi yozilmaydi */
 function open(k){if(k>P.done&&!ADM||k>=D.length)return home();cur=k;$('#home').hidden=true;$('#les').hidden=false;$('#lt').textContent=`${D[k].n}. ${D[k].title}`;run(k<P.done?0:P.step)}
 const YOLB=location.search.includes('yol');$('#bk').onclick=()=>YOLB?ilova():home();/* 1-sinf papkasidan (abc.html) ochilgan bo'lsa, orqaga o'sha yerga qaytadi */
-const BIRS=location.search.includes('1sinf'),ilova=()=>location.href=BIRS&&!location.search.includes('yol')?'abc.html#gogo':'index.html';$('#ilova').onclick=ilova;if(BIRS){$('#ilova').textContent=YOLB?'← Xarita':'← 1-sinf';addEventListener('load',()=>{const q=location.hash.match(/^#e(\d+)$/);if(q)open(q[1]-1)})}
+const BIRS=location.search.includes('1sinf'),ilova=()=>location.href=BIRS&&!location.search.includes('yol')?'abc%20(5).html#gogo':'index.html';$('#ilova').onclick=ilova;if(BIRS){$('#ilova').textContent=YOLB?'← Xarita':'← 1-sinf';addEventListener('load',()=>{const q=location.hash.match(/^#e(\d+)$/);if(q)open(q[1]-1)})}
 if(tg?.initData&&tg.isVersionAtLeast?.('6.1')){tg.setHeaderColor('#0d1420');tg.setBackgroundColor('#0d1420');tg.BackButton.onClick(()=>cur===null||YOLB?ilova():home());tg.BackButton.show()}
 function run(s){clearInterval(clock);const rev=cur<P.done;$('#st').innerHTML=NM.map((x,i)=>`<span class="${i===s?'on':rev||i<s?'ok':''}">${i+1}. ${x}</span>`).join('');[video,pairs,spell,test][s](D[cur]);scrollTo(0,0)}
 function next(s){if(cur===P.done&&P.step===s){P.step=s+1;P.at=0;save()}run(s+1)}

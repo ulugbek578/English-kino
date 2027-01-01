@@ -352,7 +352,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   if(x.dataset.dar){save("ek_daraja",x.dataset.dar);home();return}
   if(!x.dataset.bv)return;const t=load("ek_bugun",{L:[]}).L[+x.dataset.bv];if(!t)return;
   if(t.y==="o"){const p=KURS[t.id];if(p.rev&&t.d%5===0){mark("rev"+t.d);ket("speed2.html#arcade")}else ket(p.f+matn(p,t.d))}
-  else if(t.y==="abc")ket("abc.html#k"+t.d);
+  else if(t.y==="abc")ket("abc%20(5).html#k"+t.d);
   else if(t.y==="e")ket("ertak.html#k"+t.d);
   else if(t.y==="m")ket(MULT[t.id][0]);
   else if(t.y==="v"){tab=t.tab;qayt=1;const i=MEDIA[tab].items.findIndex(m=>m.id===t.id);i<0?home():open_(i)}
