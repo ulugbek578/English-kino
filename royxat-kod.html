@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ro'yxat kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>📝 Ro'yxat kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>"Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Royxat</b>. U ro'yxatning <b>eng pastida</b> tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. <b>Boshqa fayllarga tegmang.</b></li><li>💾 ni bosing.</li><li>Tepadan <b>royxatniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing. Telegramga xabar keladi.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li><li>Botga <b>/sinov</b> deb yozing: savollarni o'zingiz ko'rasiz, hech narsa saqlanmaydi.</li></ol>
+<p>6-qadamda "Новое развертывание" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* RO'YXAT: /start bosilganda bot chatning o'zida birma-bir so'raydi: ism, familiya, sinf, sinf harfi, telefon.
+   Bu fayl ro'yxatning ENG PASTIDA turadi. Boshqa fayllarni o'zgartirmaydi: o'chirilsa, eski holat qaytadi.
+   Ro'yxatdan o'tgan o'quvchi va ustozga /start eskicha ishlaydi. Ustoz /sinov yozsa, savollarni o'zi ko'radi, hech narsa saqlanmaydi.
+   Javoblar 6 soat eslab turiladi. Yakunda ilovadagi bilan bir xil yo'l (handle_ reg) orqali yoziladi: taklif, tasdiq va xabarlar ham ishlaydi. */
+var RX_SINF = [['1', '2', '3', '4'], ['5', '6', '7', '8'], ['9', '10', '11', 'Boshqa']], RX_HARF = [['A', 'B', 'C', 'D'], ['E', 'F', 'G', 'H'], ['Harfi yo\'q']];
+function rxOl_(id) { var t = CacheService.getScriptCache().get('rx' + id); return t ? JSON.parse(t) : null; }
+function rxQoy_(id, x) { CacheService.getScriptCache().put('rx' + id, JSON.stringify(x), 21600); }
+function rxUch_(id) { CacheService.getScriptCache().remove('rx' + id); }
+function rxTug_(R) { return { keyboard: R.map(function (q) { return q.map(function (t) { return typeof t === 'string' ? { text: t } : t; }); }), resize_keyboard: true, one_time_keyboard: true }; }
+function rxYoz_(id, t, k) { return tg_('sendMessage', { chat_id: id, text: t, reply_markup: k || { remove_keyboard: true } }); }
+function rxIsm_(t, n) { var s = name_(t).slice(0, n).trim(); return s.length < 2 ? '' : s; }
+function rxTel_(t) { var d = String(t || '').replace(/\D/g, ''); if (d.length === 9) d = '998' + d; return /^998\d{9}$/.test(d) ? '+998 ' + d.slice(3, 5) + ' ' + d.slice(5, 8) + ' ' + d.slice(8, 10) + ' ' + d.slice(10) : ''; }
+/* Savollar. old: xato javobdan keyin tepaga qo'shiladigan izoh */
+function rxSora_(id, x, old) {
+  old = old ? old + '\n\n' : '';
+  if (x.q === 'ism') return rxYoz_(id, old + '1/5. Ismingiz nima?' + (x.t1 ? '\n\nPastdagi tugmani bosing yoki o\'zingiz yozing 👇' : '\n\nYozib yuboring, masalan: Madina'), x.t1 ? rxTug_([[x.t1]]) : null);
+  if (x.q === 'fam') return rxYoz_(id, old + '2/5. Familiyangiz nima?' + (x.t2 ? '\n\nPastdagi tugmani bosing yoki o\'zingiz yozing 👇' : '\n\nYozib yuboring, masalan: Karimova'), x.t2 ? rxTug_([[x.t2]]) : null);
+  if (x.q === 'sinf') return rxYoz_(id, old + '3/5. Nechanchi sinfda o\'qiysiz? 👇', rxTug_(RX_SINF));
+  if (x.q === 'harf') return rxYoz_(id, old + '4/5. Sinfingiz harfi qaysi? 👇', rxTug_(RX_HARF));
+  return rxYoz_(id, old + (x.sinf === 'Boshqa' ? '4/4' : '5/5') + '. Telefon raqamingiz? O\'zingizniki yoki ota-onangizniki.\n\n📱 Pastdagi tugmani bosing yoki yozing: 90 123 45 67\n\n🔒 Raqamni faqat ustoz ko\'radi, reytingda chiqmaydi. Yuborsangiz, ma\'lumotlaringiz saqlanishiga rozi bo\'lasiz. 18 yoshga to\'lmagan bo\'lsangiz, avval ota-onangizdan so\'rang.',
+    rxTug_([[{ text: '📱 Raqamimni yuborish', request_contact: true }]]));
+}
+function rxBoshla_(id, kim, sinov) {
+  var x = { q: 'ism', t1: rxIsm_(kim.first_name, 20), t2: rxIsm_(kim.last_name, 24) }; if (sinov) x.sinov = 1;
+  rxQoy_(id, x); rxSora_(id, x, 'Assalomu alaykum! 👋\nFuture Leaders botiga xush kelibsiz!\n\nKeling, tanishamiz. 5 ta qisqa savol, yarim daqiqa.');
+}
+/* Javobni tekshirib, keyingi savolga o'tadi */
+function rxJavob_(id, x, m) {
+  var t = String(m.text || '').trim();
+  if (x.q === 'ism') { x.ism = rxIsm_(t, 20); if (!x.ism) return rxSora_(id, x, '🙂 Ismni harflar bilan yozing.'); x.q = 'fam'; }
+  else if (x.q === 'fam') { x.fam = rxIsm_(t, 24); if (!x.fam) return rxSora_(id, x, '🙂 Familiyani harflar bilan yozing.'); x.q = 'sinf'; }
+  else if (x.q === 'sinf') {
+    var b = /^boshqa$/i.test(t), s = t.match(/^(\d{1,2})(?:\s*[- ]?\s*([A-Ha-h]))?(?:\s*-?\s*sinf)?$/);
+    if (!b && !(s && Number(s[1]) >= 1 && Number(s[1]) <= 11)) return rxSora_(id, x, '🙂 Sinfni pastdagi tugmalardan tanlang.');
+    x.sinf = b ? 'Boshqa' : String(Number(s[1])) + (s[2] ? '-' + s[2].toUpperCase() : ''); x.q = b || s[2] ? 'tel' : 'harf';
+  }
+  else if (x.q === 'harf') {
+    if (/^[A-Ha-h]$/.test(t)) x.sinf += '-' + t.toUpperCase(); else if (!/yo.?q/i.test(t)) return rxSora_(id, x, '🙂 Harfni pastdagi tugmalardan tanlang.');
+    x.q = 'tel';
+  }
+  else {
+    var n = rxTel_(m.contact ? m.contact.phone_number : t); if (!n) return rxSora_(id, x, '🙂 Raqam to\'liq emas. Masalan: 90 123 45 67');
+    return rxTugat_(id, x, n);
+  }
+  rxQoy_(id, x); rxSora_(id, x, x.q === 'fam' ? 'Juda yaxshi, ' + x.ism + '! 😊' : '');
+}
+function rxTugat_(id, x, tel) {
+  if (x.sinov) { rxUch_(id); return rxYoz_(id, '✅ Sinov tugadi. Hech narsa saqlanmadi.\n\n👤 ' + x.ism + ' ' + x.fam + '\n🏫 ' + x.sinf + '\n📞 ' + tel); }
+  var o = handle_(id, { act: 'reg', ism: x.ism, fam: x.fam, sinf: x.sinf, tel: tel });
+  if (o && o.me) {
+    rxUch_(id);
+    rxYoz_(id, '🎉 Tabriklaymiz, ' + x.ism + '! Ro\'yxatdan o\'tdingiz.\n\n👤 ' + x.ism + ' ' + x.fam + '\n🏫 Sinf: ' + x.sinf + '\n\nXato bo\'lsa, ilovada Profil → Ma\'lumotlarim dan to\'g\'rilaysiz.');
+    return tg_('sendMessage', msg_(id, 'Endi birinchi darsni boshlaymiz! Pastdagi tugmani bosing 👇'));
+  }
+  var e = o && o.err; if (e === 'kanal') return kanalXabar_(id);
+  if (e === 'ism') { x.q = 'ism'; rxQoy_(id, x); return rxSora_(id, x, '🙂 Ism yoki familiya qabul qilinmadi. Qaytadan yozamiz.'); }
+  return rxSora_(id, x, e === 'tel' ? '🙂 Bu raqam qabul qilinmadi.' : '⏳ Hozir band. Bir daqiqadan keyin raqamni yana yuboring.');
+}
+/* 1 qaytsa, xabar shu yerda javoblandi. 0 bo'lsa, eski yo'l davom etadi */
+function rxIsh_(u) {
+  var q = u.callback_query, m = u.message, kim = q ? q.from : m && m.from; if (!kim) return 0;
+  if (q ? q.data !== 'azo' : !m.chat || m.chat.type !== 'private') return 0;
+  var id = Number(kim.id), t = q ? '' : String(m.text || '').trim(), x = rxOl_(id), sh = sheet_(), ust = ustozlar_(sh).indexOf(id) >= 0, c = CacheService.getScriptCache(), k = 'u' + u.update_id;
+  var sinov = ust && /^\/sinov$/.test(t);
+  if (!sinov && !(x && x.sinov)) { if (ust || find_(sh, id)) { if (x) rxUch_(id); return 0; } if (/^\/start L/.test(t) || yopiq_(id)) return 0; } // ro'yxatda bor, QR yoki kanalga a'zo emas
+  if (x && x.sinov && !sinov && /^\//.test(t)) { rxUch_(id); return 0; }
+  if (c.get(k)) return 1; c.put(k, '1', 3600);
+  if (sinov) { rxBoshla_(id, kim, 1); return 1; }
+  if (q) { tg_('answerCallbackQuery', { callback_query_id: q.id, text: 'Rahmat! ✅' }); if (x) rxSora_(id, x); else rxBoshla_(id, kim); return 1; }
+  if (!x) tashrif_(id, kim.first_name);
+  var d = t.match(/^\/start r(\d{3,16})$/); if (d && typeof takYoz_ === 'function') takYoz_(id, Number(d[1]), kim.first_name);
+  if (!x || /^\/start/.test(t)) rxBoshla_(id, kim); else rxJavob_(id, x, m);
+  return 1;
+}
+var q9Bot_ = bot_;
+bot_ = function (e) {
+  try {
+    if (props_().getProperty('HOOK') && e.parameter.h === props_().getProperty('HOOK') && rxIsh_(JSON.parse(e.postData.contents))) return;
+  } catch (z) { Logger.log('Royxat: ' + z); }
+  return q9Bot_(e);
+};
+/* BIR MARTA ISHGA TUSHIRILADI */
+function royxatniYoqish() {
+  if (!/q9Bot_/.test(String(bot_)) || typeof yopiq_ !== 'function') throw new Error('Bu fayl ro\'yxatning ENG PASTIDA turishi kerak. Uni pastga suring va qayta ishga tushiring.');
+  ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: '📝 Chatda ro\'yxatdan o\'tish tayyor!\n\nYangi o\'quvchi /start bossa, bot ism, familiya, sinf va telefonni birma-bir so\'raydi.\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.\nKeyin o\'zingiz ko\'rish uchun botga /sinov deb yozing: hech narsa saqlanmaydi.' }); });
+  Logger.log('TAYYOR. Endi: Новая версия.');
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
