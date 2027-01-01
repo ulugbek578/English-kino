@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Unit kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>📝 Unit kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>"Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Unit</b>. U ro'yxatning <b>eng pastida</b>, boshqa hamma fayldan keyin tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. <b>Boshqa fayllarga tegmang.</b></li><li>💾 ni bosing.</li><li><b>unitniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing. Telegramga xabar keladi.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li></ol>
+<p>6-qadamda "Новое развертывание" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* UNIT. Ro'yxatning ENG PASTIDA turadi. Unit testlari (20 ta unit, 40 tadan savol) uchun reyting bali.
+   Boshqa fayllarni o'zgartirmaydi: o'chirilsa, eski holat qaytadi. Kunlik 400 ball chegarasi bunga ham amal qiladi. */
+/* O'ZGARTIRISH MUMKIN: [kamida nechta to'g'ri, ball] */
+var UNIT_BALL = [[40, 100], [39, 50], [36, 30], [28, 20]];
+var unPoints_;
+if (typeof points_ === 'function' && !unPoints_) {
+unPoints_ = points_;
+points_ = function (k, v) {
+  var m = /^u(\d{1,2})$/.exec(k); if (!m) return unPoints_(k, v);
+  v = Math.floor(Number(v)) || 0; if (v > 40 || !(Number(m[1]) >= 1 && Number(m[1]) <= 20)) return 0;
+  for (var i = 0; i < UNIT_BALL.length; i++) if (v >= UNIT_BALL[i][0]) return UNIT_BALL[i][1];
+  return 0;
+};
+}
+/* Ilovaga belgi: server unit ballarini biladi (busiz ilova ularni yubormaydi, ball yo'qolmaydi) */
+var unMe_;
+if (typeof me_ === 'function' && !unMe_) { unMe_ = me_; me_ = function (r, K) { var o = unMe_(r, K); o.ub = 1; return o; }; }
+/* BIR MARTA ISHGA TUSHIRILADI: tekshiradi va Telegramga xabar beradi */
+function unitniYoqish() {
+  if (!unPoints_ || !unMe_ || points_('u1', 40) !== UNIT_BALL[0][1] || points_('g0.0', 3) !== 15) throw new Error('Bu fayl ro\'yxatning ENG PASTIDA turishi kerak. Uni pastga suring va qayta ishga tushiring.');
+  var t = '📝 Unit kodi yoqildi!\n\n' + UNIT_BALL.map(function (x) { return (x[0] === 40 ? '40 ta' : x[0] + ' tadan') + ' to\'g\'ri: ' + x[1] + ' ball'; }).join('\n') + '\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.';
+  ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: t }); });
+  Logger.log('TAYYOR. Endi: Новая версия.');
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>

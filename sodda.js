@@ -54,8 +54,10 @@ const B=[["learn","📚","Grammatika","Qoida, mashq, o'yin","#ffb938"],["read","
 /* BUGUN SIZGA: har kuni bitta aniq tavsiya, navbat bilan almashadi. [belgi, yozuv, tugma] */
 const TVS=[["📒","10 ta yangi so'z o'rganing","data-voc"],["🎵","Bitta qo'shiq eshitib, testini ishlang",'data-tab="songs"'],["📖","Bitta matn o'qing",'data-tab="read"'],["🗣","Bitta videoni eshitib, takrorlang","data-soya"],["📕","Kitobdan bitta bob o'qing","data-kitob"],["🎧","Bitta inglizcha hikoya tinglang",'data-tab="podkast"'],["🎬","Bitta multfilm qismini ko'ring",'data-tab="serial"']];
 const tvs=()=>{const[i,t,a]=TVS[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%TVS.length];return`<button class="s-t" ${a}><i>${i}</i><span><small>Bugun sizga</small><b>${t}</b></span><em>Ochish</em></button>`};
+/* Unit testlari: O'rganish sahifasining tepasida turadi, Grammatika ichida ham bor */
+const unt=()=>{const X=load("ek_unit",{}),n=Object.values(X).filter(r=>r&&r.b>=70).length;return`<button class="s-w" data-unt style="--r:#f0b94a"><span class="row"><i>📝</i><span><b>Unit testlari</b><br><small>${n?`${n} / 20 unit tugadi`:"20 ta unit, 40 tadan savol. Har biriga 100 ballgacha"}</small></span></span></button>`};
 function okean(){
-  show(`<h1>O'rganish</h1><p class="sub">Asosiy darslar Yo'limda. Bu yerda xohlaganingizni qo'shimcha ishlaysiz.</p>${tvs()}<div class="s-g">`+abc()+soya()+kitob()+B.map(([t,i,n,z,r])=>{let q=null;try{q=hisob[t]&&hisob[t]()}catch(e){}
+  show(`<h1>O'rganish</h1><p class="sub">Asosiy darslar Yo'limda. Bu yerda xohlaganingizni qo'shimcha ishlaysiz.</p>${tvs()}<div class="s-g">`+unt()+abc()+soya()+kitob()+B.map(([t,i,n,z,r])=>{let q=null;try{q=hisob[t]&&hisob[t]()}catch(e){}
     return`<button ${t==="voc"?"data-voc":`data-tab="${t}"`} style="--r:${r}"><i>${i}</i><b>${n}</b><small>${q&&q[0]?`${q[0]} / ${q[1]} ${q[2]} tugadi`:z}</small>${q&&q[1]?`<u><em style="width:${q[0]?Math.max(4,q[0]/q[1]*100):0}%"></em></u>`:""}</button>`}).join("")+
     `<button class="s-w" data-tab="cefr" style="--r:#7ce0e0"><span class="row"><i>💎</i><span><b>CEFR kursi</b><br><small>Alohida kurs, ustoz ochib beradi</small></span></span></button></div>`,false)}
 const oh=home;home=()=>tab==="okean"?okean():oh();

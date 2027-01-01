@@ -22,7 +22,12 @@ const items=()=>{const o={},g=load("ek_less",{}),d=load("ek_done",{}),u=load("sp
   for(const k in u){const x=u[k]&&u[k].d||{},v=(x.t?1:0)|(x.q?2:0);if(v)o["r"+k]=v}
   /* Multfilm seriallar (mashqda 5 tadan 3 ta) va Vocabulary kunlik testi. Server Qahramon kodini olgach yuboriladi */
   if(me&&me.bq){const c=load("multkino",{}),V=load("voc-1",{}).d||{};for(const k in c)if(/^[\w-]{11}$/.test(k)&&c[k]>=3)o["c"+k]=1;for(const n in V)if(V[n]&&V[n].t)o["d"+n]=1}
+  /* Unit testlari: u1..u20 = 40 tadan nechta to'g'ri. Server "Unit" kodini olgach yuboriladi, ungacha kutib turadi */
+  if(me&&me.ub){const X=load("ek_unit",{});for(const n in X){const t=unitT(X[n]);if(t>=28)o["u"+(+n+1)]=t}}
   return o};
+const unitT=r=>r?r.t||Math.round((r.b||0)*.4):0;
+/* Unit testlari tangasi: 40 ta = 50, 39 ta = 25, 36 tadan = 15, 28 tadan = 10. ek_unitc: qaysi unitga qancha berilgani */
+(function unitTanga(k=0){if(!window.BOG){if(k<40)setTimeout(()=>unitTanga(k+1),500);return}const X=load("ek_unit",{}),C=load("ek_unitc",{});let z=0;for(const n in X){const t=unitT(X[n]),b=t>=40?50:t>=39?25:t>=36?15:t>=28?10:0,f=b-(C[n]||0);if(f>0){z+=f;C[n]=b}}if(z){save("ek_unitc",C);BOG.qosh(z);toast(`+${z} 🪙 Unit testi uchun`)}})();
 /* ---------- UNVONLAR ---------- Jami ballga qarab beriladi, ball sarflanmaydi. [kerakli ball, belgi, o'zbekcha, inglizcha] */
 const UNV=[[0,"🌱","Boshlovchi","Beginner"],[1000,"🔎","Izlanuvchi","Explorer"],[3000,"📘","Bilimdon","Scholar"],[7000,"⭐","Zukko","Bright Star"],[15000,"🎓","Ustoz yordamchisi","Teacher's Helper"],[30000,"🏆","Chempion","Champion"],[50000,"👑","Future Leader","Future Leader"]];
 const uno=b=>UNV.reduce((a,x,i)=>b>=x[0]?i:a,0),son=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
