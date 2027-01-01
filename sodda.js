@@ -38,7 +38,7 @@ const bg=nav.querySelector('[data-tab="bugun"]');bg?bg.after(nb):nav.prepend(nb)
 /* Bo'limdagi natijani o'sha sahifaning o'zidan o'qiymiz, shunda yangi dars qo'shilsa, bu yer o'zgarmaydi */
 const oqi=t=>{const s=show,a=tab,m=mode,G=window.GP;let h="";try{show=x=>{h=x};tab=t;mode="lessons";if(t==="learn"){if(G)G.toliq=1;learn()}else home()}catch(e){h=""}finally{show=s;tab=a;mode=m;if(G)G.toliq=0}
   const x=document.createElement("template");x.innerHTML=h;return x.content};
-const hisob={learn(){const L=[...oqi("learn").querySelectorAll("[data-gl]")];return[L.filter(x=>x.classList.contains("done")).length,L.length,"dars"]},
+const hisob={learn(){const G=load("ek_less",{}),N=105;let n=0;for(let i=0;i<N;i++)if(i===4?load("ek_rev5",{best:-1}).best>=0:[0,1,2,3,4,5].every(j=>G[i+"."+j]))n++;return[n,N,"dars"]},
   read(){let a=0,b=0;oqi("read").querySelectorAll(".fd small").forEach(x=>{const m=x.textContent.match(/(\d+) \/ (\d+)/);if(m){a+=+m[1];b+=+m[2]}});return[a,b,"kun"]},
   songs(){const m=oqi("songs").textContent.match(/(\d+) \/ (\d+)/);return m?[+m[1],+m[2],"qo'shiq"]:[0,0,""]}};
 /* English Books: library.html dagi kitoblar (Jane Eyre 10 bob, Jasur, Drakula 15 bob) */
@@ -63,7 +63,7 @@ function yig(t){const O=och[t];if(!O)return;[...app.children].filter(x=>x.tagNam
   let x=h.nextSibling;h.replaceWith(d);while(x&&x.tagName!=="H2"){const n=x.nextSibling;d.append(x);x=n}})}
 const os=show;show=(h,ich)=>{os(h,ich);bezak();const gate=document.body.classList.contains("gate"),bosh=tab==="bugun"&&!inner&&!gate;if(tab==="yol"&&!inner){nb.classList.remove("on");return}app.classList.toggle("s-b",bosh);if(gate)return;
   if(bosh)app.querySelectorAll(":scope>h2").forEach(x=>{if(x.textContent==="Bugungi lug'at")x.className="s-h"});
-  const bol=!["bugun","okean","rank"].includes(tab);nb.classList.toggle("on",bol||tab==="okean");
+  const bol=!["bugun","okean","rank","profil"].includes(tab);nb.classList.toggle("on",bol||tab==="okean");
   if(!inner){yig(tab);if(bol)app.insertAdjacentHTML("afterbegin",`<button class="back" data-tab="okean">← O'rganish</button>`)}};
 /* Kitobdan qaytganda shu sahifa ochiladi */
 if(new URLSearchParams(location.search).get("tab")==="okean")tab="okean";

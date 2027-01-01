@@ -322,7 +322,7 @@ window.bugun=()=>{
   takKarta()+lugat()+`<h2>Darajam</h2><div class="b-d">${Object.entries(DAR).map(([k,v])=>`<button data-dar="${k}" class="${k===d?"on":""}" aria-pressed="${k===d}">${v.n}<small>${v.s}</small></button>`).join("")}</div>`),false)};
 dBg();
 /* Yo'lim (yol.js) dars tugaganda shu yerga xabar beradi: tanga, suv va qal'a sovg'asi */
-window.BOG={dars(){const o={};darslar().forEach(x=>{o[x.i]=x.ok});return o},qosh(z){const a=DT?DT.t:(load("ek_daraxt",{}).t||0);dYangila(1);if(z){DT.t+=z;dYoz()}return DT.t-a}};
+window.BOG={dars(){const o={},G=load("ek_less",{});for(let i=0;i<105;i++)o[i]=i===4?load("ek_rev5",{best:-1}).best>=0:[0,1,2,3,4,5].every(j=>G[i+"."+j]);return o},qosh(z){const a=DT?DT.t:(load("ek_daraxt",{}).t||0);dYangila(1);if(z){DT.t+=z;dYoz()}return DT.t-a}};
 /* ---------- DO'STNI TAKLIF QILISH ---------- Google Jadvalda Taklif kodi yoqilgach o'zi paydo bo'ladi */
 const tst=document.createElement("style");tst.textContent=`.t-k{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(120deg,#8a3a1f,#7a2f55);border-radius:20px;padding:16px;margin:0 0 20px}#app.s-b>.t-k{order:5}.t-k i{font-style:normal;font-size:44px;line-height:1}.t-k span{flex:1;min-width:0}.t-k b{display:block;font-size:19px;line-height:1.25}.t-k small{color:#ffe3d2;font-size:15px}.t-k em{flex:none;font-style:normal;font-weight:800;background:#ffd166;color:#3a2400;border-radius:99px;padding:7px 12px;font-size:17px}
 .t-h{background:linear-gradient(160deg,#8a3a1f,#7a2f55 60%,#43306f);border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:14px}.t-h i{font-style:normal;font-size:72px;line-height:1.1;display:block}.t-h h1{font-size:28px;margin:4px 0}.t-h p{color:#ffe9dc;margin:0}.t-h p b{color:#ffd166}.t-q{display:grid;gap:10px;margin:16px 0}.t-q div{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px}.t-q b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--main);color:var(--on);display:grid;place-items:center;font-size:19px}.t-s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}.t-s div{background:var(--card);border-radius:16px;padding:14px;text-align:center}.t-s b{display:block;font-size:30px;color:var(--main);line-height:1.2}`;document.head.append(tst);
@@ -356,7 +356,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
   else if(t.y==="e")ket("ertak.html#k"+t.d);
   else if(t.y==="m")ket(MULT[t.id][0]);
   else if(t.y==="v"){tab=t.tab;qayt=1;const i=MEDIA[tab].items.findIndex(m=>m.id===t.id);i<0?home():open_(i)}
-  else{tab="learn";mode="lessons";qayt=1;const b=document.createElement("button");b.dataset.gl=t.i;b.hidden=true;document.body.append(b);b.click();b.remove()}});
+  else{tab="learn";mode="lessons";qayt=1;GRAM(()=>{const b=document.createElement("button");b.dataset.gl=t.i;b.hidden=true;document.body.append(b);b.click();b.remove()})}});
 addEventListener("pageshow",e=>{if(e.persisted&&tab==="bugun")home()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tab==="bugun"&&!inner&&!document.body.classList.contains("gate"))home()});
 if(tab==="bugun"&&!document.body.classList.contains("gate"))home();

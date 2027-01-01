@@ -34,6 +34,6 @@ const oh=home;home=()=>tab!=="bugun"?oh():window.bugun?bugun():show(`<h1>Bugungi
 document.addEventListener("click",e=>{if(tab==="serial"&&e.target.closest("[data-mult]"))S("ek_qayt","serial")},true);
 if(q!=="serial"&&(!so||q==="bugun"))tab="bugun";
 addEventListener("DOMContentLoaded",()=>{if(q==="bugun")tab="bugun";
-  document.head.append(Object.assign(document.createElement("script"),{src:"bugun.js?v=18",onerror:()=>{b.remove();if(tab==="bugun"){tab="serial";home()}}}))});
+  document.head.append(Object.assign(document.createElement("script"),{src:"bugun.js?v=19",onerror:()=>{b.remove();if(tab==="bugun"){tab="serial";home()}}}))});
 home();
 })();

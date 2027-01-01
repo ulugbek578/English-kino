@@ -202,6 +202,8 @@ let xabar='';
 function shart(n){const e=$('#sh');if(!e)return;const L=SHART.filter(t=>!S.u[n]?.d?.[t]),nom=t=>TABS.find(x=>x[0]===t)[1];
   e.innerHTML=!L.length?(n<D.length?`<p><b>Barakalla, ${n}-kun tugadi.</b> Keyingisi ochildi.</p><button class="b" id="kn">${n+1}-kunga o‘tish</button>`:'<p><b>Barakalla, hamma matnlar tugadi!</b></p>'):`<p>${n<D.length?'Keyingi kunni ochish uchun qoldi':'Tugatish uchun qoldi'}: <b>${L.map(nom).join(', ')}</b></p>`;
   const b=$('#kn');if(b)b.onclick=()=>{nav('u-'+(n+1))}}
+/* ro'yxatdan tasodifiy bittasi (oldin yo'q edi, Tasodifiy matn tugmasi ishlamasdi) */
+const pick=a=>a[Math.random()*a.length|0];
 let topic='Hammasi';
 function home(){
   $('#chips').innerHTML=Object.keys(TOP).map(k=>`<button aria-pressed="${k===topic}">${k}</button>`).join('')+'<button id="rnd">Tasodifiy matn</button>';
