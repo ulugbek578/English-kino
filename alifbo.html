@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* AKKAUNT: bitta telefonda bir nechta Telegram akkaunt bo'lsa, har birining natijasi alohida saqlanadi. Boshqa hamma koddan OLDIN turadi */
+<html lang="uz"><head><meta charset="utf-8"><script src="kirish.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* AKKAUNT: bitta telefonda bir nechta Telegram akkaunt bo'lsa, har birining natijasi alohida saqlanadi. Boshqa hamma koddan OLDIN turadi */
 (()=>{try{const L=localStorage,Z=sessionStorage,P=Storage.prototype,G=P.getItem,Q=P.setItem,R=P.removeItem,U="ek_uid",E="ek_eski",
 qol=k=>k===U||k===E||k==="katta"||k.startsWith("ak:"),
 ol=()=>{const o={};for(let i=0;i<L.length;i++){const k=L.key(i);if(!qol(k))o[k]=G.call(L,k)}return o},
@@ -76,7 +76,7 @@ const vaz=n=>{const k=KUN[n-1];return k.L?VZ:n===30?[["q","🎵","Alifbo qo'shig
 const OY=[["Sharlar","Kerakli harfli sharlarni yoring",pop],["Juftini top","Rasm va so'zni toping",mem],["Yo'lni top","Boyqushni uyiga olib boring",yol],["Sirli rasm","Harflarni bo'yang",boya],["Savatlar","Rasmni savatga soling",savat],["So'z yig'","Harflardan so'z tuzing",yig]],oy=(n,q)=>OY[(n-1+(q?3:0))%6];
 /* ---------- ovoz ---------- */
 const FL="abc_audio.bin",bl={},au=new Audio();let tok=0,blk=null;
-/* USTOZ OVOZI: topshiriq ko'rsatmalari o'zbekcha (Ulug'bek Rahmatov). Mashq ochilganda avval ko'rsatma, keyin inglizcha ovoz */
+/* USTOZ OVOZI: topshiriq ko'rsatmalari o'zbekcha (Ulug'bek Raxmatov). Mashq ochilganda avval ko'rsatma, keyin inglizcha ovoz */
 const UF="abc_ustoz.bin",U={"u:takror":[0,15046],"u:toping":[15046,22360],"u:korsat":[37406,27167],"u:ulang":[64573,19017],"u:katta":[83590,20271],"u:tarjima":[103861,20062],"u:yoz":[123923,26331],"u:rasmtop":[150254,20897],"u:boshmi":[171151,19017],"u:tugami":[190168,18599],"u:qoida":[208767,29048],"u:bosh":[237815,17136],"u:tartib":[254951,17763],"u:hikoya":[272714,29466],"u:qaysi":[302180,17136],"u:togrimi":[319316,15673],"u:ritm":[334989,15255],"u:bunima":[350244,20062],"u:shar":[370306,17763],"u:juft":[388069,26749],"u:boyqush":[414818,49946],"u:bosing":[464764,28630],"u:savat":[493394,29257],"u:savatx":[522651,15673],"u:qaysiharf":[538324,15673],"u:yig":[553997,15046],"u:birga":[569043,9195],"u:alifbo":[578238,22569],"u:gildirak":[600807,24241]};let yo="",oxU="";
 const olF=async(a,n,F=FL)=>{const r=await fetch(F,{headers:{Range:`bytes=${a}-${a+n-1}`}});if(!r.ok)throw 0;let b=await r.arrayBuffer();if(r.status===200)b=b.slice(a,a+n);return b};
 const blok=ks=>{const L=ks.filter(k=>A[k]);if(!L.length)return;const a=Math.min(...L.map(k=>A[k][0])),z=Math.max(...L.map(k=>A[k][0]+A[k][1]));if(z-a>9e5)return;const p=olF(a,z-a).catch(()=>null);blk={a,z,p}};

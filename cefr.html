@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="kirish.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>CEFR kursi</title>
@@ -71,26 +71,30 @@ const kutar=t=>!!t.och&&Date.parse(t.och+"T00:00:00+05:00")>Date.now()+FARQ,kori
 const ustozmi=async()=>{if(S.t!==0||!S.api)return;try{const r=await(await fetch(S.api,{method:"POST",body:JSON.stringify({init:S.init,act:"a_cefrlist"})})).json();if(r&&r.list){USTOZ=true;if(joyda>=0)bolim(joyda)}}catch(e){}};
 /* ---------- Shifrni ochish ---------- */
 const och=async b=>crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KAL,b.slice(12));
+/* KURS 2: reading, speaking, writing va mock matnlari kurs2.bin ichida shifrlangan. Kalitni (k2) server faqat ruxsati bor o'quvchiga beradi */
+let K2P=null;window.K2F=async n=>{if(S.k2){K2P=K2P||(async()=>{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(S.k2),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]),r=await fetch("kurs2.bin?v=1");if(!r.ok)throw 0;const b=await r.arrayBuffer();return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))))})();
+  try{const d=(await K2P)[n];if(d)return{ok:true,json:async()=>d}}catch(e){K2P=null}}
+  const r=await fetch(n+"?v=1");if(!r.ok)return r;const d=await r.json();return{ok:!(Array.isArray(d)&&!d.length),json:async()=>d}};
 async function bosh(){
   try{S=JSON.parse(sessionStorage.getItem("cefr"))||{}}catch(e){}
   if(!S.k)return location.replace("./");
   try{KAL=await crypto.subtle.importKey("raw",Uint8Array.from(atob(S.k),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
     const r=await fetch("cefr.bin?v=6",{cache:"no-cache"});if(!r.ok)throw 0;const sd=Date.parse(r.headers.get("date"));if(sd)FARQ=sd-Date.now();D=JSON.parse(new TextDecoder().decode(await och(await r.arrayBuffer())));
     /* Mock 1 Listening alohida faylda: mock1_listening.json (savollar) va mock1_listening.bin (ovoz) */
-    try{const M=(D.b.find(b=>b.M)||{}).M;if(M&&M[0]&&!M[0].l){const q=await fetch("mock1_listening.json?v=1");if(q.ok)M[0].l=await q.json()}}catch(z){}
+    try{const M=(D.b.find(b=>b.M)||{}).M;if(M&&M[0]&&!M[0].l){const q=await K2F("mock1_listening.json");if(q.ok)M[0].l=await q.json()}}catch(z){}
     /* 100 ta speaking dars: speaking100.json (matn) va speaking100_audio.bin (ovoz) */
-    try{const s=D.b.find(b=>b.id==="s");if(s){const q=await fetch("speaking100.json?v=1");if(q.ok)s.H=await q.json();
-      const q2=await fetch("speaking12.json?v=1");if(q2.ok)s.R=await q2.json()}}catch(z){}
+    try{const s=D.b.find(b=>b.id==="s");if(s){const q=await K2F("speaking100.json");if(q.ok)s.H=await q.json();
+      const q2=await K2F("speaking12.json");if(q2.ok)s.R=await q2.json()}}catch(z){}
     /* Reading Part 1: 10 ta matn (reading_part1.json) */
-    try{const o=D.b.find(b=>b.id==="r"&&b.T);if(o){const q=await fetch("reading_part1.json?v=1");if(q.ok)o.O=await q.json();
+    try{const o=D.b.find(b=>b.id==="r"&&b.T);if(o){const q=await K2F("reading_part1.json");if(q.ok)o.O=await q.json();
       /* Reading Part 2: 10 ta moslashtirish testi (reading_part2.json) */
-      const q2=await fetch("reading_part2.json?v=1");if(q2.ok)o.P=await q2.json();
+      const q2=await K2F("reading_part2.json");if(q2.ok)o.P=await q2.json();
       /* Reading Part 3: 10 ta sarlavha topish testi (reading_part3.json) */
-      const q3=await fetch("reading_part3.json?v=1");if(q3.ok)o.V=await q3.json();
+      const q3=await K2F("reading_part3.json");if(q3.ok)o.V=await q3.json();
       /* Reading Part 4: 10 ta matn, har birida 9 ta savol (reading_part4.json) */
-      const q4=await fetch("reading_part4.json?v=1");if(q4.ok)o.F=await q4.json();
+      const q4=await K2F("reading_part4.json");if(q4.ok)o.F=await q4.json();
       /* Reading Part 5: 10 ta matn, har birida 6 ta savol (reading_part5.json) */
-      const q5=await fetch("reading_part5.json?v=1");if(q5.ok)o.G=await q5.json()}}catch(z){}
+      const q5=await K2F("reading_part5.json");if(q5.ok)o.G=await q5.json()}}catch(z){}
     ustozmi();uy()}
   catch(e){try{sessionStorage.removeItem("cefr")}catch(z){}xona(`<h1>Kurs ochilmadi</h1><p class="s">Internetni tekshiring, keyin bosh sahifaga qaytib, CEFR kursini qayta oching.</p>`)}}
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8">
+<html lang="uz"><head><meta charset="utf-8"><script src="kirish.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>/* AKKAUNT: bitta telefonda bir nechta Telegram akkaunt bo'lsa, har birining natijasi alohida saqlanadi. Boshqa hamma koddan OLDIN turadi */
 (()=>{try{const L=localStorage,Z=sessionStorage,P=Storage.prototype,G=P.getItem,Q=P.setItem,R=P.removeItem,U="ek_uid",E="ek_eski",
@@ -23,7 +23,7 @@ let e=null;try{e=JSON.parse(G.call(L,E))}catch(x){}if(e&&m&&J(e,"ek_me")&&oz(m,J
 <title>Drakula</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <style>
-/* Drakula. Asar: Brem Stoker, 1897. Qayta tahrirlovchi: Ulug'bek Rahmatov. Rasm va matn shu fayl ichida, ovoz drakula_audio.bin da. */
+/* Drakula. Asar: Brem Stoker, 1897. Qayta tahrirlovchi: Ulug'bek Raxmatov. Rasm va matn shu fayl ichida, ovoz drakula_audio.bin da. */
 :root{color-scheme:dark;--bg:#0d1420;--card:#182233;--up:#223047;--ink:#f3f6fb;--soft:#a8b6ca;--line:#2b3a52;--main:#ffb938;--on:#241700;--ok:#7ce0a3;--okbg:#143a29;--no:#ffa197;--nobg:#4a2022;--rd:Literata,Georgia,serif}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
@@ -182,9 +182,9 @@ const kuz=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle("on
 const kuzat=()=>{kuz.disconnect();$$(".sah,.hero,.muq").forEach(e=>kuz.observe(e))};
 const shelf=()=>{location.replace("library.html")};
 function toc(){let nx=Array.from({length:N},(_,i)=>i+1).find(n=>!full(n));if(nx&&!open_(nx))nx=0;
-  $("#m").innerHTML=back("English Books","!")+sahna("d1","muq")+`<div class="nomi"><h1 lang="en">Dracula</h1><p style="font-size:20px;font-weight:700;margin-top:8px">Drakula</p><p class="soft" style="margin-top:4px">Asar muallifi: Brem Stoker</p><p style="margin-top:2px;font-weight:700">Qayta tahrirlovchi: Ulug'bek Rahmatov</p><p class="soft" style="margin-top:2px">Daraja: A2. ${N} bob</p></div><p style="margin-top:14px">Yosh huquqshunos Jonatan tog'lar orasidagi eski qasrga boradi. Qasr egasi kunduzi ko'rinmaydi, ko'zguda aksi yo'q... Olti do'st zulmatga qarshi birlashadi.</p>${nx?`<button class="btn" data-h="bob-${nx}">${Object.keys(dn(nx)).length?nx+"-bobni davom ettirish":nx+"-bobni boshlash"}</button>`:""}`+
+  $("#m").innerHTML=back("English Books","!")+sahna("d1","muq")+`<div class="nomi"><h1 lang="en">Dracula</h1><p style="font-size:20px;font-weight:700;margin-top:8px">Drakula</p><p class="soft" style="margin-top:4px">Asar muallifi: Brem Stoker</p><p style="margin-top:2px;font-weight:700">Qayta tahrirlovchi: Ulug'bek Raxmatov</p><p class="soft" style="margin-top:2px">Daraja: A2. ${N} bob</p></div><p style="margin-top:14px">Yosh huquqshunos Jonatan tog'lar orasidagi eski qasrga boradi. Qasr egasi kunduzi ko'rinmaydi, ko'zguda aksi yo'q... Olti do'st zulmatga qarshi birlashadi.</p>${nx?`<button class="btn" data-h="bob-${nx}">${Object.keys(dn(nx)).length?nx+"-bobni davom ettirish":nx+"-bobni boshlash"}</button>`:""}`+
   B.ch.map((c,i)=>{const n=i+1,k=NEED.filter(x=>dn(n)[x]).length,o=open_(n);return`<button class="ch b ${full(n)?"ok":""}" data-h="bob-${n}" ${o?"":"disabled"}><i>${n}</i><span><b lang="en">${esc(c.t)}</b><small>${esc(c.u)}${o?`, ${k} / 5`:""}${kutar(n)&&!S.all?`<br><span style="color:var(--main);font-weight:700">⏰ ${vaqt(kutar(n))} da ochiladi: <span data-kut="${kutar(n)}">${qoldi(kutar(n))}</span></span>`:""}</small></span><em aria-label="${full(n)?"tugadi":o?"ochiq":"yopiq"}">${full(n)?"✓":o?"›":"🔒"}</em></button>`}).join("")+
-  `<p class="note">Bu kitob Brem Stokerning «Drakula» (1897) romani asosida, ingliz tilini o'rganuvchilar uchun soddalashtirib qayta yozilgan. Qayta tahrirlovchi: Ulug'bek Rahmatov.</p>`;kuzat();sanoq()}
+  `<p class="note">Bu kitob Brem Stokerning «Drakula» (1897) romani asosida, ingliz tilini o'rganuvchilar uchun soddalashtirib qayta yozilgan. Qayta tahrirlovchi: Ulug'bek Raxmatov.</p>`;kuzat();sanoq()}
 let cn=0,ck="o";
 function chapter(n,k){cn=n;ck=k;const c=B.ch[n-1],d=dn(n),f=c.a.f||"drakula_audio.bin";if(f!==AF){AF=f;curA=""}
   $("#m").innerHTML=back("Boblar","bob")+`<div class="steps" role="group" aria-label="Bo'limlar">${ST.map(([x,t])=>`<button data-s="${x}" class="${d[x]?"ok":""}" ${x===k?'aria-current="step"':""}>${d[x]?"✓ ":""}${t}</button>`).join("")}</div><div id="p"></div>`;
