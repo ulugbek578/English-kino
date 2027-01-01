@@ -641,7 +641,7 @@ const old=learn;learn=()=>{const c=cur;cur=step=null;GP.royxat=false;
   if(GP.toliq){show(LES.map((_,i)=>dars(i)).join(""),false);return} // bugun.js darslar ro'yxatini shu yerdan oladi
   const p=c===null?null:PAPKA.find(p=>c>=p.dan&&c<=p.gacha);
   if(p){royxat(p);setTimeout(()=>{if(GP.royxat)scrollTo(0,joy)});return}
-  show(`<h1>Grammar topshiriq</h1>${chips()}`+PAPKA.map(papka).join("")+preK(),false)};
+  show(`<h1>Grammatika</h1>${chips()}`+PAPKA.map(papka).join("")+preK(),false)};
 /* ---------- 5-dars: 50 savollik takrorlash ---------- */
 const togri=d=>REV.filter((q,i)=>(!d||q.d===d)&&D.ans[i]===q.a).length,saqla=()=>save("ek_rev5",D);
 function rev(){step=null;const l=LES[cur],n=D.ans.length;if(n>=REV.length)return revEnd();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><script src="kirish.js"></script>
+<meta charset="utf-8"><script src="kirish.js"></script><script src="rasm.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vocabulary: Future Leaders</title>
 <style>
@@ -72,7 +72,7 @@ function oxir(n,k,m){tugadi(n,k);const i=Q.findIndex(q=>q[0]===k),nq=Q[i+1];
 
 const O={
 s(n){let i=0;const d=()=>{const w=D[n-1][2][i],[a,b,c]=kes(w[0],w[2]),k=`${n-1}_${i}`;
-  show(bar(i,10,`${i+1} / 10`,n)+`<div class="w"><span class="t">${tur(i)}</span><p class="en" lang="en">${esc(w[0])}</p><p class="uz">${esc(w[1])}</p>${ovoz(k+"a")}<div class="ex"><span lang="en">${esc(a)}<b>${esc(b)}</b>${esc(c)}</span><small>${esc(w[3])}</small>${ovoz(k+"b","mini")}</div></div><button class="btn" id="n">${i<9?"Keyingisi":"Hammasini ko'rdim"}</button>${i?`<button class="btn alt" id="p">Oldingisi</button>`:""}`);
+  show(bar(i,10,`${i+1} / 10`,n)+`<div class="w"><span class="t">${tur(i)}</span>${window.RASM&&RASM(w[0])?`<div aria-hidden="true" style="font-size:88px;line-height:1.15;text-align:center">${RASM(w[0])}</div>`:""}<p class="en" lang="en">${esc(w[0])}</p><p class="uz">${esc(w[1])}</p>${ovoz(k+"a")}<div class="ex"><span lang="en">${esc(a)}<b>${esc(b)}</b>${esc(c)}</span><small>${esc(w[3])}</small>${ovoz(k+"b","mini")}</div></div><button class="btn" id="n">${i<9?"Keyingisi":"Hammasini ko'rdim"}</button>${i?`<button class="btn alt" id="p">Oldingisi</button>`:""}`);
   $("#n").onclick=()=>{if(++i<10)d();else oxir(n,"s","Endi shu so'zlar bilan o'ynaymiz.")};if(i)$("#p").onclick=()=>{i--;d()};ayt(k+"a")};d()},
 j(n){const R=sh([0,1,2,3,4,5,6,7,8,9]);let r=0;const d=()=>{const L=R.slice(r*5,r*5+5),W=D[n-1][2];let s=null,q=0;
   const U=sh(L);show(bar(r*5,10,`${r+1} / 2-davra. Avval inglizchasini, keyin tarjimasini bosing`,n)+`<div class="m">${L.map((a,i)=>`<button lang="en" data-a="${a}">${esc(W[a][0])}</button><button data-b="${U[i]}">${esc(W[U[i]][1])}</button>`).join("")}</div>`);
