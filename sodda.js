@@ -44,7 +44,7 @@ const hisob={learn(){const G=load("ek_less",{}),N=105;let n=0;for(let i=0;i<N;i+
 /* English Books: library.html dagi kitoblar (Jane Eyre 10 bob, Jasur, Drakula 15 bob) */
 const kitob=()=>{const J=(load("library-1",{}).jane||{}).done||{},Y=(load("jasur-1",{}).jasur||{}).done||{},X=(load("drakula-1",{}).drakula||{}).done||{},Z=["piter","oz","alisa"].flatMap(k=>Object.values((load(k+"-1",{})[k]||{}).done||{})),n=[...Object.values(J),...Object.values(Y),...Object.values(X),...Z].filter(x=>x&&["o","s","t","v","g"].every(k=>x[k])).length;
   return`<button class="s-k s-2" data-kitob style="--r:#f0a6b4"><i>📕</i><b lang="en">English Books</b><small>${n?`${n} ta bob o'qildi`:"Rasmli va ovozli kitoblar"}</small></button>`};
-document.addEventListener("click",e=>{if(e.target.closest("[data-kitob]"))location.href="library.html";if(e.target.closest("[data-abc]"))location.href="abc%20(5).html"});
+document.addEventListener("click",e=>{if(e.target.closest("[data-kitob]"))location.href="library.html";if(e.target.closest("[data-abc]"))location.href="alifbo.html"});
 /* Shadowing (shadowing.html): Long videos va Short videos */
 const soya=()=>{const n=Object.values(load("shadowing-1",{}).v||{}).filter(x=>x&&x.ok).length;return`<button class="s-k s-2" data-soya style="--r:#ff7a45;background:linear-gradient(120deg,#b8431a,#6b2447)"><i>🗣</i><b lang="en">Shadowing</b><small>${n?`${n} ta dars tugadi`:"Eshiting va takrorlang"}</small></button>`};
 document.addEventListener("click",e=>{if(e.target.closest("[data-soya]"))location.href="shadowing.html"});
