@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nishon kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>🧱 Nishon kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>"Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Nishon</b>. U ro'yxatning <b>eng pastida</b>, Lider kodidan keyin tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. <b>Boshqa fayllarga tegmang.</b></li><li>💾 ni bosing.</li><li><b>nishonniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing. Telegramga xabar keladi.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li></ol>
+<p>6-qadamda "Новое развертывание" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">/* NISHON. Ro'yxatning ENG PASTIDA turadi (Lider kodidan keyin). Boshqa fayllarni o'zgartirmaydi: o'chirilsa, eski holat qaytadi.
+   1) har o'quvchining 64 ta nishonini qilgan ishidan hisoblaydi, hech narsa qo'lda yozilmaydi  2) kim nechta nishon olgani ro'yxati: hamma va o'z sinfi
+   3) ketma-ket dars kunlari "Nishonlar" varag'ida turadi  4) statistika uchun oxirgi kunlar balli zaxira varaqlaridan olinadi */
+/* Bosqichlar. O'zgartirilsa, nishon.js dagi K ham xuddi shunday o'zgartiriladi */
+var NB = [[6, 60, 200, 450], [5, 40, 150, 350], [3, 15, 45, 90], [1, 10, 30, 60], [1, 10, 25, 45], [1, 10, 30, 80], [1, 10, 30, 70], [1, 5, 10, 18], [1, 15, 50, 120], [3, 10, 20, 30], [3, 7, 21, 60], [1, 2, 4, 8], [1, 10, 30, 100], [1, 3, 10, 30], [300, 3000, 10000, 30000], [3, 5, 7, 9]];
+function nisV_() { return varaq_('Nishonlar', ['ID', 'Ism', 'Oxirgi kun', 'Ketma-ket', 'Eng uzun']); }
+function nisQator_(nom, n) { var s = sheet_().getParent().getSheetByName(nom), m = s ? s.getLastRow() : 0; return m < 2 ? [] : s.getRange(2, 1, m - 1, n).getValues(); }
+/* Shadowing va English Stories darslari ro'yxati index.html dan olinadi */
+function nisRoyxat_() {
+  var t = matn_('index.html'), f = function (a, b) { var i = t.indexOf(a), j = i < 0 ? -1 : t.indexOf(b, i), o = {}; if (j > 0) (t.slice(i, j).match(/id:"[\w-]{11}"/g) || []).forEach(function (x) { o[x.slice(4, 15)] = 1; }); return o; };
+  return { s: f('const SHADOW=[', '];'), e: f('const STORIES={', '};') };
+}
+function nisHisob_(st, R) {
+  var c = []; for (var i = 0; i < 16; i++) c.push(0);
+  Object.keys(st).forEach(function (k) {
+    var v = Number(st[k]) || 0, m; if (v < 1) return;
+    if (/^g\d+\.[0-5]$/.test(k)) { c[0]++; if (v >= 3) c[1]++; }
+    else if (/^r\d+$/.test(k) || /^v(marafon|leaders|bigques)-r/.test(k) || /^v(marafon2-|abc1-)/.test(k)) c[2]++;
+    else if (/^v(lib-|ertak-)/.test(k)) c[3]++;
+    else if (/^v(masha|gogo|peppa)-/.test(k) || /^c[\w-]{11}$/.test(k)) c[8]++;
+    else if (/^d\d+$/.test(k)) c[9]++;
+    else if (/^s[\w-]{11}$/.test(k) && !/^s(marafon|leaders|bigques)-/.test(k)) c[4]++;
+    else if (m = /^v([\w-]{11})$/.exec(k)) c[R.s[m[1]] ? 5 : R.e[m[1]] ? 6 : 7]++;
+  });
+  c[15] = [0, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (i) { return c[i]; }).length; return c;
+}
+function nisDar_(i, v) { return NB[i].filter(function (x) { return v >= x; }).length; }
+/* Hamma o'quvchi. 10 daqiqa eslab qolinadi. [id, ism, sinf, nishon soni, 16 ta qiymat, jami ball, ko'rinadimi] */
+function nisHamma_() {
+  var c = CacheService.getScriptCache(), t = c.get('nis1'), n = Number(t) || 0, i, x;
+  if (n) { for (i = 0, x = ''; i < n; i++) { t = c.get('nis1_' + i); if (!t) break; x += t; } if (i === n) try { return JSON.parse(x); } catch (e) {} }
+  var R = nisRoyxat_(), A = {}, Q = {}, T = {}, S = {};
+  nisQator_('Arena', 4).forEach(function (r) { A[r[0]] = Number(r[3]) || 0; });
+  nisQator_('Qahramonlar', 2).forEach(function (r) { Q[r[1]] = (Q[r[1]] || 0) + 1; });
+  nisQator_('Taklif', 6).forEach(function (r) { if (String(r[5]) === 'qo\'shildi') T[r[2]] = (T[r[2]] || 0) + 1; });
+  nisQator_('Nishonlar', 5).forEach(function (r) { S[r[0]] = Number(r[4]) || 0; });
+  var L = all_(sheet_()).filter(function (r) { return Number(r[0]); }).map(function (r) {
+    var st = {}; try { st = JSON.parse(r[14] || '{}'); } catch (e) {}
+    var v = nisHisob_(st, R), id = Number(r[0]); v[10] = S[id] || 0; v[11] = Q[id] || 0; v[12] = A[id] || 0; v[13] = T[id] || 0; v[14] = Number(r[4]) || 0;
+    return [id, r[1] + ' ' + String(r[2]).charAt(0) + '.', String(r[3]), v.reduce(function (a, b, i) { return a + nisDar_(i, b); }, 0), v, v[14], !adm_(r) && !yes_(r[18]) && (!holat_(r) || holat_(r) === 'ha') ? 1 : 0];
+  }).sort(function (a, b) { return b[3] - a[3] || b[5] - a[5]; });
+  /* Keshga bo'laklab yoziladi: bitta bo'lak 100 KB dan oshmasligi kerak */
+  try { x = JSON.stringify(L); n = Math.ceil(x.length / 30000); for (i = 0; i < n; i++) c.put('nis1_' + i, x.slice(i * 30000, i * 30000 + 30000), 700); c.put('nis1', String(n), 600); } catch (e) {}
+  return L;
+}
+/* Oxirgi kunlar balli: bugun, oldingi kun va har kechagi zaxira nusxalaridan */
+function nisKun_(id, r) {
+  var c = CacheService.getScriptCache(), K = keys_(new Date()), ck = 'nisk' + id + K.d, t = c.get(ck), o = {}, q = function (k, b) { if (/^D\d{8}$/.test(String(k)) && Number(b) > 0) o[k] = Math.max(o[k] || 0, Number(b)); };
+  if (t) o = JSON.parse(t); else {
+    for (var i = 1; i <= 7; i++) { var z = sheet_().getParent().getSheetByName('Zaxira-' + i), n = z ? find_(z, id) : 0; if (n) { var x = z.getRange(n, 1, 1, 22).getValues()[0]; q(x[5], x[6]); q(x[20], x[21]); } }
+    c.put(ck, JSON.stringify(o), 21600);
+  }
+  q(r[5], r[6]); q(r[20], r[21]); return o;
+}
+function nisTop_(id) {
+  var s = sheet_(), n = find_(s, id); if (!n) return { err: 'reg' };
+  var r = s.getRange(n, 1, 1, USTUN).getValues()[0], H = nisHamma_(), men = H.filter(function (x) { return x[0] === id; })[0];
+  var KO = H.filter(function (x) { return x[6]; }), kim = NB.map(function (b, i) { return KO.filter(function (x) { return x[4][i] >= b[0]; }).length; });
+  var rang = function (v) { var a = [0, 0, 0, 0]; v.forEach(function (b, i) { for (var j = nisDar_(i, b); j > 0; j--) a[j - 1]++; }); return a; };
+  var qur = function (L) {
+    var o = 0, m = null, y = []; L.forEach(function (x, i) { o = i && L[i - 1][3] === x[3] ? o : i + 1; var z = x[0] === id ? 1 : 0; if (z) m = o; if (i < 50) y.push([o, x[1], x[2], x[3], z, rang(x[4])]); });
+    return { l: y, m: m };
+  };
+  var B = KO.filter(function (x) { return x[3] > 0; }), a = qur(B), b = qur(B.filter(function (x) { return x[2] === String(r[3]); }));
+  return { nis: 1, v: men ? men[4] : nisHisob_({}, { s: {}, e: {} }), kim: kim, top: a.l, men: a.m, sinf: b.l, smen: b.m, kun: nisKun_(id, r) };
+}
+var q9Handle_;
+if (typeof handle_ === 'function' && !q9Handle_) {
+q9Handle_ = handle_;
+handle_ = function (id, q) {
+  if (!q || q.act !== 'n_top') return q9Handle_(id, q);
+  var c = CacheService.getScriptCache(), k = 'nisr' + id, n = Number(c.get(k) || 0) + 1; c.put(k, String(n), 60); if (n > 20) return { err: 'band' };
+  if (yopiq_(id)) return { err: 'kanal' };
+  return nisTop_(id);
+};
+}
+/* Ketma-ket kunlar: kunning birinchi balida yoziladi. add_ qulf ichida ishlaydi */
+var q9Add_;
+if (typeof add_ === 'function' && !q9Add_) {
+q9Add_ = add_;
+add_ = function (s, row, r, q, K) {
+  var jami = Number(r[4]) || 0, o = q9Add_(s, row, r, q, K);
+  try {
+    var id = Number(r[0]), c = CacheService.getScriptCache(), ck = 'niss' + id + K.d;
+    if ((Number(r[4]) || 0) > jami && !c.get(ck)) {
+      var v = nisV_(), n = find_(v, id), x = n ? v.getRange(n, 1, 1, 5).getValues()[0] : [id, '', '', 0, 0];
+      if (String(x[2]) !== K.d) {
+        x[3] = String(x[2]) === keys_(new Date(Date.now() - 86400000)).d ? Number(x[3]) + 1 : 1; x[4] = Math.max(Number(x[4]) || 0, x[3]); x[2] = K.d; x[1] = r[1] + ' ' + r[2];
+        if (n) v.getRange(n, 1, 1, 5).setValues([x]); else v.appendRow(x);
+      }
+      c.put(ck, '1', 21600);
+    }
+  } catch (e) { Logger.log('Nishon: ' + e); }
+  return o;
+};
+}
+/* BIR MARTA ISHGA TUSHIRILADI: oxirgi kunlar zaxiradan olinib, ketma-ket kunlar to'ldiriladi */
+function nishonniYoqish() {
+  if (!q9Handle_ || !q9Add_ || typeof nisHamma_ !== 'function') throw new Error('Bu fayl ro\'yxatning ENG PASTIDA turishi kerak. Uni pastga suring va qayta ishga tushiring.');
+  var l = LockService.getScriptLock(), yangi = []; l.waitLock(20000);
+  try {
+    var v = nisV_(), bor = {}, Z = {}, qosh = function (r) { var o = Z[r[0]] = Z[r[0]] || {}; if (Number(r[6]) > 0) o[r[5]] = 1; if (Number(r[21]) > 0) o[r[20]] = 1; };
+    nisQator_('Nishonlar', 1).forEach(function (x) { bor[x[0]] = 1; });
+    for (var i = 1; i <= 7; i++) nisQator_('Zaxira-' + i, 22).forEach(qosh);
+    all_(sheet_()).forEach(function (r) {
+      if (!Number(r[0])) return; qosh(r); if (bor[r[0]]) return;
+      var k = 0, uz = 0, ox = '', oxk = 0; // oxirgi 15 kun, eskisidan yangisiga
+      for (var j = 15; j >= 0; j--) { var d = keys_(new Date(Date.now() - j * 86400000)).d; if (Z[r[0]][d]) { k++; uz = Math.max(uz, k); ox = d; oxk = k; } else k = 0; }
+      if (ox) yangi.push([Number(r[0]), r[1] + ' ' + r[2], ox, oxk, uz]);
+    });
+    if (yangi.length) { var n = v.getLastRow(), kerak = n + yangi.length - v.getMaxRows(); if (kerak > 0) v.insertRowsAfter(v.getMaxRows(), kerak); v.getRange(n + 1, 1, yangi.length, 5).setValues(yangi); }
+    SpreadsheetApp.flush(); CacheService.getScriptCache().remove('nis1');
+  } finally { l.releaseLock(); }
+  var U = ustozlar_(sheet_()), H = nisHamma_().filter(function (x) { return x[6] && x[3]; });
+  U.slice(0, 1).forEach(function (i) { var o = handle_(i, { act: 'me' }); if (o && o.err && o.err !== 'reg') Logger.log('Tekshiring: ' + o.err); });
+  var t = '🧱 Nishon kodi yoqildi!\n\nNishoni bor o\'quvchilar: ' + H.length + ' ta' + (H.length ? '\n\n' + H.slice(0, 5).map(function (x, i) { return (i + 1) + '. ' + x[1] + ' (' + x[2] + '): ' + x[3] + ' ta nishon'; }).join('\n') : '') + '\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.';
+  U.forEach(function (i) { tg_('sendMessage', { chat_id: i, text: t }); });
+  Logger.log('TAYYOR. Endi: Новая версия.');
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
