@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hamma kodi</title>
+<style>body{font:19px/1.5 sans-serif;background:#0d1420;color:#fff;padding:20px;max-width:640px;margin:auto}h1{font-size:28px;margin:0 0 8px}button{font:700 24px sans-serif;padding:22px;width:100%;border:0;border-radius:18px;background:#ffb838;color:#111;margin:14px 0}#s{min-height:58px;font-weight:700;color:#ffd58a}li{margin:10px 0}b{color:#ffd58a}textarea{width:100%;box-sizing:border-box;height:110px;font-size:12px;margin-top:16px}</style>
+<h1>👥 Hamma kodi</h1><button id="b">📋 NUSXALASH</button><p id="s" role="status">Avval sariq tugmani bosing.</p>
+<ol><li>Google Jadvalingizni oching: <b>Kengaytmalar → Apps Script</b>.</li><li>"Файлы" yonidagi <b>+</b> → <b>Скрипт</b>. Nomi: <b>Hamma</b>. U ro'yxatning <b>eng pastida</b>, boshqa hamma fayldan keyin tursin.</li><li>Ichidagi yozuvni o'chirib, kodni qo'ying. <b>Boshqa fayllarga tegmang.</b></li><li>💾 ni bosing.</li><li><b>hammaniYoqish</b> ni tanlab, <b>Выполнить</b> ni bosing. Telegramga xabar keladi.</li><li><b>Начать развертывание → Управление развертываниями</b> → ✏️ → <b>Новая версия</b> → <b>Начать развертывание</b>.</li></ol>
+<p>6-qadamda "Новое развертывание" ni bosmang, manzil o'zgarib ketadi.</p><textarea id="t" readonly aria-label="Kod"></textarea>
+<script type="text/plain" id="k">
+/* HAMMA. Ro'yxatning ENG PASTIDA turadi. Reytingda 50 ta emas, HAMMA o'quvchi chiqadi, 0 ball bo'lsa ham.
+   Boshqa fayllarni va jadvalni o'zgartirmaydi: o'chirilsa, eski holat (50 talik ro'yxat) qaytadi. */
+function hamTop_(id, p, K) {
+  p = /^[dwmykoj]$/.test(p) ? p : 'w';
+  var now = Date.now(), s = sheet_(), D = { d: ['d', K.d], w: ['w', K.w], m: ['m', K.m], k: ['d', keys_(new Date(now - 86400000)).d], o: ['w', keys_(new Date(now - 7 * 86400000)).w] }[p];
+  var R = all_(s), jami = function (r) { return Number(r[4]) || 0; }, bor = {};
+  /* Ball yig'ganlar: tartib va o'rin avvalgi reytingdagi bilan bir xil */
+  var a = D ? ishRoyxat_(D[0], D[1], id) : R.map(function (r) { return [r, p === 'j' ? jami(r) : pt_(r, p, K), 0, 0]; }).filter(function (z) { return z[1] > 0 && hamKor_(z[0], id); }).sort(function (x, y) { return y[1] - x[1]; });
+  var place = 0, mine = null, list = [], ids = [], qosh = function (r, b, ish) { var me = Number(r[0]) === id ? 1 : 0; if (me) mine = place; ids.push(Number(r[0])); list.push([place, r[1] + ' ' + String(r[2]).charAt(0) + '.', String(r[3]), b, me, ish, jami(r)]); };
+  a.forEach(function (z, i) { var o = a[i - 1]; place = o && o[1] === z[1] && o[2] === z[2] && o[3] === z[3] ? place : i + 1; bor[z[0][0]] = 1; qosh(z[0], z[1], z[2]); });
+  /* 0 ballilar ham aniq o'rin oladi: jami balli ko'proq bo'lgan yuqori, teng bo'lsa botga oldin kelgan yuqori */
+  var n = a.length, f = R.filter(function (r) { return !bor[r[0]] && hamKor_(r, id); }).sort(function (x, y) { return jami(y) - jami(x); });
+  f.forEach(function (r, i) { place = n + i + 1; qosh(r, 0, 0); });
+  return { j: { p: p, list: list, mine: mine, n: list.length, nb: n, all: 1, v: 2 }, ids: ids, kut: R.filter(function (r) { return holat_(r) && holat_(r) !== 'ha'; }).map(function (r) { return Number(r[0]); }) };
+}
+/* TEZLIK: tayyor ro'yxat 1 daqiqa eslab qolinadi, jadval har safar qayta o'qilmaydi. O'quvchi o'zi ball yig'sa, unga darrov yangisi hisoblanadi.
+   Telegram ID'lar faqat serverda qoladi, ilovaga yuborilmaydi */
+function hamTez_(id, p, K) {
+  p = /^[dwmykoj]$/.test(p) ? p : 'w';
+  var c = CacheService.getScriptCache(), k = 'ham1' + p + K.d, z = null, t = c.get(k), i, x = '';
+  if (t) try { var M = JSON.parse(t); for (i = 0; i < M.n; i++) { t = c.get(k + M.t + '_' + i); if (!t) break; x += t; } if (i === M.n && M.t > (Number(c.get('hamy' + id)) || 0)) z = JSON.parse(x); } catch (e) { z = null; }
+  if (!z) {
+    var v = Date.now(); z = hamTop_(0, p, K);
+    try { x = JSON.stringify(z); var n = Math.ceil(x.length / 30000); for (i = 0; i < n; i++) c.put(k + v + '_' + i, x.slice(i * 30000, i * 30000 + 30000), 90); c.put(k, JSON.stringify({ n: n, t: v }), 60); } catch (e) {}
+  }
+  if (z.kut.indexOf(id) >= 0) return hamTop_(id, p, K).j;
+  i = z.ids.indexOf(id); if (i >= 0) { z.j.list[i][4] = 1; z.j.mine = z.j.list[i][0]; }
+  return z.j;
+}
+var hamAdd_;
+if (typeof add_ === 'function' && !hamAdd_) {
+hamAdd_ = add_;
+add_ = function (s, row, r, q, K) {
+  var b = Number(r[4]) || 0, o = hamAdd_(s, row, r, q, K);
+  try { if ((Number(r[4]) || 0) !== b) CacheService.getScriptCache().put('hamy' + Number(r[0]), String(Date.now()), 120); } catch (e) {}
+  return o;
+};
+}
+/* Ustozlar, yashirilganlar va tasdiqlanmaganlar ro'yxatga chiqmaydi */
+function hamKor_(r, id) { return Number(r[0]) && !adm_(r) && !yes_(r[18]) && (!holat_(r) || holat_(r) === 'ha' || Number(r[0]) === id); }
+var hamHandle_;
+if (typeof handle_ === 'function' && !hamHandle_) {
+hamHandle_ = handle_;
+handle_ = function (id, q) {
+  if (!q || q.act !== 'top' || !q.all) return hamHandle_(id, q);
+  var c = CacheService.getScriptCache(), k = 'hamr' + id, n = Number(c.get(k) || 0) + 1; c.put(k, String(n), 60); if (n > 40) return { err: 'band' };
+  if (yopiq_(id)) return { err: 'kanal' };
+  return hamTez_(id, q.p, keys_(new Date()));
+};
+}
+/* BIR MARTA ISHGA TUSHIRILADI: tekshiradi va Telegramga xabar beradi */
+function hammaniYoqish() {
+  if (!hamHandle_ || typeof ishRoyxat_ !== 'function' || typeof yopiq_ !== 'function') throw new Error('Bu fayl ro\'yxatning ENG PASTIDA turishi kerak. Uni pastga suring va qayta ishga tushiring.');
+  var K = keys_(new Date()), w = hamTop_(0, 'w', K).j, e = top_(0, 'w', K);
+  if (JSON.stringify(e.list.map(function (x) { return x.slice(0, 4); })) !== JSON.stringify(w.list.slice(0, e.list.length).map(function (x) { return x.slice(0, 4); }))) throw new Error('Yangi ro\'yxat eskisiga mos kelmadi. Shu yozuvni rasmga olib, Claude\'ga yuboring.');
+  ustozlar_(sheet_()).forEach(function (i) { tg_('sendMessage', { chat_id: i, text: '👥 To\'liq reyting yoqildi!\n\nRo\'yxatdagi o\'quvchilar: ' + w.n + ' ta\nShu hafta ball yig\'gan: ' + w.nb + ' ta\nHali 0 ball: ' + (w.n - w.nb) + ' ta\n\nOxirgi qadam: Управление развертываниями → ✏️ → Новая версия.' }); });
+  Logger.log('TAYYOR. Endi: Новая версия.');
+}
+</script>
+<script>const $=i=>document.getElementById(i),t=$("t");t.value=$("k").textContent;$("b").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}$("s").textContent=ok?"✅ Nusxalandi! Endi pastdagi qadamlarni bajaring.":"Bo'lmadi. Pastdagi matnni bosib turib, hammasini nusxalang."}</script></html>
