@@ -197,7 +197,7 @@ async function board(){
 const XT=`<p class="sub">Reyting ochilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>`;
 /* Arena klub (arena.js) va sertifikat serverga shu orqali murojaat qiladi */
 addEventListener("pageshow",e=>{if(e.persisted)sync()});
-window.FL={call,items,men:()=>me,olov:olovN};for(const f of['arena.js?v=3','nishon.js?v=1']){const s=document.createElement('script');s.src=f;document.head.append(s)}
+window.FL={call,items,men:()=>me,olov:olovN};for(const f of['arena.js?v=3','nishon.js?v=2']){const s=document.createElement('script');s.src=f;document.head.append(s)}
 ad.onclick=admin;if(me&&!me.tel)me=null;pill();
 /* Kirishda: ro'yxatdan o'tmagan bo'lsa, avval tanishamiz */
 let tr=0;(async function go(){if(!init()){if(tr++<20)setTimeout(go,300);return}

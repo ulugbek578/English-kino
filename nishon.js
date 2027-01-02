@@ -1,28 +1,27 @@
-/* NISHONLAR VA STATISTIKA. Future Leaders'ning o'z uslubi: Samarqand koshinlari, gilam va kitob javoni.
-   16 ta koshin bor, har biri 4 marta bo'yaladi: sopol, moviy, feruza, zarhal. Har bo'yoq bitta nishon, jami 64 ta.
+/* NISHONLAR VA STATISTIKA. 16 xil nishon, har biri 4 darajali medal: Bronza, Kumush, Oltin, Olmos. Jami 64 ta.
    Nishonlar qilingan ishdan hisoblanadi: server (Nishon fayli) bo'lsa undan, bo'lmasa telefondagi natijadan.
    Bu fayl olib tashlansa, faqat Nishonlarim va Statistikam sahifalari yo'qoladi. */
 (()=>{
-/* O'ZGARTIRISH MUMKIN: [nomi, nima qilinadi ({n} = son), 4 ta bosqich, qaysi tugma ochadi, tugma yozuvi].
-   Bosqichlar o'zgartirilsa, serverdagi NB ham xuddi shunday o'zgartiriladi */
+/* O'ZGARTIRISH MUMKIN: [nomi, nima qilinadi ({n} = son), 4 ta daraja, qaysi tugma ochadi, tugma yozuvi, "yana N ta ..." so'zi].
+   Darajalar o'zgartirilsa, serverdagi NB ham xuddi shunday o'zgartiriladi */
 const K=[
-["Me'mor","{n} ta grammatika mashqini ishlang",[6,60,200,450],'data-tab="learn"',"Grammatikaga o'tish"],
-["Mohir","{n} ta grammatika mashqidan 3 ta yulduz oling",[5,40,150,350],'data-tab="learn"',"Grammatikaga o'tish"],
-["Karvonboshi","O'qish bo'limida {n} ta matnni tugating",[3,15,45,90],'data-tab="read"',"O'qishga o'tish"],
-["Kitobdor","English Books'dan {n} ta bobni to'liq tugating",[1,10,30,60],"data-kitob","Kitoblarni ochish"],
-["Hofiz","{n} ta qo'shiq testini ishlang",[1,10,25,45],'data-tab="songs"',"Qo'shiqlarga o'tish"],
-["Bulbul","{n} ta Shadowing darsini tugating",[1,10,30,80],"data-soya","Shadowingni ochish"],
-["Ertakchi","{n} ta English Stories hikoyasini tugating",[1,10,30,70],'data-tab="podkast"',"Hikoyalarga o'tish"],
-["Tomoshabin","{n} ta kino, podkast yoki TED testini ishlang",[1,5,10,18],'data-tab="serial"',"Kinoga o'tish"],
-["Quvnoq","{n} ta multfilm qismini tugating",[1,15,50,120],'data-tab="serial"',"Multfilmlarga o'tish"],
-["Zargar","Lug'at bo'limida {n} kunlik testni ishlang",[3,10,20,30],"data-voc","Lug'atni ochish"],
-["Charxpalak","{n} kun ketma-ket dars qiling",[3,7,21,60],'data-tab="bugun"',"Bugungi darsim"],
-["Polvon","{n} marta kun, hafta yoki oy qahramoni bo'ling",[1,2,4,8],'data-tab="rank"',"Reytingni ko'rish"],
-["Chavandoz","Arenada jonli raqibni {n} marta yenging",[1,10,30,100],'data-ar="och"',"Arenaga kirish"],
-["Mehmondo'st","{n} ta do'stingizni botga taklif qiling",[1,3,10,30],'data-tab="bugun"',"Bugun sahifasiga o'tish"],
-["Munajjim","Jami {n} ball yig'ing",[300,3000,10000,30000],'data-tab="bugun"',"Bugungi darsim"],
-["Hunarmand","{n} xil bo'limda kamida bittadan ish qiling",[3,5,7,9],'data-tab="okean"',"Bo'limlarni ko'rish"]];
-const BY=["Xom loy","Sopol","Moviy","Feruza","Zarhal"];
+["Grammatika","{n} ta grammatika mashqini ishlang",[6,60,200,450],'data-tab="learn"',"Grammatikani ochish","ta mashq"],
+["A'lochi","{n} ta grammatika mashqidan 3 ta yulduz oling",[5,40,150,350],'data-tab="learn"',"Grammatikani ochish","ta 3 yulduzli mashq"],
+["Matnlar","O'qish bo'limida {n} ta matnni tugating",[3,15,45,90],'data-tab="read"',"O'qishni ochish","ta matn"],
+["Kitobxon","English Books'dan {n} ta bobni oxirigacha o'qing",[1,10,30,60],"data-kitob","Kitoblarni ochish","ta bob"],
+["Qo'shiqlar","{n} ta qo'shiq testini ishlang",[1,10,25,45],'data-tab="songs"',"Qo'shiqlarni ochish","ta qo'shiq"],
+["Shadowing","{n} ta Shadowing darsini tugating",[1,10,30,80],"data-soya","Shadowingni ochish","ta dars"],
+["Hikoyalar","{n} ta inglizcha hikoyani tugating",[1,10,30,70],'data-tab="podkast"',"Hikoyalarni ochish","ta hikoya"],
+["Videolar","{n} ta kino, podkast yoki TED testini ishlang",[1,5,10,18],'data-tab="serial"',"Videolarni ochish","ta video"],
+["Multfilmlar","{n} ta multfilm qismini tugating",[1,15,50,120],'data-tab="serial"',"Multfilmlarni ochish","ta qism"],
+["Lug'at","Lug'at bo'limida {n} kunlik testni ishlang",[3,10,20,30],"data-voc","Lug'atni ochish","ta kunlik test"],
+["Har kuni dars","{n} kun ketma-ket dars qiling",[3,7,21,60],'data-tab="bugun"',"Bugungi darsim","kun"],
+["Qahramon","{n} marta kun, hafta yoki oy qahramoni bo'ling",[1,2,4,8],'data-tab="rank"',"Reytingni ko'rish","marta"],
+["Arena","Arenada jonli raqibni {n} marta yenging",[1,10,30,100],'data-ar="och"',"Arenaga kirish","ta g'alaba"],
+["Do'stlar","{n} ta do'stingizni taklif qiling",[1,3,10,30],'data-tab="bugun"',"Bugun sahifasini ochish","ta do'st"],
+["Ballar","Jami {n} ball yig'ing",[300,3000,10000,30000],'data-tab="bugun"',"Bugungi darsim","ball"],
+["Sayyoh","{n} xil bo'limda kamida bittadan ish qiling",[3,5,7,9],'data-tab="okean"',"Bo'limlarni ko'rish","ta yangi bo'lim"]];
+const BY=["Olinmagan","Bronza","Kumush","Oltin","Olmos"];
 /* Kitob javoni: [nomi, boblar soni, kalit qolipi, ochiladigan sahifa, rang]. ? bilan boshlangan nomlar faqat boshlangan bo'lsa ko'rinadi */
 const KT=[["English Reading",30,/^vleaders-r\d\d$/,"","#d98a2b"],["Big Questions",17,/^vbigques-r\d\d$/,"","#2f8f6b"],["Speed Reading",24,/^r\d+$/,"","#c4532f"],["Reading Marathon",30,/^vmarafon-r\d\d$/,"","#3a64c8"],["Marathon 2",30,/^vmarafon2-\d\d$/,"","#7b4bb0"],
 ["Jasur Hogwartsda",3,/^vlib-jasur/,1,"#7a2f3c"],["Peter Pan",10,/^vlib-petr-/,1,"#2b8a8a"],["Alice",10,/^vlib-alis-/,1,"#3f78b8"],["Wizard of Oz",10,/^vlib-wzrd-/,1,"#3c8f4a"],["Jane Eyre",10,/^vlib-jane-/,1,"#99486f"],["Dracula",15,/^vlib-drak-/,1,"#8b1f2b"],
@@ -46,38 +45,47 @@ let SV=load("ek_nis",null);/* serverdan kelgan oxirgi javob */
 function qiymat(){const c=hisob(ishlar()),m=men(),s=SV&&SV.v||[];let o=0;try{o=FL.olov()}catch(e){}
   c[10]=o;c[13]=+m.tk||0;c[14]=+m.jami||0;return c.map((x,i)=>Math.max(x,+s[i]||0))}
 const dar=(i,v)=>K[i][2].filter(x=>v>=x).length,darlar=V=>V.map((v,i)=>dar(i,v)),yig=D=>D.reduce((a,b)=>a+b,0);
-/* Keyingi bo'yoqqa eng yaqin koshin */
+/* Keyingi darajaga eng yaqin nishon */
 const yaqin=V=>{let b=0,q=-1;V.forEach((v,i)=>{const d=dar(i,v);if(d>3||i===11)return;const p=v/K[i][2][d];if(p>q){q=p;b=i}});return b};
 
-/* ---------- KOSHIN RASMI ---------- */
-const G=[`<path d="M5 20V9a7 7 0 0 1 14 0v11M9 20v-7a3 3 0 0 1 6 0v7M3.5 20h17"/>`,
-`<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>`,
-`<path d="M4 20v-6.5c0-1 .6-1.5 1.2-2.2.8-1 .8-2.8 2.3-2.8s1.4 2 2.5 2 1-2 2.5-2 1.7 2.4 2.7 2.4c1.3 0 1.3-4.9 3.3-4.9h2M7.5 20v-4.5M12.5 20v-4.5M16.5 20v-6c1.6-.5 2.5-2 2.5-5" />`,
-`<path d="M12 7c-2-1.7-5-2.2-8.5-2v13c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V5C17 4.8 14 5.3 12 7zM12 7v13"/>`,
-`<path d="M20.5 3.5l-9 9M18 3l3 3M12.5 11.5c1.7 2 .8 4.7-1.2 6.7s-5 2.8-6.8 1.2-.8-4.8 1.2-6.8 4.8-2.9 6.8-1.1z"/><circle cx="8.7" cy="15.3" r="1.2"/>`,
-`<path d="M20.5 8.5l-3-.8C17 5.5 15.3 4.5 13.5 4.5c-2.5 0-4 1.8-4 4L3.5 17c3 1.5 6 1.5 9 .5 3.5-1.2 5.2-4 5-7.5zM9 21l1.5-3M13 20.5l.5-3"/><circle cx="14.2" cy="8.2" r=".6"/>`,
-`<path d="M17.5 15.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 7.5 11.5z"/><path d="M17.5 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>`,
-`<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9v6l5-3z"/>`,
-`<circle cx="6.5" cy="7" r="2.7"/><circle cx="17.5" cy="7" r="2.7"/><circle cx="12" cy="13" r="7.3"/><path d="M9.5 11.5v.2M14.5 11.5v.2M9.8 15.5c1.3 1.3 3.1 1.3 4.4 0"/>`,
-`<path d="M7 4.5h10l4 5L12 20.5 3 9.5zM3 9.5h18M8.5 9.5L12 20l3.5-10.5L12 4.5z"/>`,
-`<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6M6.4 6.4l4.2 4.2M13.4 13.4l4.2 4.2M17.6 6.4l-4.2 4.2M10.6 13.4l-4.2 4.2"/>`,
-`<path d="M4 18L3 7.5l5 4L12 5l4 6.5 5-4L20 18zM4 20.5h16"/>`,
-`<path d="M7 20H4.5C5 17 4 14.5 4 11.5a8 8 0 0 1 16 0c0 3-1 5.5-.5 8.5H17c-.5-3 .5-5.5.5-8.5a5.5 5.5 0 0 0-11 0C6.5 14.5 7.5 17 7 20z"/>`,
-`<path d="M7 10h9.5c1 5-1 9.5-2.5 9.5H9.5C8 19.5 6 15 7 10zM7 12c-2.5-.5-3-2.5-4.5-3M16.5 11.5c5-1.5 5 4.5-.3 5M8.5 10c.5-2.5 6-2.5 6.5 0M11.7 8V6.3"/>`,
-`<circle cx="12" cy="12" r="4.8"/><path d="M7.7 14.5C4.5 16.7 2.7 18.3 3.3 19.3c1 1.5 6-.8 11-4s8.5-6.7 7.5-8.2c-.6-1-2.8-.2-5.8 1.4"/><path d="M5 4.5v3M3.5 6h3"/>`,
-`<path d="M12 12c-3-2-3-6.5 0-8.5 3 2 3 6.5 0 8.5zM12 12c-3 2-3 6.5 0 8.5 3-2 3-6.5 0-8.5zM12 12c2-3 6.5-3 8.5 0-2 3-6.5 3-8.5 0zM12 12c-2-3-6.5-3-8.5 0 2 3 6.5 3 8.5 0z"/>`];
-/* [fon, yulduz, chiziq, belgi] */
-const RG=[["#1a2850","#1f2f5d","#3b4f86","#7d8fbd"],["#a94a2b","#cf6a41","#f0a67c","#fff3e4"],["#1c4cab","#3674e0","#8fb6ff","#ffffff"],["#0b7f7b","#1fb3a6","#8ff0e0","#ffffff"],["#b97a13","#eeb640","#fff0b8","#4a2c00"]];
-function koshin(i,d,s=""){const[f,y,c,b]=RG[d],kv=(a)=>`<rect x="14" y="14" width="36" height="36" rx="1.5" fill="${y}" stroke="${c}" stroke-width="1.2"${a?' transform="rotate(45 32 32)"':""}/>`;
-  return`<svg viewBox="0 0 64 64" aria-hidden="true" ${s}><rect x=".8" y=".8" width="62.4" height="62.4" rx="5" fill="${f}" stroke="${c}" stroke-width="1.2"${d?"":' stroke-dasharray="3 3"'}/>${d?`<g fill="none" stroke="${c}" stroke-width="1.3" opacity=".75"><path d="M1 15Q12 12 15 1M63 15Q52 12 49 1M1 49Q12 52 15 63M63 49Q52 52 49 63"/></g><g fill="${c}"><circle cx="6.5" cy="6.5" r="2"/><circle cx="57.5" cy="6.5" r="2"/><circle cx="6.5" cy="57.5" r="2"/><circle cx="57.5" cy="57.5" r="2"/></g>${kv(1)}${kv(0)}<rect x="14.6" y="14.6" width="34.8" height="34.8" fill="${y}" transform="rotate(45 32 32)"/>`:`<path d="M32 7L57 32 32 57 7 32z" fill="${y}"/>`}<g transform="translate(17.5 17.5) scale(1.208)" fill="none" stroke="${b}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${G[i]}</g></svg>`}
+/* ---------- MEDAL RASMI ---------- G: 64x64 rangli rasm, FN: emal rangi [och, to'q] */
+const o_='stroke="#14224a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const G=[`<path d="M17 12h23l8 8v32H17z" fill="#fff" ${o_}/><path d="M40 12v8h8" fill="#cfe0ff" ${o_}/><path d="M23 25h13M23 32h17M23 39h9" stroke="#7f9bd1" stroke-width="2.6" stroke-linecap="round"/><path d="M34 47l2-8 15-15 6 6-15 15z" fill="#ffc53d" ${o_}/><path d="M34 47l2-8 6 6z" fill="#ffe7c2" ${o_}/><path d="M47 28l6 6 4-4-6-6z" fill="#ff7a8a" ${o_}/>`,
+`<path d="M32 9l6.300 13.400 14.700 1.900-10.800 10.100 2.800 14.600L32 41.800 19 49l2.800-14.600L11 24.300l14.700-1.900z" fill="#ffd23f" ${o_}/><path d="M32 15l4.300 9.500 9.500 1.300" fill="none" stroke="#fff6c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 44l2.200 4.400 4.800.7-3.500 3.400.9 4.800L13 55l-4.400 2.300.9-4.800L6 49.100l4.800-.7zM51 44l2.200 4.400 4.800.7-3.500 3.400.9 4.800L51 55l-4.400 2.300.9-4.800-3.500-3.400 4.800-.7z" fill="#fff" ${o_}/>`,
+`<path d="M32 18c-6-4-13-5-22-4v32c9-1 16 0 22 4 6-4 13-5 22-4V14c-9-1-16 0-22 4z" fill="#fff" ${o_}/><path d="M32 18v32" ${o_}/><path d="M16 22c4 0 7 .5 10 2M16 29c4 0 7 .5 10 2M16 36c4 0 7 .5 10 2M48 22c-4 0-7 .5-10 2M48 29c-4 0-7 .5-10 2" fill="none" stroke="#7f9bd1" stroke-width="2.600" stroke-linecap="round"/><path d="M42 12h7v18l-3.500-3.500L42 30z" fill="#ff5f6d" ${o_}/>`,
+`<rect x="10" y="42" width="44" height="11" rx="2.500" fill="#3bb273" ${o_}/><path d="M50 45.500H19v4h31z" fill="#fff"/><rect x="14" y="31" width="40" height="11" rx="2.500" fill="#ff6b57" ${o_}/><path d="M50 34.500H23v4h27z" fill="#fff"/><rect x="10" y="20" width="38" height="11" rx="2.500" fill="#4a8cff" ${o_}/><path d="M44 23.500H19v4h25z" fill="#fff"/><path d="M28 20V9h9v11l-4.500-3.500z" fill="#ffd23f" ${o_}/>`,
+`<path d="M25 44V17l25-5v27" fill="none" stroke="#14224a" stroke-width="9" stroke-linejoin="round"/><path d="M25 44V17l25-5v27" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M25 24l25-5v-7l-25 5z" fill="#fff"/><ellipse cx="19" cy="46" rx="9" ry="7" fill="#ffd23f" ${o_}/><ellipse cx="44" cy="41" rx="9" ry="7" fill="#ffd23f" ${o_}/><path d="M14 44c1-2 3-3 5-3M39 39c1-2 3-3 5-3" fill="none" stroke="#fff6c8" stroke-width="2.400" stroke-linecap="round"/>`,
+`<path d="M16 30v3a16 16 0 0 0 32 0v-3M32 49v7M23 56h18" fill="none" stroke="#14224a" stroke-width="7" stroke-linecap="round"/><path d="M16 30v3a16 16 0 0 0 32 0v-3M32 49v7M23 56h18" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round"/><rect x="22" y="7" width="20" height="35" rx="10" fill="#ff6b57" ${o_}/><path d="M22 27h20v5a10 10 0 0 1-20 0z" fill="#ffd23f" ${o_}/><path d="M27 14v7M32 12v9M37 14v7" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".85"/>`,
+`<path d="M12 40V32a20 20 0 0 1 40 0v8" fill="none" stroke="#14224a" stroke-width="9"/><path d="M12 40V32a20 20 0 0 1 40 0v8" fill="none" stroke="#fff" stroke-width="5"/><rect x="7" y="34" width="13" height="20" rx="6" fill="#ffd23f" ${o_}/><rect x="44" y="34" width="13" height="20" rx="6" fill="#ffd23f" ${o_}/><path d="M27 40v8M32 35v18M37 40v8" stroke="#fff" stroke-width="3.400" stroke-linecap="round"/>`,
+`<rect x="10" y="24" width="44" height="30" rx="4" fill="#fff" ${o_}/><path d="M9 23l42-11 2.500 8.500-42 11z" fill="#14224a" ${o_}/><path d="M17 21l6 7 7-1.800-6-7zM31 17.300l6 7 7-1.800-6-7z" fill="#fff"/><circle cx="32" cy="40" r="9" fill="#ff5f6d" ${o_}/><path d="M29.500 35.500v9l7.500-4.500z" fill="#fff"/>`,
+`<circle cx="16" cy="19" r="8.500" fill="#b9753f" ${o_}/><circle cx="48" cy="19" r="8.500" fill="#b9753f" ${o_}/><circle cx="16" cy="19" r="4" fill="#ffc9a0"/><circle cx="48" cy="19" r="4" fill="#ffc9a0"/><circle cx="32" cy="34" r="20" fill="#cf8b52" ${o_}/><ellipse cx="32" cy="41" rx="10" ry="8" fill="#ffe3c7"/><ellipse cx="32" cy="37" rx="4" ry="3" fill="#14224a"/><path d="M32 40v3M27 44c2.500 3 7.500 3 10 0" fill="none" ${o_}/><circle cx="24" cy="30" r="2.800" fill="#14224a"/><circle cx="40" cy="30" r="2.800" fill="#14224a"/><circle cx="25" cy="29" r="1" fill="#fff"/><circle cx="41" cy="29" r="1" fill="#fff"/>`,
+`<rect x="21" y="9" width="33" height="38" rx="5" fill="#9fd0ff" ${o_} transform="rotate(9 37 28)"/><rect x="11" y="13" width="33" height="40" rx="5" fill="#fff" ${o_}/><path d="M17 34l5.500-14L28 34M19 29.500h7" fill="none" stroke="#ff5f6d" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="30.500" r="4" fill="none" stroke="#2f6fe0" stroke-width="3.200"/><path d="M38 26v9" stroke="#2f6fe0" stroke-width="3.200" stroke-linecap="round"/><path d="M18 42h19" stroke="#b9c8e6" stroke-width="3" stroke-linecap="round"/>`,
+`<path d="M33 6c3 9 15 14 15 29a16 16 0 0 1-32 0c0-7 4-10 6-15 2 2 3.500 4 4 7 4-5 7-12 7-21z" fill="#ff6a3d" ${o_}/><path d="M33 26c2 6 8 8 8 15a9 9 0 0 1-18 0c0-4 2.500-6 3.500-9 1.500 1 2.300 2 2.700 4 2-3 3.800-6 3.800-10z" fill="#ffd23f"/><path d="M32 40c1 2.500 3.500 3.500 3.500 6a3.500 3.500 0 0 1-7 0c0-2.500 2.500-3.500 3.500-6z" fill="#fff6c8"/>`,
+`<path d="M11 46L8 20l13 10L32 12l11 18 13-10-3 26z" fill="#ffd23f" ${o_}/><path d="M11 46h42v8H11z" fill="#ffb01f" ${o_}/><circle cx="8" cy="19" r="4" fill="#ff5f6d" ${o_}/><circle cx="32" cy="11" r="4" fill="#4a8cff" ${o_}/><circle cx="56" cy="19" r="4" fill="#ff5f6d" ${o_}/><circle cx="32" cy="38" r="4.500" fill="#ff5f6d" ${o_}/><path d="M17 36v5M47 36v5" stroke="#fff6c8" stroke-width="3" stroke-linecap="round"/>`,
+`<g ${o_}><path d="M13 8l6 1 26 30-6 5L12 15z" fill="#eaf2ff"/><path d="M51 8l-6 1-26 30 6 5 27-29z" fill="#fff"/><path d="M34 47l14-13 4 4-14 13zM30 47L16 34l-4 4 14 13z" fill="#ffd23f"/><path d="M43 46l9 9 4-4-9-9zM21 46l-9 9-4-4 9-9z" fill="#b9753f"/></g>`,
+`<g ${o_}><path d="M34 54c0-11 4-17 11-17s12 6 12 17z" fill="#ff7a8a"/><circle cx="45" cy="26" r="9" fill="#ffd9b8"/><path d="M36 26c-1-9 4-13 10-12 7 0 10 6 8 12-4 0-7-2-9-5-2 3-5 5-9 5z" fill="#6b3f22"/><path d="M6 54c0-12 5-19 13-19s14 7 14 19z" fill="#4a8cff"/><circle cx="19.500" cy="23" r="10" fill="#ffe3c7"/><path d="M9.500 22c0-9 5-12 11-12 6 0 10 5 9 11-5 1-10-1-13-4-1 3-4 5-7 5z" fill="#2b1a12"/></g>`,
+`<path d="M32 5c9 7 13 16 13 26l-4 12H23l-4-12C19 21 23 12 32 5z" fill="#fff" ${o_}/><path d="M32 5c4 3 7 6.500 9 10.500H23C25 11.500 28 8 32 5z" fill="#ff5f6d" ${o_}/><circle cx="32" cy="26" r="5.500" fill="#4a8cff" ${o_}/><path d="M20 30l-9 9v11l12-7zM44 30l9 9v11l-12-7z" fill="#ff5f6d" ${o_}/><path d="M26 45h12c1 6-3 9-6 14-3-5-7-8-6-14z" fill="#ffd23f" ${o_}/>`,
+`<circle cx="32" cy="32" r="22" fill="#fff" ${o_}/><circle cx="32" cy="32" r="17" fill="#d6ecff"/><path d="M32 12v5M32 47v5M12 32h5M47 32h5" ${o_}/><path d="M42 20L36.500 36.500 27.500 27.500z" fill="#ff5f6d" ${o_}/><path d="M22 44l5.500-16.500 9 9z" fill="#4a8cff" ${o_}/><circle cx="32" cy="32" r="2.600" fill="#fff" ${o_}/>`];
+const FN=[["#5b8dff","#2350c4"],["#b07bff","#6430b8"],["#35c9b4","#0c7d74"],["#ff9a5a","#d1521b"],["#ff7fb0","#c43170"],["#5fc8ff","#1676bd"],["#8b8cff","#4641c2"],["#5a6b9c","#27345f"],["#8fdc72","#3c9636"],["#ffb84a","#d47a07"],["#7a5cff","#3d239f"],["#ff6f6f","#b92a3c"],["#4fd1a1","#137a5a"],["#6fd0e8","#1b809f"],["#6b7cff","#2b2f9e"],["#ffcf5c","#d88a12"]];
+/* [yorug', asosiy, soya, chiziq]: olinmagan, bronza, kumush, oltin, olmos */
+const RG=[["#33457c","#2a3a6c","#1d2a54","#46598f"],["#ffc79a","#cf7d45","#8a4519","#6b3110"],["#ffffff","#b7c4dc","#75849f","#566480"],["#fff3b0","#f3b93a","#b9760d","#8a5300"],["#e9fdff","#63d5f5","#2489c9","#135f9c"]];
+/* Shakl daraja sari boyiydi: doira, gulli doira, yulduz, qirrali olmos */
+const SH=(()=>{const p=(n,a,b,f=0)=>{let s="";for(let i=0;i<n*2;i++){const q=(i/n/2*360+f-90)*Math.PI/180,r=i%2?b:a;s+=(i?"L":"M")+(50+Math.cos(q)*r).toFixed(1)+" "+(50+Math.sin(q)*r).toFixed(1)}return s+"Z"},c="M50 5a45 45 0 1 1 0 90a45 45 0 1 1 0-90z";return[c,c,p(16,46,41.5),p(8,49,40),p(12,49,42.5)]})();
+{const d=document.createElementNS("http://www.w3.org/2000/svg","svg");d.setAttribute("width","0");d.setAttribute("height","0");d.setAttribute("aria-hidden","true");d.style.cssText="position:absolute;width:0;height:0";
+d.innerHTML=`<defs>${RG.map(([a,b,c],i)=>`<linearGradient id="nm${i}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`).join("")}${FN.map(([a,b],i)=>`<radialGradient id="nf${i}" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join("")}</defs>`;document.body.append(d)}
+/* f: 0..1, keyingi darajagacha qancha qolgani medal atrofida halqa bo'lib ko'rinadi */
+function koshin(i,d,s="",f=null){const c=RG[d],R=53,L=2*Math.PI*R;
+  return`<svg viewBox="-8 -8 116 116" aria-hidden="true" ${s}>${f==null?"":`<circle cx="50" cy="50" r="${R}" fill="none" stroke="#0a1433" stroke-width="6"/>${f>0?`<circle cx="50" cy="50" r="${R}" fill="none" stroke="#5fdc8f" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(L*Math.max(.03,f)).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/>`:""}`}<path d="${SH[d]}" fill="url(#nm${d})" stroke="${c[3]}" stroke-width="1.600" stroke-linejoin="round"/>${d?`<circle cx="50" cy="50" r="36.500" fill="${c[2]}"/><circle cx="50" cy="50" r="34" fill="url(#nf${i})"/><path d="M21 41a31 31 0 0 1 40-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>`:`<circle cx="50" cy="50" r="35" fill="#1d2a54"/>`}<g transform="translate(25 25) scale(.78)"${d?"":' style="filter:grayscale(1) brightness(.72)" opacity=".62"'}>${G[i]}</g>${d===4?`<g fill="#fff"><path d="M83 8l2.200 5.800L91 16l-5.800 2.200L83 24l-2.200-5.800L75 16l5.800-2.200zM14 74l1.700 4.300L20 80l-4.300 1.700L14 86l-1.700-4.300L8 80l4.300-1.700z"/></g>`:""}</svg>`}
 
 /* ---------- KO'RINISH ---------- */
 const st=document.createElement("style");st.textContent=`
-.n-p{position:relative;max-width:470px;margin:14px auto 0;padding:10px;border-radius:12px 12px 0 0;background:#0a1433;border:2px solid #d9a441;border-bottom:0}
-.n-g{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.n-g button{display:block;border-radius:7px;aspect-ratio:1;position:relative}.n-g svg{display:block;width:100%;height:100%}.n-g .on{box-shadow:0 0 0 3px #ffe9b0;z-index:1}
-.n-a{grid-column:2/6;grid-row:2/7;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 12px 10px;min-width:0}.n-a>svg.ar_{position:absolute;inset:0;width:100%;height:100%}.n-a>*{position:relative}.n-a .kt{width:54%;height:auto;max-width:132px;filter:drop-shadow(0 6px 12px #0008)}.n-a b{font-size:21px;line-height:1.15;margin-top:12px}.n-a small{font-size:14px;color:#cfd9f2}
-.n-z{display:flex;gap:5px;margin-top:8px}.n-z i{width:20px;height:20px;border-radius:5px;background:#1a2850;border:1.5px solid #3b4f86}
-.n-b{max-width:470px;margin:0 auto;background:#1b2c5e;border:2px solid #d9a441;border-radius:0 0 12px 12px;padding:14px 16px 16px;min-height:150px}.n-b p{font-size:17px;font-weight:650;line-height:1.35}.n-b .ch{height:12px;border-radius:3px;background:#0a1433;overflow:hidden;margin:12px 0 6px}.n-b .ch u{display:block;height:100%;background:var(--r)}.n-b .so{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}.n-b .btn{margin:12px 0 0;border-radius:8px}
+.n-h{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#2b4a9e,#1b2c5e);border:2px solid var(--main);border-radius:18px;padding:14px;margin:14px 0 0}.n-h svg{flex:none;width:104px;height:104px}.n-h>span{flex:1;min-width:0}.n-h small{display:block;font-size:14px;font-weight:700;color:var(--main)}.n-h b{display:block;font-size:19px;line-height:1.25;margin:3px 0 0}.n-h .btn{margin:10px 0 0;min-height:46px;padding:8px 14px}
+.n-d{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 0;text-align:center}.n-d svg{display:block;width:54px;height:54px;margin:0 auto 2px}.n-d span{font-size:14px;font-weight:650}
+.n-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}.n-g button{background:var(--card);border-radius:18px;padding:12px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}.n-g svg{width:106px;height:106px}.n-g b{font-size:17px;line-height:1.2;margin-top:6px}.n-g small{font-size:14px;line-height:1.3;color:var(--soft);margin-top:3px}.n-g i{font-style:normal;font-size:13px;font-weight:800;border-radius:20px;padding:2px 10px;margin-top:5px}
+.p-md{display:flex;gap:8px;justify-content:space-between;max-width:400px;margin:0 0 10px}.p-md svg{flex:1 1 0;min-width:0;max-width:86px;height:auto}
+@media(min-width:620px){.n-g{grid-template-columns:repeat(4,1fr)}}
+.n-o{position:fixed;inset:0;z-index:25;background:#060b1ecc;display:flex;align-items:flex-end;justify-content:center}.n-o>div{background:#1b2c5e;color:#f7f0df;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));text-align:center;position:relative}.n-o .kt{width:132px;height:132px}.n-o h2{margin:6px 0 2px;font-size:26px;line-height:1.15}.n-o p{color:#cfd9f2;font-size:17px;line-height:1.35}.n-x{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;background:#0e1838;color:#f7f0df;font-size:19px;display:grid;place-items:center;padding:0;text-align:center}
+.n-q{text-align:left;margin:14px 0 4px;display:grid;gap:8px}.n-q div{display:flex;align-items:center;gap:12px;background:#14224c;border-radius:14px;padding:7px 12px}.n-q svg{flex:none;width:48px;height:48px}.n-q span{flex:1;min-width:0;font-size:16px;line-height:1.25}.n-q span b{display:block}.n-q em{font-style:normal;font-weight:800;font-size:15px;color:#cfd9f2;white-space:nowrap}.n-q .ok em{color:#5fdc8f}.n-q .hz{outline:2px solid var(--main)}.n-q .ch{display:block;height:8px;border-radius:4px;background:#0a1433;overflow:hidden;margin-top:6px}.n-q .ch u{display:block;height:100%;background:#5fdc8f}.n-o .btn{margin:12px 0 0}
 .n-s{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}.n-s b{font-size:40px;line-height:1;color:var(--main)}.n-s span{color:var(--soft)}
 .n-t{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:4px 0 6px}.n-t button{min-height:46px;font-weight:700;color:var(--soft);border-bottom:3px solid transparent}.n-t .on{color:var(--ink);border-color:var(--main)}
 .n-l{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}.n-l>b{min-width:30px;text-align:center;font-size:17px;color:var(--soft)}.n-l>span{flex:1;min-width:0}.n-l strong{display:block;line-height:1.25}.n-l small{color:var(--soft);font-size:14px}.n-l em{font-style:normal;font-weight:800;font-size:21px;color:var(--main);text-align:right;line-height:1.05}.n-l em small{display:block;font-weight:500;font-size:12px}.n-l u{display:flex;height:7px;max-width:190px;border-radius:2px;overflow:hidden;background:#0a1433;margin-top:6px}.n-l u i{display:block;height:100%}.n-l.me{background:#f0b94a1f;box-shadow:inset 4px 0 0 var(--main);padding-left:10px}
@@ -87,29 +95,39 @@ const st=document.createElement("style");st.textContent=`
 .s-j{margin:8px 0 0}.s-j .tx{display:flex;align-items:flex-end;gap:6px;padding:12px 8px 0;border-bottom:12px solid #6b4423;box-shadow:0 3px 0 #43290f;margin-bottom:20px;min-height:214px}.s-j button{flex:1 1 0;max-width:70px;min-width:0;position:relative;height:var(--h);border-radius:4px 4px 0 0;background:#22325f;overflow:hidden;border:1px solid #3b4f86;border-bottom:0}.s-j button u{position:absolute;left:0;right:0;bottom:0;background:var(--c)}.s-j button b{position:absolute;left:0;right:0;top:8px;bottom:34px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:flex-start;font-size:14px;line-height:1.05;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px #000a}.s-j button small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12.5px;font-weight:800;text-shadow:0 1px 3px #000c}.s-j .on{outline:3px solid #ffe9b0;outline-offset:-1px}
 .s-i{min-height:58px;background:var(--card);border-radius:8px;padding:12px 14px;border-left:4px solid var(--main);display:flex;align-items:center;gap:12px;justify-content:space-between}.s-i button{flex:none;background:var(--main);color:var(--on);font-weight:800;padding:0 14px;min-height:44px;border-radius:8px}
 .s-f{display:block;width:100%;max-width:440px;margin:6px auto 0}.s-f text{fill:var(--ink);font-size:14px;font-weight:700}.s-f .k{fill:var(--soft);font-size:12.5px;font-weight:500}
-.n-y{position:fixed;inset:0;z-index:25;background:#060b1ee6;display:grid;place-items:center;padding:22px;color:#f7f0df}.n-y>div{text-align:center;max-width:340px;width:100%}.n-y .kt{width:150px;height:150px}.n-y h2{font-size:30px;margin:16px 0 2px;line-height:1.15}.n-y p{color:#cfd9f2;font-size:17px}.n-y .btn{background:#f0b94a;color:#241700;margin-top:20px;border-radius:10px}
-@media(prefers-reduced-motion:no-preference){.n-y .kt{animation:nq .55s cubic-bezier(.2,.9,.3,1)}}@keyframes nq{0%{transform:translateY(-70px) rotate(-8deg);opacity:0}}
+.n-y{position:fixed;inset:0;z-index:25;background:#060b1ee6;display:grid;place-items:center;padding:22px;color:#f7f0df}.n-y>div{text-align:center;max-width:340px;width:100%}.n-y .kt{width:210px;height:210px;filter:drop-shadow(0 0 34px #ffd98a88)}.n-y h2{font-size:30px;margin:16px 0 2px;line-height:1.15}.n-y p{color:#cfd9f2;font-size:17px}.n-y .btn{background:#f0b94a;color:#241700;margin-top:20px;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.n-y .kt{animation:nq .7s cubic-bezier(.2,1.5,.4,1)}.n-o>div{animation:no .25s ease-out}}@keyframes nq{0%{transform:scale(.2) rotate(-25deg);opacity:0}}@keyframes no{0%{transform:translateY(60px);opacity:0}}
 @media(min-width:700px){.s-j button{max-width:84px}}`;document.head.append(st);
 /* ichki sahifa, lekin Profil ranglarida */
 const och=h=>{tab="profil";N.ich=1;try{show(h,true)}finally{N.ich=0}};
 const chiz=D=>{const n=[0,0,0,0,0];D.forEach(d=>{for(let j=1;j<=d;j++)n[j]++});return n.slice(1)};
 const yol=n=>`<u aria-hidden="true">${n.map((x,j)=>`<i style="width:${x/64*100}%;background:${RG[j+1][1]}"></i>`).join("")}</u>`;
-let tan=null,sf=0,bos=0;
+let sf=0,nt=0,sel=-1;
 /* ---------- NISHONLARIM ---------- */
-function nishonlar(){const V=qiymat(),D=darlar(V),n=yig(D);if(tan==null)tan=yaqin(V);
-  const T=i=>`<button data-nk="${i}" class="${i===tan?"on":""}" aria-pressed="${i===tan}" aria-label="${esc(K[i][0])}, ${BY[D[i]]}">${koshin(i,D[i])}</button>`;
-  /* Joylashuv: tepada 6 ta, ikki yonda 5 tadan */
-  const tk=[0,1,2,3,4,5].map(T).join(""),yn=[0,1,2,3,4].map(r=>T(6+r*2).replace("<button","<button style=\"grid-column:1;grid-row:"+(r+2)+"\"")+T(7+r*2).replace("<button","<button style=\"grid-column:6;grid-row:"+(r+2)+"\"")).join("");
-  och(`${back}<h1>Nishonlarim</h1><div class="n-s"><b>${n}</b><span>/ 64 nishon</span></div><p class="sub" style="margin:4px 0 0">Har yutuq darvozangizga bitta koshin qo'yadi. Koshinni bosib ko'ring.</p>
-  <div class="n-p"><div class="n-g">${tk}${yn}<div class="n-a" id="na"></div></div></div><div class="n-b" id="nb_" aria-live="polite"></div>
-  <p class="n-u">${[1,2,3,4].map(j=>`<span><i style="background:${RG[j][1]}"></i>${j}. ${BY[j]}</span>`).join("")}</p>
-  <h2>Kim nechta nishon yig'di?</h2><div class="n-t"><button data-nf="0" class="${sf?"":"on"}" aria-pressed="${!sf}">Hamma</button><button data-nf="1" class="${sf?"on":""}" aria-pressed="${!!sf}">Sinfim</button></div><div id="nl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div>`);
-  tafsil(V,D);jadval();sora().then(o=>{const l=$("#nl");if(!l)return;if(o){const W=qiymat(),E=darlar(W);if(E.join()!==D.join()){const y=scrollY;if(!bos)tan=yaqin(W);qayta(W,E);scrollTo(0,y)}else tafsil(W,E)}jadval()})}
-function qayta(V,D){const b=document.querySelector(".n-s b");if(b)b.textContent=yig(D);document.querySelectorAll("[data-nk]").forEach(x=>{const i=+x.dataset.nk;x.innerHTML=koshin(i,D[i]);x.setAttribute("aria-label",K[i][0]+", "+BY[D[i]])});tafsil(V,D)}
-function tafsil(V=qiymat(),D=darlar(V)){const a=$("#na"),b=$("#nb_");if(!a)return;const i=tan,d=D[i],[nom,ish,B,at,tg_]=K[i],k=B[d],r=RG[Math.min(4,d+1)][1],q=SV&&SV.kim?SV.kim[i]:null;
-  a.innerHTML=`<svg class="ar_" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true"><path d="M4 250V92C4 50 62 34 100 4c38 30 96 46 96 88v158" fill="#16295f" stroke="#d9a441" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M14 250V96c0-36 52-50 86-78 34 28 86 42 86 78v154" fill="none" stroke="#2cc4b4" stroke-width="1.2" opacity=".55" vector-effect="non-scaling-stroke"/></svg>${koshin(i,d,'class="kt"')}<b>${esc(nom)}</b><small>${d?BY[d]+" koshin":"Hali qo'yilmagan"}</small><span class="n-z" role="img" aria-label="4 tadan ${d} ta bo'yoq">${[1,2,3,4].map(j=>`<i style="${j<=d?`background:${RG[j][1]};border-color:${RG[j][2]}`:""}"></i>`).join("")}</span>`;
-  b.innerHTML=(k?`<p>${BY[d+1]} uchun: ${esc(ish.replace("{n}",son(k)))}</p><div class="ch" style="--r:${r}"><u style="width:${V[i]?Math.max(3,Math.min(100,V[i]/k*100)):0}%"></u></div><div class="so"><span>${son(Math.min(V[i],k))} / ${son(k)}</span>${q!=null?`<span>${q?`${q} o'quvchida bor`:"Hali hech kimda yo'q"}</span>`:""}</div>`:`<p>Zo'r! Bu koshin to'liq zarhallandi.</p><div class="so" style="margin-top:8px"><span>Natijangiz: ${son(V[i])}</span>${q?`<span>${q} o'quvchida bor</span>`:""}</div>`)+`<button class="btn" ${i===13&&men().tk!=null?"data-tak":at}>${i===13&&men().tk!=null?"Do'stimni chaqirish":esc(tg_)}</button>`;
-  document.querySelectorAll("[data-nk]").forEach(x=>{const o=+x.dataset.nk===i;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)})}
+const qolgan=(i,v)=>{const k=K[i][2][dar(i,v)];return k?`Yana ${son(k-v)} ${K[i][5]}`:"Hammasi olingan"};
+const ulush=(i,v)=>{const k=K[i][2][dar(i,v)];return k?Math.min(1,v/k):1};
+const tugma=i=>`<button class="btn" ${i===13&&men().tk!=null?"data-tak":K[i][3]}>${i===13&&men().tk!=null?"Do'stimni chaqirish":esc(K[i][4])}</button>`;
+const belgi=d=>`<i style="background:${RG[d][1]};color:${d===0?"#dbe5fb":"#1c1206"}">${BY[d]}</i>`;
+function karta(i,V,D){return`<button data-nk="${i}">${koshin(i,D[i],"",ulush(i,V[i]))}<b>${esc(K[i][0])}</b>${D[i]?belgi(D[i]):""}<small>${qolgan(i,V[i])}</small></button>`}
+function ichi(V,D){const n=yig(D),q=yaqin(V),T=[...K.keys()].sort((a,b)=>D[b]-D[a]||ulush(b,V[b])-ulush(a,V[a])),A=T.filter(i=>D[i]),B=T.filter(i=>!D[i]),d=D[q];
+  return`${n<64&&d<4?`<div class="n-h">${koshin(q,Math.min(4,d+1),"",ulush(q,V[q]))}<span><small>Eng yaqin nishon: ${esc(K[q][0])}</small><b>${qolgan(q,V[q])} va ${BY[d+1]} sizniki!</b>${tugma(q)}</span></div>`:""}
+  <h2>${A.length?"Olgan nishonlarim":"Birinchi nishoningizni oling"}</h2>${A.length?`<p class="sub" style="margin:0">Yashil halqa to'lsa, nishon keyingi darajaga o'tadi.</p><div class="n-g">${A.map(i=>karta(i,V,D)).join("")}</div>`:`<p class="sub" style="margin:0">Pastdagi istalgan nishonni bosing, qanday olish yozilgan.</p>`}
+  ${B.length?`${A.length?"<h2>Hali olmaganlarim</h2>":""}<div class="n-g">${B.map(i=>karta(i,V,D)).join("")}</div>`:""}
+  <h2>Nishon darajalari</h2><p class="sub" style="margin:0 0 8px">Ko'proq bajarsangiz, nishoningiz qimmatroq bo'ladi.</p><div class="n-d">${[1,2,3,4].map(j=>`<span>${koshin(1,j)}${BY[j]}</span>`).join("")}</div>`}
+function nishonlar(){const V=qiymat(),D=darlar(V);sel=-1;
+  och(`${back}<h1>Nishonlarim</h1><div class="n-s"><b>${yig(D)}</b><span>ta nishon oldingiz</span></div>
+  <div class="n-t"><button data-nv="0" class="${nt?"":"on"}" aria-pressed="${!nt}">Nishonlarim</button><button data-nv="1" class="${nt?"on":""}" aria-pressed="${!!nt}">Kim nechta oldi?</button></div><div id="nb_"></div>`);
+  korin();sora().then(o=>{if($("#nb_"))qayta()})}
+function qayta(){const V=qiymat(),D=darlar(V),b=document.querySelector(".n-s b"),y=scrollY;if(b)b.textContent=yig(D);if(nt)jadval();else{const k=$("#nb_"),h=ichi(V,D);if(k.dataset.h!==V.join()){k.dataset.h=V.join();k.innerHTML=h;scrollTo(0,y)}}}
+function korin(){const k=$("#nb_");if(!k)return;delete k.dataset.h;if(nt){k.innerHTML=`<div class="n-t" style="border:0;margin:0;font-size:16px"><button data-nf="0" class="${sf?"":"on"}" aria-pressed="${!sf}">Hamma</button><button data-nf="1" class="${sf?"on":""}" aria-pressed="${!!sf}">Sinfim</button></div><div id="nl" aria-live="polite"><p class="sub">Yuklanmoqda…</p></div>`;jadval()}else qayta()}
+/* Nishon bosilganda: qanday olinadi, 4 ta daraja va bitta tugma */
+let oldF=null;const yop=()=>{const x=document.querySelector(".n-o");if(x){x.remove();if(oldF&&oldF.isConnected)oldF.focus()}};
+function tafsil(i){yop();oldF=document.activeElement;const V=qiymat(),v=V[i],d=dar(i,v),q=SV&&SV.kim?SV.kim[i]:null,x=document.createElement("div");x.className="n-o";x.setAttribute("role","dialog");x.setAttribute("aria-modal","true");x.setAttribute("aria-label",K[i][0]);
+  x.innerHTML=`<div><button class="n-x" data-no aria-label="Yopish">✕</button>${koshin(i,d,'class="kt"',ulush(i,v))}<h2>${esc(K[i][0])}</h2><p>${d>3?"Zo'r! Bu nishonning hamma darajasini oldingiz.":`${qolgan(i,v)} va <b>${BY[d+1]}</b> sizniki!`}</p>
+  <div class="n-q">${K[i][2].map((k,j)=>`<div class="${j<d?"ok":j===d?"hz":""}">${koshin(i,j<=d?j+1:0)}<span><b>${BY[j+1]}</b>${esc(K[i][1].replace("{n}",son(k)))}${j===d?`<span class="ch" style="display:block"><u style="width:${v?Math.max(3,v/k*100):0}%"></u></span>`:""}</span><em>${j<d?"✓ Olindi":j===d?`${son(v)} / ${son(k)}`:"🔒"}</em></div>`).join("")}</div>
+  ${q?`<p style="font-size:15px;margin-top:8px">Bu nishon ${q} ta o'quvchida bor.</p>`:""}${tugma(i)}</div>`;
+  document.body.append(x);x.querySelector(".n-x").focus();x.addEventListener("click",e=>{if(e.target===x||e.target.closest("[data-no]")){e.stopPropagation();yop()}else if(e.target.closest(".btn"))setTimeout(()=>x.remove(),0)})}
+addEventListener("keydown",e=>{if(e.key==="Escape")yop()});
 function jadval(){const l=$("#nl");if(!l)return;const T=SV&&(sf?SV.sinf:SV.top);
   if(!T){if(vaqt)l.innerHTML=`<p class="sub">${xato==="eski"?"Ro'yxat tez orada ochiladi. Nishonlaringiz esa hozirdan yig'ilyapti.":"Ro'yxat ochilmadi. Internetni tekshirib, sahifani qayta oching."}</p>`;return}
   const o=yig(darlar(qiymat())),m=sf?SV.smen:SV.men,s=yig(darlar(SV.v));
@@ -144,23 +162,23 @@ function statistika(){const chizish=()=>{const V=qiymat(),O=kunlar(),I=ishlar(),
   <h2>Kunlarim gilami</h2><p class="sub" style="margin:0">Har dars qilgan kuningiz bitta naqsh. Ko'p ball yig'ilsa, naqsh yorug'roq.</p>${gilam(O)}<p id="gt" role="status" style="text-align:center;min-height:26px;font-weight:700;margin-top:6px"></p>
   <h2>Kitob javonim</h2><p class="sub" style="margin:0">Kitob o'qiganingiz sari rangga to'ladi.</p>${kitob()}
   <h2>Qaysi bo'limda qancha ishladim</h2>${gul(V)}<p style="margin-top:6px">${T[0][2]?`Eng oldinda: <b>${esc(T[0][0])}</b>. ${T[7][2]?"Kamroq ishlagan bo'limingiz":"Hali boshlamagan bo'limingiz"}: <b>${esc(T[7][0])}</b>.`:"Bitta mashq ishlasangiz, birinchi gulbarg ochiladi."}${g.length>4?` Grammatika mashqlarida o'rtacha <b>${yl} yulduz</b> olyapsiz (3 tadan).`:""}</p>
-  <h2>Eng yaqin nishon</h2><button class="p-n" data-nq="${q}"><span class="kk">${koshin(q,dar(q,V[q]))}</span><span><b>${esc(K[q][0])}</b><small>${esc(K[q][1].replace("{n}",son(K[q][2][dar(q,V[q])]||K[q][2][3])))}. Hozir ${son(V[q])} ta</small></span></button>`);
+  <h2>Eng yaqin nishon</h2><button class="p-n" data-nq="${q}"><span class="kk">${koshin(q,Math.min(4,dar(q,V[q])+1),"",ulush(q,V[q]))}</span><span><b>${esc(K[q][0])}</b><small>${qolgan(q,V[q])}</small></span></button>`);
   const L=kitob.L;let j=L.findIndex(x=>x.o&&x.o<x.N);kitobTanla(j<0?0:j)};
   chizish();const e=JSON.stringify(load("ek_kunlar",{}));sora().then(o=>{if(o&&$("#gt")&&JSON.stringify(load("ek_kunlar",{}))!==e){const y=scrollY;chizish();scrollTo(0,y)}})}
 
 /* ---------- PROFIL SAHIFASIGA ---------- */
-function profil(){const V=qiymat(),D=darlar(V),O=kunlar();return`<button class="p-w" data-nis><span class="dv" aria-hidden="true">${D.map((d,i)=>koshin(i,d)).join("")}</span><span class="nm"><b>Nishonlarim</b><small>${yig(D)} / 64 nishon. Kim nechta olganini ham ko'ring</small></span></button>
+function profil(){const V=qiymat(),D=darlar(V),O=kunlar();return`<button class="p-n" data-nis style="display:block"><span class="p-md" aria-hidden="true">${(a=>(a.length?a:[yaqin(V),4,10,3].filter((x,i,l)=>l.indexOf(x)===i).slice(0,4)).slice(0,4).map(i=>koshin(i,D[i])).join(""))([...K.keys()].filter(i=>D[i]).sort((a,b)=>D[b]-D[a]))}</span><span style="display:block"><b>Nishonlarim</b><small>${yig(D)?`${yig(D)} ta nishon oldingiz. `:""}${qolgan(yaqin(V),V[yaqin(V)])} va yangi nishon olasiz</small></span></button>
   <button class="p-n" data-sts><span class="gk" aria-hidden="true">${[-6,-5,-4,-3,-2,-1,0].map(i=>{const b=O[kunK(i)]||0;return`<i style="height:${b?Math.max(16,Math.min(100,b/4)):8}%;background:${b?GR[quv(b)]:"#3b4f86"}"></i>`}).join("")}</span><span><b>Statistikam</b><small>Ballarim, kitoblarim va kunlarim</small></span></button>`}
 
 /* ---------- YANGI NISHON ---------- Birinchi marta jim eslab qolinadi, keyin har yangisi tabriklanadi */
 function tek(){const m=men();if(!m.ism||m.adm||document.querySelector("[role=dialog]"))return;const D=darlar(qiymat()),e=load("ek_nisd",null);kunlar();
   if(!e||e.length!==16){save("ek_nisd",D);return}const Y=D.map((d,i)=>d>e[i]?i:-1).filter(i=>i>=0);if(!Y.length)return;save("ek_nisd",D.map((d,i)=>Math.max(d,e[i])));
   const i=Y[0],d=D[i],x=document.createElement("div");x.className="n-y";x.setAttribute("role","dialog");x.setAttribute("aria-modal","true");x.setAttribute("aria-label","Yangi nishon");
-  x.innerHTML=`<div>${koshin(i,d,'class="kt"')}<h2>${esc(K[i][0])}</h2><p>${BY[d]} koshin darvozangizga qo'yildi.${Y.length>1?` Yana ${Y.length-1} ta yangi nishon bor.`:""}</p><button class="btn" data-nb="1">Darvozamni ko'rish</button><button class="btn" data-nb="0" style="background:none;color:#f7f0df;margin-top:2px">Davom etish</button></div>`;
-  document.body.append(x);x.querySelector("button").focus();x.onclick=e=>{const b=e.target.closest("[data-nb]");if(!b)return;e.stopPropagation();x.remove();if(b.dataset.nb==="1"){tan=i;bos=1;nishonlar()}}}
+  x.innerHTML=`<div>${koshin(i,d,'class="kt"')}<h2>Yangi nishon!</h2><p><b style="color:#f0b94a">${esc(K[i][0])}: ${BY[d]}</b><br>${esc(K[i][1].replace("{n}",son(K[i][2][d-1])))}: bajarildi ✓${Y.length>1?`<br>Yana ${Y.length-1} ta yangi nishon bor.`:""}</p><button class="btn" data-nb="1">Nishonlarimni ko'rish</button><button class="btn" data-nb="0" style="background:none;color:#f7f0df;margin-top:2px">Davom etish</button></div>`;
+  document.body.append(x);x.querySelector("button").focus();x.onclick=e=>{const b=e.target.closest("[data-nb]");if(!b)return;e.stopPropagation();x.remove();if(b.dataset.nb==="1"){nt=0;nishonlar()}}}
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if("nis"in d){tan=null;bos=0;nishonlar()}else if("sts"in d)statistika();else if(d.nq){tan=+d.nq;bos=1;nishonlar()}else if(d.nk){tan=+d.nk;bos=1;tafsil()}
+  if("nis"in d){nt=0;nishonlar()}else if("sts"in d)statistika();else if(d.nq){nt=0;nishonlar();tafsil(+d.nq)}else if(d.nk)tafsil(+d.nk);else if(d.nv){nt=+d.nv;document.querySelectorAll("[data-nv]").forEach(x=>{const o=+x.dataset.nv===nt;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});korin()}
   else if(d.nf){sf=+d.nf;document.querySelectorAll("[data-nf]").forEach(x=>{const o=+x.dataset.nf===sf;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});jadval()}
   else if(d.gk){const v=load("ek_kunlar",{})[d.gk]||0;document.querySelectorAll("[data-gk]").forEach(x=>x.classList.toggle("on",x===b));$("#gt").textContent=`${d.ga}: ${v?son(v)+" ball":"yozilgan ball yo'q"}`}
   else if(d.kb)kitobTanla(+d.kb)});
